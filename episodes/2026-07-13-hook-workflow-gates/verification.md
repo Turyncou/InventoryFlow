@@ -1,0 +1,77 @@
+# Verification
+
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode syntax`
+  - Exit code: 0
+  - Key output: `.codex/hooks.json` parsed; syntax checks passed.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode security`
+  - Exit code: 0
+  - Key output: security checks passed.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode functional`
+  - Exit code: 0
+  - Key output: no `app/` Maven project found; functional check skipped.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode stop`
+  - Exit code: 0
+  - Key output: JSON ok; functional check skipped; stop checks passed.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode commit-msg -CommitMessagePath <temp>`
+  - Exit code: 0
+  - Key output: commit-msg checks passed.
+- `codex debug prompt-input "hook workflow check"`
+  - Exit code: 0
+  - Key output: prompt input rendered successfully.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode pre-commit`
+  - Exit code: 1
+  - Expected: current branch is `main`, so the hook blocks agent commits.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode pre-push`
+  - Exit code: 1
+  - Expected: current branch is `main`, so the hook blocks agent pushes.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/install-git-hooks.ps1`
+  - Exit code: 1
+  - Blocker: `.git/config` is not writable in the current sandbox, so `core.hooksPath` could not be installed in this session.
+- `codex debug prompt-input "rules parse final check"`
+  - Exit code: 0
+  - Key output: prompt input rendered successfully after removing invalid `decision = "deny"` rules.
+- `Select-String -Path .codex\rules\default.rules -Pattern '^\s*decision\s*=\s*"deny"'`
+  - Exit code: 0
+  - Key output: no matching rule field output, confirming no active deny decision remains.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/codex-stop-hook.ps1`
+  - Exit code: 0
+  - Key output: check logs were written to stderr; stdout remained empty for Codex Stop hook compatibility.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode syntax`
+  - Exit code: 0
+  - Key output: visible start, JSON, Codex policy, and pass messages were printed.
+- `Get-Content -Raw .codex/hooks.json | ConvertFrom-Json | Out-Null`
+  - Exit code: 0
+  - Key output: `hooks.json valid`.
+- `codex debug prompt-input "verify visible hook output"`
+  - Exit code: 0
+  - Key output: Codex prompt input rendered successfully with updated hook configuration.
+- `cmd /c "echo InventoryFlow PreToolUse blocked git push to main/master. Push work/*, feature/*, or release/* only. 1>&2 & exit /b 2"`
+  - Exit code: non-zero as reported by the shell tool.
+  - Key output: visible PreToolUse block reason was printed.
+- `codex debug prompt-input "verify visible hook output final"`
+  - Exit code: 0
+  - Key output: Codex prompt input rendered successfully after switching PreToolUse output to `cmd /c`.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/codex-stop-hook.ps1`
+  - Exit code: non-zero on first pass by design.
+  - Key output: asked the agent to show a conversation-visible `Hook Summary` before the final answer.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/codex-stop-hook.ps1`
+  - Exit code: 0 on second pass.
+  - Key output: Stop checks passed and `.codex/hook-status/stop-success-summary-prompted.txt` was cleared.
+- `codex debug prompt-input "verify conversation visible stop hook summary"`
+  - Exit code: 0
+  - Key output: Codex prompt input rendered successfully after the Stop hook reporting change.
+- `Start-Process powershell ... harness/hooks/codex-stop-hook.ps1`
+  - Exit code: 2 on first pass.
+  - Key output: Stop hook asked the agent to show a conversation-visible `Hook Summary`.
+- `Start-Process powershell ... harness/hooks/codex-stop-hook.ps1`
+  - Exit code: 0 on second pass.
+  - Key output: Stop hook passed and the temp prompt marker was cleared.
+- `rg -a -n -C 2 "invalid stop hook JSON|hook returned invalid stop hook JSON output|stop hook JSON|hook JSON" <codex.exe>`
+  - Exit code: 0
+  - Key output: matched `hooks\src\events\stop.rs`, `hook returned invalid stop hook JSON output`, and Stop response fields including `continue`, `stopReason`, `suppressOutput`, and `systemMessage`.
+- `rg -a -n -C 3 "Stop hook exited with code 2|continuation prompt" <codex.exe>`
+  - Exit code: 0
+  - Key output: matched `Stop hook exited with code 2 but did not write a continuation prompt to stderr`.
+- `codex exec ...` temporary Stop hook experiment
+  - Exit code: 1
+  - Key output: blocked before Stop hook execution by local network/socket permission errors connecting to `api.openai.com`; not used as proof.

@@ -1,0 +1,86 @@
+# Harness Context Map
+
+Use this file to decide which project documents to read before acting.
+
+## Default Context
+
+For any task that may change product behavior, harness workflow, verification rules, or project policy, start with:
+
+1. `AGENTS.md`
+2. This file
+3. The task-specific documents below
+
+## Requirements Context
+
+Use when changing product behavior, API behavior, or acceptance criteria.
+
+Read:
+
+- `docs/domain/domain-rules.md`
+- `docs/domain/invariants.md`
+- `docs/domain/state-machine.md`
+- `docs/harness/episode-format.md`
+
+Expected output:
+
+- Updated requirement or domain document.
+- Updated acceptance criteria.
+- Episode record only if the persistence threshold in `docs/harness/episode-format.md` is met.
+
+## Java Implementation Context
+
+Use when adding or changing Java application code.
+
+Read:
+
+- `docs/domain/invariants.md`
+- `docs/domain/domain-rules.md`
+- `docs/domain/state-machine.md`
+- `docs/engineering/technical-guidelines.md`
+- `docs/engineering/verification.md`
+- Related code and tests under `app/`
+
+Expected output:
+
+- Tests for the changed behavior.
+- Minimal implementation.
+- Verification result.
+- Episode record only if the persistence threshold in `docs/harness/episode-format.md` is met.
+
+## Debugging Context
+
+Use when tests fail, behavior is wrong, or an invariant appears violated.
+
+Read:
+
+- `docs/engineering/failure-attribution.md`
+- `docs/domain/invariants.md`
+- `docs/domain/state-machine.md`
+- `docs/engineering/verification.md`
+- Failing output and related code.
+
+Expected output:
+
+- Root cause.
+- Regression test or preserved failing test.
+- Fix.
+- Verification result.
+- Failure attribution in the episode final report.
+
+## Harness Context
+
+Use when changing prompts, scripts, context routing, verification workflow, or episode structure.
+
+Read:
+
+- `docs/harness/overview.md`
+- `docs/harness/context-map.md`
+- `docs/harness/harness-evolution.md`
+- `docs/harness/episode-format.md`
+- `docs/harness/rag-mcp-usage.md`
+- `docs/harness/hooks.md` when changing hook-based checks or autonomous Git gates.
+
+Expected output:
+
+- Updated harness document or script.
+- No Java business code changes unless explicitly required.

@@ -1,0 +1,67 @@
+# Harness Hooks
+
+InventoryFlow uses hooks to connect autonomous Git work with verification and safety checks.
+
+## Layers
+
+- `.codex/hooks.json` defines Codex lifecycle hooks for this project. The `Stop` hook runs `harness/hooks/codex-stop-hook.ps1`, which preserves stdout for Codex's optional Stop hook JSON response and sends check logs to stderr.
+- `.githooks/` contains Git hooks that enforce branch, commit-message, and pre-push policy.
+- `harness/hooks/inventoryflow-checks.ps1` is the shared implementation used by both layers.
+
+Run this once after cloning or after hooks are added:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/install-git-hooks.ps1
+```
+
+This sets `core.hooksPath` to `.githooks` for the local repository.
+
+## Codex Permission Policy
+
+Codex's Windows `workspace-write` sandbox treats `.git` and `.codex` as
+managed read-only paths in this repository. InventoryFlow therefore permits
+project-level `danger-full-access` only when approval prompts remain enabled:
+
+```toml
+approval_policy = "on-request"
+sandbox_mode = "danger-full-access"
+```
+
+Do not use `approval_policy = "never"` with `danger-full-access`, and do not use
+`--dangerously-bypass-approvals-and-sandbox`. Dangerous actions must remain
+visible to the user for approval.
+
+## Codex Stop Hook Output Contract
+
+Codex treats non-empty Stop hook stdout as structured hook JSON. Normal logs on stdout can produce `hook returned invalid stop hook JSON output`. For that reason, project Stop hooks must either emit no stdout or emit a deliberately validated Stop hook JSON response. Human-readable diagnostics, command output, and test logs must go to stderr.
+
+All InventoryFlow hooks should produce visible status output. Git hooks write normal progress to stdout. Codex hooks must keep stdout reserved for hook protocol JSON, so their raw progress and diagnostics go to stderr.
+
+The Stop hook must not turn successful checks into a non-zero continuation cycle. When Stop checks pass, `harness/hooks/codex-stop-hook.ps1` exits `0` and emits valid Codex hook JSON on stdout with a `systemMessage` that tells the agent to report a Hook Summary in the final response. Ordinary stdout/stderr from successful hooks is not guaranteed to be shown directly in the Codex CLI transcript. When Stop checks fail, the hook blocks completion so the failed check can be reported and fixed.
+
+Stop hooks are also responsible for blocking an agent from finishing when required checks fail. For Codex, the failure path is:
+
+- write an actionable continuation prompt to stderr;
+- exit with code `2`;
+- keep stdout empty unless returning validated Stop hook JSON.
+
+The shared check script logs start, per-check status, failures, and success. `harness/hooks/codex-stop-hook.ps1` is the Codex adapter that captures shared check output, writes human-readable hook text to a temp log, replays that log through `cmd.exe` to stderr, and keeps stdout reserved for Codex hook JSON. Do not use PowerShell `Write-Host`, `Write-Warning`, or `Write-Error` in the Codex Stop adapter; in this environment they can either pollute stdout or turn diagnostics into hook failures.
+
+## Checks
+
+- Syntax: validates changed JSON files and checks `.codex/config.toml` for unsafe sandbox settings.
+- Security: allows `sandbox_mode = "danger-full-access"` only with `approval_policy = "on-request"`, blocks dangerous sandbox bypass flags, and scans changed files for common secret patterns.
+- Branch policy: blocks commits on `master` or `main`; repository changes must be committed from `work/*`.
+- Push policy: allows agent pushes only from `work/*`, `feature/*`, or `release/*`; direct pushes to `master` or `main` remain forbidden.
+- Commit message: requires `TurInv-[任务号] "本次改动说明"` plus `原因:`, `改动:`, and `影响:` lines.
+- Functional: runs `app\mvnw.cmd test` when `app/` exists; skips with a clear message while the Java app is absent.
+
+## Workflow Placement
+
+1. Create or switch to a `work/*` branch.
+2. Make changes and run targeted checks locally.
+3. Commit with the required `TurInv-*` message format.
+4. Push the `work/*` branch and open an MR into the matching `feature/*` branch.
+5. Use review skills or a review agent before promotion to `feature/*` and then `release/*`.
+
+Only the user may approve release-to-`master`.

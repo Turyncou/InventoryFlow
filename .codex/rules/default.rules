@@ -1,0 +1,44 @@
+# Allow Codex to run the Git publication flow for this trusted project.
+#
+# Safety boundary: `.codex/config.toml` intentionally uses
+# `sandbox_mode = "workspace-write"` so autonomous work cannot modify system
+# files. Do not switch this project back to `danger-full-access` merely to make
+# Git publication work.
+#
+# Branch boundary: agents must not push to `master` or `main`. Work happens on
+# work/* branches, then enters feature and release branches through MR review.
+# This rules file uses allow rules only because the current Codex rules parser
+# rejects `decision = "deny"`, and it treats each pattern segment as a complete
+# argv token rather than a glob. Branch namespace blocking is enforced by
+# .codex/hooks.json and .githooks/pre-push.
+
+prefix_rule(
+    pattern = ["git", "add"],
+    decision = "allow",
+    justification = "InventoryFlow permits autonomous staging after verification.",
+    match = [
+        "git add .",
+        "git add AGENTS.md",
+        "git add .codex/config.toml .codex/instructions.md .codex/rules/default.rules",
+    ],
+)
+
+prefix_rule(
+    pattern = ["git", "commit"],
+    decision = "allow",
+    justification = "InventoryFlow permits autonomous commits only with message format: TurInv-[任务号] \"本次改动说明\" followed by 原因, 改动, 影响 lines.",
+    match = [
+        "git commit -m \"TurInv-123 \\\"更新提交策略\\\"\"",
+    ],
+)
+
+prefix_rule(
+    pattern = ["git", "push", "origin"],
+    decision = "allow",
+    justification = "InventoryFlow permits pushes to reviewed branch namespaces; hooks block main/master and invalid branch flows.",
+    match = [
+        "git push origin work/TurInv-001-codex-policy",
+        "git push origin feature/TurInv-001-codex-policy",
+        "git push origin release/2026-07-10",
+    ],
+)

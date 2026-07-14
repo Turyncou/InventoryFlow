@@ -1,0 +1,208 @@
+param(
+    [ValidateSet("quick", "syntax", "security", "functional", "pre-commit", "commit-msg", "pre-push", "stop")]
+    [string]$Mode = "quick",
+    [string]$CommitMessagePath = ""
+)
+
+$ErrorActionPreference = "Stop"
+if (Get-Variable -Name PSNativeCommandUseErrorActionPreference -ErrorAction SilentlyContinue) {
+    $PSNativeCommandUseErrorActionPreference = $false
+}
+
+function Write-Check {
+    param([string]$Message)
+    Write-Host "[InventoryFlow hook] $Message"
+}
+
+function Get-RepoRoot {
+    $root = git rev-parse --show-toplevel 2>$null
+    if (-not $root) {
+        throw "Not inside a Git repository."
+    }
+    return (Resolve-Path $root).Path
+}
+
+function Assert-InRepo {
+    param([string]$RepoRoot)
+    $current = (Resolve-Path (Get-Location)).Path
+    if (-not $current.StartsWith($RepoRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "Current directory is outside repository root: $current"
+    }
+}
+
+function Get-ChangedFiles {
+    param([switch]$Staged)
+    if ($Staged) {
+        return @(cmd.exe /d /c "git diff --cached --name-only --diff-filter=ACMRT 2>nul")
+    }
+    return @(cmd.exe /d /c "git diff --name-only --diff-filter=ACMRT 2>nul"; cmd.exe /d /c "git ls-files --others --exclude-standard 2>nul")
+}
+
+function Assert-BranchPolicy {
+    param([switch]$ForPush)
+    $branch = (git branch --show-current).Trim()
+    if (-not $branch) {
+        throw "Detached HEAD is not allowed for autonomous work."
+    }
+    if ($branch -in @("master", "main")) {
+        throw "Agents must not commit or push directly on $branch."
+    }
+    if ($ForPush) {
+        if ($branch -notmatch "^(work|feature|release)/") {
+            throw "Push branch must be work/*, feature/*, or release/*. Current: $branch"
+        }
+    } elseif ($branch -notmatch "^work/") {
+        throw "Repository changes must be committed from work/* branches. Current: $branch"
+    }
+    Write-Check "Branch policy ok: $branch"
+}
+
+function Assert-CommitMessage {
+    param([string]$Path)
+    if (-not $Path -or -not (Test-Path -LiteralPath $Path)) {
+        throw "Commit message file was not provided."
+    }
+    $message = Get-Content -Raw -Encoding UTF8 -LiteralPath $Path
+    $lines = @($message -split "\r?\n")
+    if ($lines.Count -lt 1 -or $lines[0] -notmatch '^TurInv-\d+\s+".+"$') {
+        throw 'Commit subject must match: TurInv-[task-number] "change summary"'
+    }
+    $reasonLabel = "$([char]0x539f)$([char]0x56e0):"
+    $changeLabel = "$([char]0x6539)$([char]0x52a8):"
+    $impactLabel = "$([char]0x5f71)$([char]0x54cd):"
+    foreach ($label in @($reasonLabel, $changeLabel, $impactLabel)) {
+        if (-not ($lines | Where-Object { $_.StartsWith($label) })) {
+            throw "Commit message must include reason/change/impact lines using the required Chinese labels."
+        }
+    }
+    Write-Check "Commit message format ok."
+}
+
+function Test-JsonFiles {
+    param([string[]]$Files)
+    $jsonFiles = @($Files | Where-Object { $_ -like "*.json" })
+    if ($jsonFiles.Count -eq 0) {
+        Write-Check "JSON check skipped: no changed JSON files."
+        return
+    }
+    foreach ($file in $jsonFiles) {
+        if (Test-Path -LiteralPath $file) {
+            Get-Content -Raw -LiteralPath $file | ConvertFrom-Json | Out-Null
+            Write-Check "JSON ok: $file"
+        }
+    }
+}
+
+function Test-CodexPolicy {
+    if (Test-Path -LiteralPath ".codex/config.toml") {
+        $config = Get-Content -Raw -LiteralPath ".codex/config.toml"
+        $usesDangerFullAccess = $config -match '(?m)^\s*sandbox_mode\s*=\s*"danger-full-access"\s*$'
+        $usesApprovalPrompts = $config -match '(?m)^\s*approval_policy\s*=\s*"on-request"\s*$'
+        if ($usesDangerFullAccess -and -not $usesApprovalPrompts) {
+            throw ".codex/config.toml may use danger-full-access only with approval_policy = `"on-request`"."
+        }
+        if ($config -match "--dangerously-bypass-approvals-and-sandbox") {
+            throw "Do not configure Codex to bypass approvals and sandboxing."
+        }
+    }
+    Write-Check "Codex policy ok."
+}
+
+function Test-SecurityPatterns {
+    param([string[]]$Files)
+    $patterns = @(
+        "AKIA[0-9A-Z]{16}",
+        "-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----",
+        "(?i)(api[_-]?key|secret|password)\s*=\s*['""][^'""]{12,}['""]"
+    )
+    foreach ($file in $Files) {
+        if (-not (Test-Path -LiteralPath $file)) { continue }
+        if ((Get-Item -LiteralPath $file).Length -gt 1048576) { continue }
+        $text = Get-Content -Raw -LiteralPath $file -ErrorAction SilentlyContinue
+        foreach ($pattern in $patterns) {
+            if ($text -match $pattern) {
+                throw "Potential secret detected in $file. Review before committing."
+            }
+        }
+    }
+    Write-Check "Security pattern check ok: $($Files.Count) file(s) scanned."
+}
+
+function Invoke-FunctionalChecks {
+    if (Test-Path -LiteralPath "app/mvnw.cmd") {
+        Push-Location app
+        try {
+            Write-Check "Running .\mvnw.cmd test"
+            .\mvnw.cmd test
+        } finally {
+            Pop-Location
+        }
+        return
+    }
+    if (Test-Path -LiteralPath "app/pom.xml") {
+        Push-Location app
+        try {
+            Write-Check "Running mvn test"
+            mvn test
+        } finally {
+            Pop-Location
+        }
+        return
+    }
+    Write-Check "No app Maven project found; functional check skipped."
+}
+
+try {
+    $repoRoot = Get-RepoRoot
+    Set-Location $repoRoot
+    Assert-InRepo $repoRoot
+    Write-Check "Starting $Mode checks."
+
+    switch ($Mode) {
+        "commit-msg" {
+            Assert-CommitMessage $CommitMessagePath
+        }
+        "pre-commit" {
+            Assert-BranchPolicy
+            $files = Get-ChangedFiles -Staged
+            Test-JsonFiles $files
+            Test-CodexPolicy
+            Test-SecurityPatterns $files
+        }
+        "pre-push" {
+            Assert-BranchPolicy -ForPush
+            Test-CodexPolicy
+        }
+        "syntax" {
+            $files = Get-ChangedFiles
+            Test-JsonFiles $files
+            Test-CodexPolicy
+        }
+        "security" {
+            $files = Get-ChangedFiles
+            Test-CodexPolicy
+            Test-SecurityPatterns $files
+        }
+        "functional" {
+            Invoke-FunctionalChecks
+        }
+        "stop" {
+            $files = Get-ChangedFiles
+            Test-JsonFiles $files
+            Test-CodexPolicy
+            Test-SecurityPatterns $files
+            Invoke-FunctionalChecks
+        }
+        default {
+            $files = Get-ChangedFiles
+            Test-JsonFiles $files
+            Test-CodexPolicy
+            Test-SecurityPatterns $files
+        }
+    }
+
+    Write-Check "$Mode checks passed."
+} catch {
+    Write-Host "[InventoryFlow hook] $Mode checks failed: $($_.Exception.Message)"
+    exit 1
+}
