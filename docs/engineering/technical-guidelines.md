@@ -48,3 +48,10 @@ inventoryflow
 
 Keep business logic in services. Controllers should validate request shape and delegate.
 
+## Java Coding Standard
+
+Follow the vendored Alibaba Java Development Manual skills under
+`.agents/skills/common/java-*` for Java code, tests, persistence, logging,
+security, and project structure. Use
+`.agents/skills/common/checking-java-syntax-style/SKILL.md` as the project
+router for running automated checks and selecting the relevant manual section.

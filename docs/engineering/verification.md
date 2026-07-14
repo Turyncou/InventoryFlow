@@ -4,6 +4,12 @@ Use this file to decide what proves correctness.
 
 ## Default Verification
 
+Run Java syntax and coding-style checks from the repository root:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/java-syntax-style-agent.ps1 -Compile
+```
+
 From `app/`, run:
 
 ```bash
@@ -38,4 +44,3 @@ If HTTP API behavior changes, include either:
 ## Completion Rule
 
 Do not claim completion unless verification was run and the result is recorded, or the exact blocker is documented.
-

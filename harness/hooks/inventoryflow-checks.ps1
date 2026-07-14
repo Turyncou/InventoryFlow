@@ -128,7 +128,24 @@ function Test-SecurityPatterns {
     Write-Check "Security pattern check ok: $($Files.Count) file(s) scanned."
 }
 
+function Invoke-JavaSyntaxStyleAgent {
+    param(
+        [switch]$Staged,
+        [switch]$Compile
+    )
+    $script = "harness/hooks/java-syntax-style-agent.ps1"
+    if (-not (Test-Path -LiteralPath $script)) {
+        throw "Java syntax/style agent script is missing: $script"
+    }
+    $args = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $script)
+    if ($Staged) { $args += "-Staged" }
+    if ($Compile) { $args += "-Compile" }
+    Write-Check "Running Java syntax/style agent."
+    powershell @args
+}
+
 function Invoke-FunctionalChecks {
+    Invoke-JavaSyntaxStyleAgent -Compile
     if (Test-Path -LiteralPath "app/mvnw.cmd") {
         Push-Location app
         try {
@@ -167,6 +184,7 @@ try {
             $files = Get-ChangedFiles -Staged
             Test-JsonFiles $files
             Test-CodexPolicy
+            Invoke-JavaSyntaxStyleAgent -Staged
             Test-SecurityPatterns $files
         }
         "pre-push" {
@@ -177,6 +195,7 @@ try {
             $files = Get-ChangedFiles
             Test-JsonFiles $files
             Test-CodexPolicy
+            Invoke-JavaSyntaxStyleAgent
         }
         "security" {
             $files = Get-ChangedFiles
@@ -190,6 +209,7 @@ try {
             $files = Get-ChangedFiles
             Test-JsonFiles $files
             Test-CodexPolicy
+            Invoke-JavaSyntaxStyleAgent
             Test-SecurityPatterns $files
             Invoke-FunctionalChecks
         }

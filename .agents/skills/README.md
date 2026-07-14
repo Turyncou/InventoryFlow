@@ -18,6 +18,14 @@ Common skills are reusable across projects. They can be replaced by upstream/com
 | `common/clarifying-requirements` | Convert vague requests into requirements, acceptance criteria, and non-goals. |
 | `common/writing-implementation-plans` | Create executable implementation plans before code changes. |
 | `common/test-driven-development` | Add or change behavior with tests first. |
+| `common/checking-java-syntax-style` | Run Java syntax, compile, and Alibaba-style coding checks. |
+| `common/java-coding-standards` | Full Alibaba Java programming rules. |
+| `common/java-design-standards` | Full Alibaba Java design rules. |
+| `common/java-exception-logging` | Full Alibaba Java exception and logging rules. |
+| `common/java-mysql-database` | Full Alibaba MySQL/database rules. |
+| `common/java-project-structure` | Full Alibaba Java project-structure rules. |
+| `common/java-security-standards` | Full Alibaba Java security rules. |
+| `common/java-unit-testing` | Full Alibaba Java unit-testing rules. |
 | `common/systematic-debugging` | Investigate root cause before fixing failures. |
 | `common/verification-before-completion` | Verify before claiming work is complete. |
 | `common/episode-reporting` | Record meaningful agent runs as episodes. |
