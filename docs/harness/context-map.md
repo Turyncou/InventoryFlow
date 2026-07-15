@@ -122,6 +122,8 @@ Read:
 - `docs/harness/requirement-development-command.md` when changing requirement
   start commands.
 - `docs/standards/project-tool-inventory.md`
+- `.codex/hooks.json`
+- `harness/hooks/codex-session-start-hook.ps1`
 - `harness/startup/collect-startup-context.ps1`
 - `harness/startup/start-codex-with-context.ps1`
 - `harness/startup/start-requirement-development.ps1` when changing requirement
@@ -130,6 +132,8 @@ Read:
 Expected output:
 
 - Startup and resume guidance points to `docs/plans/development-progress.md`.
+- Startup context collection is repository-scoped through the project
+  `SessionStart` hook, not a global Codex behavior.
 - Startup snapshot remains machine-local under `.codex/cache/`.
 - Durable project tool knowledge is updated in
   `docs/standards/project-tool-inventory.md`.

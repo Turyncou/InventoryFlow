@@ -37,6 +37,11 @@ Conversation command verification was corrected after user feedback:
 and explicitly avoids redefining official Codex slash commands such as
 `/status`.
 
+Startup-context behavior was also corrected: InventoryFlow now uses a
+repository-scoped Codex `SessionStart` hook to refresh
+`.codex/cache/startup-context.md` automatically when Codex starts or resumes in
+this project. Other project folders are unaffected.
+
 ## Failure Attribution
 
 Starting a requirement still required manual context refresh, branch planning,
@@ -45,5 +50,7 @@ apply inconsistently.
 
 ## Remaining Risks
 
-Full branch-creation verification should be run from a clean `release/*` branch
-or against an existing feature branch to avoid disturbing current work.
+The first real Codex restart in this repository may require the user to trust
+the new project hook in Codex's `/hooks` UI. Full branch-creation verification
+should be run from a clean `release/*` branch or against an existing feature
+branch to avoid disturbing current work.

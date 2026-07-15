@@ -48,3 +48,9 @@ the `@` prefix, with `@start-requirement` as the requirement development entry.
 Future command design must first distinguish examples from intended command
 names, then avoid official Codex slash-command names unless Codex provides a
 verified project command API.
+
+The user then clarified that startup context collection should not be a
+conversation command at all. It must happen automatically when Codex starts in
+the InventoryFlow project folder, and it must be project-scoped so other Codex
+sessions are unaffected. The harness now uses a repository `.codex/hooks.json`
+`SessionStart` hook for this startup behavior.

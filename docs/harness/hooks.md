@@ -4,11 +4,16 @@ InventoryFlow uses hooks to connect autonomous Git work with verification and sa
 
 ## Layers
 
-- `.codex/hooks.json` defines Codex lifecycle hooks for this project. The `Stop` hook runs `harness/hooks/codex-stop-hook.ps1`, which preserves stdout for Codex's optional Stop hook JSON response and sends check logs to stderr.
+- `.codex/hooks.json` defines Codex lifecycle hooks for this project. The
+  project-level `SessionStart` hook runs
+  `harness/hooks/codex-session-start-hook.ps1` on startup and resume to refresh
+  local startup context. The `Stop` hook runs
+  `harness/hooks/codex-stop-hook.ps1`, which preserves stdout for Codex's
+  optional Stop hook JSON response and sends check logs to stderr.
 - `.githooks/` contains Git hooks that enforce branch, commit-message, and pre-push policy.
 - `harness/hooks/inventoryflow-checks.ps1` is the shared implementation used by both layers.
-- `harness/startup/start-codex-with-context.ps1` is the project startup wrapper:
-  it refreshes local startup context, then starts Codex.
+- `harness/startup/start-codex-with-context.ps1` is the manual fallback startup
+  wrapper when Codex hooks are disabled or untrusted.
 
 Run this once after cloning or after hooks are added:
 
@@ -18,15 +23,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/install-git-ho
 
 This sets `core.hooksPath` to `.githooks` for the local repository.
 
-For normal Codex startup in this repository, use:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-codex-with-context.ps1
-```
-
-This writes `.codex/cache/startup-context.md` before launching Codex. The cache
-is local and ignored by Git; durable project tool knowledge belongs in
+For normal Codex startup in this trusted repository, start Codex from the
+project folder with the usual `codex` command. The project-level
+`SessionStart` hook writes `.codex/cache/startup-context.md` automatically. The
+cache is local and ignored by Git; durable project tool knowledge belongs in
 `docs/standards/project-tool-inventory.md`.
+
+If Codex reports that the project hook needs review, use the built-in `/hooks`
+UI in this repository to trust it. This project hook is not installed globally
+and does not affect Codex sessions started outside InventoryFlow.
 
 ## Codex Permission Policy
 
@@ -47,7 +52,11 @@ visible to the user for approval.
 
 Codex treats non-empty Stop hook stdout as structured hook JSON. Normal logs on stdout can produce `hook returned invalid stop hook JSON output`. For that reason, project Stop hooks must either emit no stdout or emit a deliberately validated Stop hook JSON response. Human-readable diagnostics, command output, and test logs must go to stderr.
 
-All InventoryFlow hooks should produce visible status output. Git hooks write normal progress to stdout. Codex hooks must keep stdout reserved for hook protocol JSON, so their raw progress and diagnostics go to stderr.
+All InventoryFlow hooks should produce visible status output. Git hooks write
+normal progress to stdout. Codex hooks must keep stdout reserved for hook
+protocol JSON when the event expects JSON, so their raw progress and diagnostics
+go to stderr. The SessionStart hook returns valid JSON with additional context
+on stdout and sends collector logs to stderr.
 
 The Stop hook must not turn successful checks into a non-zero continuation cycle. When Stop checks pass, `harness/hooks/codex-stop-hook.ps1` exits `0` and emits valid Codex hook JSON on stdout with a `systemMessage` that tells the agent to report a Hook Summary in the final response. Ordinary stdout/stderr from successful hooks is not guaranteed to be shown directly in the Codex CLI transcript. When Stop checks fail, the hook blocks completion so the failed check can be reported and fixed.
 

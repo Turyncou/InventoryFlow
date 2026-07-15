@@ -10,10 +10,14 @@ snapshot under `.codex/cache/startup-context.md`.
 ## Codex And Harness Tools
 
 - `.codex/config.toml`: project Codex runtime policy.
-- `.codex/hooks.json`: Codex lifecycle hooks. Current project hooks use Stop
-  checks and PreToolUse protection for direct pushes to `main` or `master`.
+- `.codex/hooks.json`: repository-scoped Codex lifecycle hooks. Current project
+  hooks refresh startup context on `SessionStart`, run Stop checks, and use
+  PreToolUse protection for direct pushes to `main` or `master`.
 - `harness/hooks/inventoryflow-checks.ps1`: shared syntax, security,
   functional, branch, and commit-message checks.
+- `harness/hooks/codex-session-start-hook.ps1`: project-level Codex
+  `SessionStart` adapter that refreshes startup context and returns valid hook
+  JSON.
 - `.githooks/pre-commit`: blocks unsafe branch commits and runs local checks.
 - `.githooks/commit-msg`: enforces the `TurInv-###` commit message format.
 - `.githooks/pre-push`: blocks forbidden pushes and runs push checks.
@@ -22,8 +26,9 @@ snapshot under `.codex/cache/startup-context.md`.
 
 - `harness/startup/collect-startup-context.ps1`: collects system information,
   installed tool versions, project signals, and a shallow directory overview.
-- `harness/startup/start-codex-with-context.ps1`: refreshes the startup context
-  snapshot, then starts `codex` with any supplied arguments.
+- `harness/startup/start-codex-with-context.ps1`: manual fallback wrapper that
+  refreshes the startup context snapshot, then starts `codex` with any supplied
+  arguments.
 - `docs/plans/development-progress.md`: cross-session progress handoff document
   that every new session must read after `AGENTS.md`.
 - `docs/harness/user-commands.md`: project-level conversation commands such as

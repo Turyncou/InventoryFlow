@@ -3,29 +3,38 @@
 InventoryFlow uses a startup context snapshot to reduce repeated repository
 and environment scanning after Codex starts.
 
-## Standard Startup
+## Automatic Project Startup
 
-Start Codex from this repository with:
+When Codex starts or resumes in this trusted repository, the project-level
+`SessionStart` hook in `.codex/hooks.json` automatically runs:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/codex-session-start-hook.ps1
+```
+
+The hook refreshes `.codex/cache/startup-context.md` before normal planning and
+adds a short reminder to the model context. This is repository-scoped; starting
+Codex outside InventoryFlow does not run this project hook.
+
+If Codex says the project hook needs review, open the built-in `/hooks` UI from
+this project and trust the InventoryFlow `SessionStart` hook.
+
+## Manual Fallback
+
+If hooks are disabled or untrusted, use the wrapper:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-codex-with-context.ps1
 ```
 
-Pass Codex arguments after the script name when needed:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-codex-with-context.ps1 --help
-```
-
-The wrapper runs `harness/startup/collect-startup-context.ps1` first, then
-starts `codex`.
+Pass Codex arguments after the script name when needed.
 
 After Codex starts, read:
 
 1. `AGENTS.md`
 2. `docs/plans/development-progress.md`
 3. `docs/harness/context-map.md`
-4. `docs/harness/user-commands.md`
+4. `.codex/cache/startup-context.md`
 5. The task-specific documents routed by the context map
 
 ## Start Requirement Development

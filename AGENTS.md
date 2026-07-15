@@ -58,7 +58,7 @@ InventoryFlow/
 | Grow or revise the harness | `docs/harness/harness-evolution.md`, `.agents/skills/common/evolving-harness/SKILL.md` |
 | Check learning signals or user model | `docs/harness/learning-signals.md`, `docs/harness/user-model.md` |
 | Check hook-based workflow gates | `docs/harness/hooks.md`, `.codex/hooks.json`, `harness/hooks/inventoryflow-checks.ps1` |
-| Refresh startup environment and tool context | `docs/harness/startup-context.md`, `docs/standards/project-tool-inventory.md`, `harness/startup/collect-startup-context.ps1` |
+| Refresh startup environment and tool context | `docs/harness/startup-context.md`, `docs/standards/project-tool-inventory.md`, `.codex/hooks.json`, `harness/hooks/codex-session-start-hook.ps1` |
 | Use project conversation commands | `docs/harness/user-commands.md` |
 | Start a requirement development flow | `docs/harness/requirement-development-command.md`, `harness/startup/start-requirement-development.ps1` |
 | Diagnose and fix a bug | `.agents/agents/bugfix-agent.md`, `docs/engineering/failure-attribution.md` |

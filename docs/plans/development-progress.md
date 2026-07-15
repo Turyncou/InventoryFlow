@@ -22,7 +22,8 @@ editing.
 
 ## Current Work Summary
 
-- Startup context snapshot command exists.
+- Startup context snapshot is automatically refreshed by the project-level
+  Codex `SessionStart` hook on startup and resume in this repository.
 - Requirement development start command exists.
 - Task-number ownership and MR timing rules have been corrected:
   - one feature owns one `TurInv-###`;
@@ -31,6 +32,9 @@ editing.
   - MR is opened only when the feature slice is complete, verified, accepted,
     and self-learning evidence exists.
 - Cross-session progress tracking is being added in this work branch.
+- The prior misunderstanding around conversation commands was corrected:
+  startup context collection is automatic at project Codex startup, not
+  triggered by a chat command.
 
 ## Open Items
 
