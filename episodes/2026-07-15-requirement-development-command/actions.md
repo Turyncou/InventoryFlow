@@ -28,3 +28,10 @@
   documentation to state that startup scanning is project-level, model-driven
   on the first user turn, and does not affect Codex sessions outside this
   repository.
+- Revised requirement start behavior so users provide only the requirement
+  description. The model now owns feature/release inference, similar-feature
+  detection, and deciding whether to reuse an unfinished feature or create a new
+  feature branch.
+- Updated `harness/startup/start-requirement-development.ps1` so
+  `-FeatureName`, `-FeatureBranch`, `-ReleaseBranch`, and `-TaskId` are optional
+  override inputs rather than required user inputs.

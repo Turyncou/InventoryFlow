@@ -59,3 +59,9 @@ The user further clarified the execution boundary: the hook should not scan for
 the model or inject captured scan output. The hook should install a first-turn
 instruction, and the model must actively run the project scan before handling
 the user's first request.
+
+The user clarified that starting requirement development should not require the
+user to name feature or release branches. The framework should infer those from
+current repository state, reuse an unfinished similar feature when appropriate,
+and only create a new feature from the current/latest release when no existing
+feature matches.

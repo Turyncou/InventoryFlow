@@ -39,6 +39,12 @@ user approval.
 
 ## Required Branch Flow
 
+Before creating a new feature branch, inspect existing unmerged `feature/*`
+branches, related `work/*` branches, requirement plans, and current iteration
+state. If the user's requirement belongs to an existing unfinished feature,
+create or switch to a matching `work/*` branch from that feature instead of
+creating another `feature/*` branch.
+
 Create a release branch from `master` when preparing a version:
 
 ```text

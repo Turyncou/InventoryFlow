@@ -26,6 +26,10 @@ editing.
   after project startup or resume. The project-level Codex `SessionStart` hook
   only installs that first-turn scan instruction.
 - Requirement development start command exists.
+- Requirement development now expects the user to provide only the requirement
+  description. The model scans existing release, feature, work, and requirement
+  plan context to decide whether to reuse an unfinished feature or create a new
+  feature from the current/latest release.
 - Task-number ownership and MR timing rules have been corrected:
   - one feature owns one `TurInv-###`;
   - work and bugfix branches reuse the feature task number;

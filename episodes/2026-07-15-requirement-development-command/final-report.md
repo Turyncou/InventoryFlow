@@ -43,6 +43,11 @@ instruction. On the first user turn, the model actively refreshes and reads
 startup context before handling the request. Other project folders are
 unaffected.
 
+Requirement-start behavior was corrected so the user only needs to provide the
+requirement description. The model scans branch and planning context, reuses a
+similar unfinished feature when clear, or creates a new feature from the
+current/latest release when needed.
+
 ## Failure Attribution
 
 Starting a requirement still required manual context refresh, branch planning,

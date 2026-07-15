@@ -26,15 +26,13 @@ manually remembering the branch and startup-context sequence.
 Example:
 
 ```text
-@start-requirement feature=inventory-reservation release=release/0.1.0 requirement="用户可以冻结库存并创建待支付订单"
+@start-requirement 用户可以冻结库存并创建待支付订单
 ```
 
 Equivalent multiline form:
 
 ```text
 @start-requirement
-feature: inventory-reservation
-release: release/0.1.0
 requirement: 用户可以冻结库存并创建待支付订单
 ```
 
@@ -43,14 +41,21 @@ When the user sends this command:
 1. Read `docs/plans/development-progress.md`,
    `docs/harness/requirement-development-command.md`, and
    `docs/harness/git-branching-policy.md`.
-2. Parse `feature`, `release`, `requirement`, optional `task`, and optional
-   `extra=true`.
-3. If required fields are missing, ask a concise clarification before running
-   any mutating command.
-4. When enough information exists, run
-   `harness/startup/start-requirement-development.ps1` with the matching
+2. Treat all text after the command as the requirement description unless a
+   multiline `requirement:` field is present.
+3. Scan current branches, release branches, existing feature branches, and
+   requirement plans.
+4. If an existing unmerged feature branch appears to represent the same or very
+   similar feature, reuse that feature and create or switch to its work branch.
+5. Otherwise choose the current or latest release branch, creating a release
+   branch from `main` or `master` only when no release branch exists, then
+   create a new feature branch and work branch.
+6. Infer a stable English feature slug from the requirement. Ask a concise
+   clarification only when multiple existing features are plausible or the
+   release choice is unsafe.
+7. Run `harness/startup/start-requirement-development.ps1` with the inferred
    parameters.
-5. Report the selected task number, feature branch, work branch, requirement
+8. Report the selected task number, feature branch, work branch, requirement
    plan file, and next analysis step.
 
 This command does not commit, push, open an MR, or merge. MR timing remains

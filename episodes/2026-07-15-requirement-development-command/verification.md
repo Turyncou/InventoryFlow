@@ -47,6 +47,15 @@
 - `codex debug prompt-input "first turn model driven startup scan"`
   - Exit code: 0
   - Result: Codex prompt input rendered successfully.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-requirement-development.ps1 -Requirement "inventory reservation test" -TaskId "TurInv-999" -NoBranch -AllowDirty`
+  - Exit code: 0
+  - Result: command accepted requirement-only startup and inferred
+    `feature/TurInv-999-inventory-reservation-test` plus matching work branch.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-requirement-development.ps1 -Requirement "startup context continuation" -FeatureBranch "feature/startup-context-inventory" -NoBranch -AllowDirty`
+  - Exit code: 0
+  - Result: command reused the supplied existing feature and inferred
+    `TurInv-011` from the matching work branch.
+- Removed temporary requirement plans created by both verification runs.
 
 ## Correction Verification
 
