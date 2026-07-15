@@ -5,9 +5,10 @@ description: Use when a user wants to start development for a new requirement, f
 
 # Start Requirement Development
 
-Use this skill to turn a user-provided requirement into an InventoryFlow
-development start: context refresh, branch selection, requirement plan creation,
-and handoff into the role-agent workflow.
+Use this repository-level skill as the InventoryFlow command-like entry for
+starting requirement development. It turns a user-provided requirement into:
+context refresh, branch selection, requirement plan creation, and handoff into
+the role-agent workflow.
 
 ## Inputs
 
@@ -97,5 +98,6 @@ Otherwise proceed and make the inference explicit in the report.
 ## Compatibility
 
 `@start-requirement` remains a project conversation shortcut documented in
-`docs/harness/user-commands.md`. This skill is the preferred Codex-discoverable
-entry point for the same workflow.
+`docs/harness/user-commands.md`. This repository-level skill is the preferred
+Codex-discoverable entry point for the same workflow. Do not try to register a
+native `/start-requirement` command for this project.

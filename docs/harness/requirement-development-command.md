@@ -5,7 +5,7 @@ manual setup and less repeated context scanning.
 
 ## Command
 
-Preferred Codex skill entry:
+Preferred repository-level skill entry:
 
 ```text
 $start-requirement-development 用户可以冻结库存并创建待支付订单
@@ -19,6 +19,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-requir
 ```
 
 ## What It Does
+
+The preferred entry is a repository-level Codex skill, not a native slash
+command. This gives InventoryFlow a project-specific command-like workflow
+without conflicting with official `/` commands.
 
 - Refreshes `.codex/cache/startup-context.md`.
 - Reuses a supplied or similar existing `feature/*` branch when available.

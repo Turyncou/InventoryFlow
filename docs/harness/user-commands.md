@@ -1,10 +1,14 @@
 # User Conversation Commands
 
-This file defines project-level conversation commands for InventoryFlow.
+This file defines project-level conversation shortcuts for InventoryFlow.
 
 These commands are handled by the agent through project instructions. They are
 not Codex CLI native slash-command registrations. Do not define, override, or
 reinterpret official Codex slash commands such as `/status`.
+
+For command-like workflows that should be discoverable by Codex, prefer
+repository-level skills under `.agents/skills/`. Skills are the project-level
+command surface; `@` shortcuts are compatibility affordances.
 
 ## Command Rules
 
@@ -18,10 +22,10 @@ reinterpret official Codex slash commands such as `/status`.
 - Official Codex slash commands remain owned by Codex and must not be documented
   here as project commands.
 
-## Preferred Skill Entry
+## Preferred Repository Skill Entry
 
 Use `$start-requirement-development <requirement>` when you want Codex to start
-a requirement through a discoverable skill.
+a requirement through a discoverable repository-level skill.
 
 `@start-requirement` remains a project conversation shortcut for the same
 workflow. It is not a Codex native slash command and will not appear in the `/`
@@ -86,6 +90,6 @@ conversation box. Also update:
 Avoid official Codex slash-command names. Prefer project-prefixed names such as
 `@start-requirement`.
 
-For commands that should be discoverable by Codex skill lookup, create or update
-a project skill under `.agents/skills/` instead of trying to register a native
-slash command.
+For command-like workflows that should be discoverable by Codex skill lookup,
+create or update a repository-level skill under `.agents/skills/` instead of
+trying to register a native slash command.

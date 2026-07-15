@@ -30,9 +30,10 @@ editing.
   after project startup or resume. The project-level Codex `SessionStart` hook
   only installs that first-turn scan instruction.
 - Requirement development start command exists.
-- Requirement development is now exposed as the project skill
+- Requirement development is now exposed as the repository-level project skill
   `$start-requirement-development`; `@start-requirement` remains only as a
-  compatibility conversation shortcut.
+  compatibility conversation shortcut, and native `/` commands remain Codex
+  owned.
 - Requirement development now expects the user to provide only the requirement
   description. The model scans existing release, feature, work, and requirement
   plan context to decide whether to reuse an unfinished feature or create a new
