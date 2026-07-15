@@ -4,10 +4,19 @@ InventoryFlow uses role agents as lightweight operating contracts. They are
 stored under `.agents/agents/` and are intentionally simpler than a full
 multi-agent runtime.
 
+Use `docs/harness/agent-depth-policy.md` for the shared standard each role
+agent must meet: practical checklist, evidence rule, output template, and
+blocker handling.
+
 ## External Patterns Reused
 
 - MetaGPT: role-based software company workflow and SOP separation.
 - SWE-agent and OpenHands: issue-to-code, test, iterate, and PR review patterns.
+- Cucumber BDD: discovery, formulation, automation-ready examples, and
+  acceptance criteria.
+- Test pyramid and Google testing practice: risk-based test depth and input
+  coverage.
+- OWASP WSTG: security abuse cases for external input, auth, and persistence.
 - LangGraph, AutoGen, and CrewAI: useful future orchestration options, not a
   default dependency for this repository yet.
 - Playwright: browser E2E, screenshots, and accessibility-oriented assertions

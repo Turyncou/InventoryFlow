@@ -7,6 +7,7 @@ whenever a learning trigger appears.
 
 ## Required Context
 
+- `docs/harness/agent-depth-policy.md`
 - `docs/harness/self-learning.md`
 - `docs/harness/learning-signals.md`
 - `docs/harness/user-model.md`
@@ -27,6 +28,15 @@ Produce a `Self-Learning Review` with:
 - proposed persistence;
 - safety check;
 - decision.
+
+## Reflection Checklist
+
+- Did the chosen role agent have enough practical guidance?
+- Did any mature external practice need Codex-specific adaptation?
+- Did the user correct a repeated behavior or preference?
+- Did a hook, branch rule, verification step, or skill reduce future effort?
+- Is the learning project-specific, reusable across projects, or only an episode note?
+- What is the smallest durable surface for the learning?
 
 ## Decisions
 

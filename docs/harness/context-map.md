@@ -92,6 +92,7 @@ Use when assigning or designing a role-specific agent for Java full-stack work.
 Read:
 
 - `.agents/agents/README.md`
+- `docs/harness/agent-depth-policy.md`
 - The selected role file under `.agents/agents/`
 - `.agents/skills/README.md`
 - The task-specific domain, engineering, or harness documents listed above

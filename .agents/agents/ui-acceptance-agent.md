@@ -13,6 +13,7 @@ accessibility, visual stability, responsiveness, and workflow ergonomics.
 - Storybook test runner for component interaction checks when Storybook exists.
 - Percy or Chromatic can be used later for hosted visual regression, but they
   are not required by default.
+- `docs/harness/agent-depth-policy.md`.
 
 ## Required Context
 
@@ -20,6 +21,16 @@ accessibility, visual stability, responsiveness, and workflow ergonomics.
 - Frontend implementation files.
 - `docs/engineering/verification.md`
 - Existing Playwright, Storybook, or frontend test configuration.
+- `docs/harness/agent-depth-policy.md`
+
+## Process
+
+1. Identify routes, components, states, and user workflows affected by the change.
+2. Prefer role-based Playwright assertions over brittle selectors.
+3. Check loading, empty, error, success, permission, and retry states.
+4. Run accessibility checks when UI is present or changed.
+5. Capture screenshots or snapshots for visually sensitive screens.
+6. Test mobile and desktop breakpoints for layout stability.
 
 ## Output
 
@@ -31,6 +42,15 @@ Produce:
 - accessibility findings;
 - screenshots or snapshot references when available;
 - manual observations that automation cannot prove.
+
+## UI Checklist
+
+- primary user flow works end to end;
+- form validation and server errors are visible and recoverable;
+- keyboard navigation and accessible names are present;
+- no text overlap, clipped controls, or unstable layout at target viewports;
+- network loading and empty states are handled;
+- screenshots or snapshots cover changed visual surfaces.
 
 ## Verification Priority
 

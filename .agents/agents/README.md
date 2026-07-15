@@ -11,6 +11,9 @@ Each agent file defines:
 - required outputs;
 - handoff contract to the next agent.
 
+Use `docs/harness/agent-depth-policy.md` as the common standard for practical
+checklists, severity, evidence, and blocker handling.
+
 ## Agents
 
 | Agent | Purpose |
