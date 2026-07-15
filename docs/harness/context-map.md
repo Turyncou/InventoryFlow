@@ -116,9 +116,13 @@ snapshots, or persistent project tool inventory.
 Read:
 
 - `docs/harness/startup-context.md`
+- `docs/harness/requirement-development-command.md` when changing requirement
+  start commands.
 - `docs/standards/project-tool-inventory.md`
 - `harness/startup/collect-startup-context.ps1`
 - `harness/startup/start-codex-with-context.ps1`
+- `harness/startup/start-requirement-development.ps1` when changing requirement
+  start commands.
 
 Expected output:
 
@@ -129,6 +133,24 @@ Expected output:
 
 Maintaining startup context should reduce repeated discovery work without
 turning volatile local data into committed project truth.
+
+## Requirement Development Start
+
+Use when starting a new requirement implementation from the command line.
+
+Read:
+
+- `docs/harness/requirement-development-command.md`
+- `docs/harness/git-branching-policy.md`
+- `docs/plans/requirements/` for existing requirement starts
+- The generated requirement start file after the command runs
+
+Expected output:
+
+- Feature branch represents the requirement's functional scope.
+- Work branch is short-lived and belongs to the feature branch.
+- Requirement plan exists under `docs/plans/requirements/`.
+- Startup context has been refreshed before planning or implementation.
 
 ## Agent Role Context
 

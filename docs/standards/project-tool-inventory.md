@@ -24,6 +24,9 @@ snapshot under `.codex/cache/startup-context.md`.
   installed tool versions, project signals, and a shallow directory overview.
 - `harness/startup/start-codex-with-context.ps1`: refreshes the startup context
   snapshot, then starts `codex` with any supplied arguments.
+- `harness/startup/start-requirement-development.ps1`: starts a requirement
+  development flow by refreshing startup context, preparing feature/work
+  branches, and writing a planning artifact.
 - `.codex/cache/startup-context.md`: local generated startup snapshot. This path
   is ignored by Git and may differ by machine.
 

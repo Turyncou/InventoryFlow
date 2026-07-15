@@ -58,6 +58,7 @@ InventoryFlow/
 | Check learning signals or user model | `docs/harness/learning-signals.md`, `docs/harness/user-model.md` |
 | Check hook-based workflow gates | `docs/harness/hooks.md`, `.codex/hooks.json`, `harness/hooks/inventoryflow-checks.ps1` |
 | Refresh startup environment and tool context | `docs/harness/startup-context.md`, `docs/standards/project-tool-inventory.md`, `harness/startup/collect-startup-context.ps1` |
+| Start a requirement development flow | `docs/harness/requirement-development-command.md`, `harness/startup/start-requirement-development.ps1` |
 | Diagnose and fix a bug | `.agents/agents/bugfix-agent.md`, `docs/engineering/failure-attribution.md` |
 | Choose a role agent for a workflow stage | `.agents/agents/README.md` |
 | Find reusable or project-bound skills | `.agents/skills/README.md` |
@@ -71,6 +72,7 @@ InventoryFlow/
 | Test failure or wrong behavior | `docs/engineering/failure-attribution.md`, `docs/domain/invariants.md`, `docs/engineering/verification.md` |
 | Harness workflow or prompt changes | `docs/harness/overview.md`, `docs/harness/context-map.md`, `docs/harness/episode-format.md` |
 | Startup context or project tool inventory changes | `docs/harness/startup-context.md`, `docs/standards/project-tool-inventory.md`, `docs/harness/context-map.md` |
+| Requirement development command changes | `docs/harness/requirement-development-command.md`, `docs/harness/git-branching-policy.md`, `docs/harness/context-map.md` |
 | RAG/MCP retrieval decisions | `docs/harness/rag-mcp-usage.md`, then the relevant domain or engineering document |
 | Documentation structure changes | `docs/README.md`, `docs/harness/context-map.md`, `docs/harness/harness-evolution.md` |
 

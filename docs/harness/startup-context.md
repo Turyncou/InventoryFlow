@@ -20,6 +20,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-codex-
 The wrapper runs `harness/startup/collect-startup-context.ps1` first, then
 starts `codex`.
 
+## Start Requirement Development
+
+Use `harness/startup/start-requirement-development.ps1` when beginning work on a
+specific requirement. It refreshes startup context, prepares the feature/work
+branch pair, and writes a requirement start file under `docs/plans/requirements/`.
+
+See `docs/harness/requirement-development-command.md` for parameters and branch
+rules.
+
 ## Snapshot Contents
 
 The generated local snapshot is written to:

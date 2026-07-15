@@ -1,0 +1,40 @@
+# Final Report
+
+## Task
+
+Design and implement a command for starting requirement development.
+
+## Context Used
+
+Harness evolution skill, branch policy, startup context docs, episode format,
+context map, and project tool inventory.
+
+## Files Changed
+
+- `AGENTS.md`
+- `docs/harness/context-map.md`
+- `docs/harness/requirement-development-command.md`
+- `docs/harness/startup-context.md`
+- `docs/plans/README.md`
+- `docs/plans/requirements/README.md`
+- `docs/standards/project-tool-inventory.md`
+- `harness/startup/start-requirement-development.ps1`
+- `episodes/2026-07-15-requirement-development-command/*`
+
+## Verification
+
+Passed no-branch script execution, temporary artifact cleanup, `git diff
+--check`, Codex prompt rendering, and InventoryFlow syntax, security, and
+functional hook modes. Java compile was skipped because no Maven or Gradle app
+project exists yet.
+
+## Failure Attribution
+
+Starting a requirement still required manual context refresh, branch planning,
+and requirement-plan creation. That made the workflow slower and easier to
+apply inconsistently.
+
+## Remaining Risks
+
+Full branch-creation verification should be run from a clean `release/*` branch
+or against an existing feature branch to avoid disturbing current work.
