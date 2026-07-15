@@ -7,6 +7,8 @@ InventoryFlow uses hooks to connect autonomous Git work with verification and sa
 - `.codex/hooks.json` defines Codex lifecycle hooks for this project. The `Stop` hook runs `harness/hooks/codex-stop-hook.ps1`, which preserves stdout for Codex's optional Stop hook JSON response and sends check logs to stderr.
 - `.githooks/` contains Git hooks that enforce branch, commit-message, and pre-push policy.
 - `harness/hooks/inventoryflow-checks.ps1` is the shared implementation used by both layers.
+- `harness/startup/start-codex-with-context.ps1` is the project startup wrapper:
+  it refreshes local startup context, then starts Codex.
 
 Run this once after cloning or after hooks are added:
 
@@ -15,6 +17,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/install-git-ho
 ```
 
 This sets `core.hooksPath` to `.githooks` for the local repository.
+
+For normal Codex startup in this repository, use:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-codex-with-context.ps1
+```
+
+This writes `.codex/cache/startup-context.md` before launching Codex. The cache
+is local and ignored by Git; durable project tool knowledge belongs in
+`docs/standards/project-tool-inventory.md`.
 
 ## Codex Permission Policy
 

@@ -99,11 +99,36 @@ Read:
 - `docs/harness/episode-format.md`
 - `docs/harness/rag-mcp-usage.md`
 - `docs/harness/hooks.md` when changing hook-based checks or autonomous Git gates.
+- `docs/harness/startup-context.md` and
+  `docs/standards/project-tool-inventory.md` when changing startup context
+  collection or persistent tool knowledge.
 
 Expected output:
 
 - Updated harness document or script.
 - No Java business code changes unless explicitly required.
+
+## Startup Context
+
+Use when changing automatic startup context collection, local environment
+snapshots, or persistent project tool inventory.
+
+Read:
+
+- `docs/harness/startup-context.md`
+- `docs/standards/project-tool-inventory.md`
+- `harness/startup/collect-startup-context.ps1`
+- `harness/startup/start-codex-with-context.ps1`
+
+Expected output:
+
+- Startup snapshot remains machine-local under `.codex/cache/`.
+- Durable project tool knowledge is updated in
+  `docs/standards/project-tool-inventory.md`.
+- Collector changes avoid scanning heavy generated directories.
+
+Maintaining startup context should reduce repeated discovery work without
+turning volatile local data into committed project truth.
 
 ## Agent Role Context
 
