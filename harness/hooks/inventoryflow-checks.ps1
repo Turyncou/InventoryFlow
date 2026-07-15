@@ -48,18 +48,18 @@ function Assert-BranchPolicy {
         throw "Agents must not commit or push directly on $branch."
     }
     if ($ForPush) {
-        if ($branch -notmatch "^(work|feature|release)/") {
-            throw "Push branch must be work/*, feature/*, or release/*. Current: $branch"
+        if ($branch -notmatch "^(work|bugfix|feature|release)/") {
+            throw "Push branch must be work/*, bugfix/*, feature/*, or release/*. Current: $branch"
         }
-    } elseif ($branch -notmatch "^work/") {
-        throw "Repository changes must be committed from work/* branches. Current: $branch"
+    } elseif ($branch -notmatch "^(work|bugfix)/") {
+        throw "Repository changes must be committed from work/* or bugfix/* branches. Current: $branch"
     }
-    if ($branch -match "^work/") {
+    if ($branch -match "^(work|bugfix)/") {
         $containsHead = @(git branch --contains HEAD --format "%(refname:short)" 2>$null)
         $featureContains = @($containsHead | Where-Object { $_ -match "^feature/" })
-        $otherWorkContains = @($containsHead | Where-Object { $_ -match "^work/" -and $_ -ne $branch })
-        if ($featureContains.Count -eq 0 -and $otherWorkContains.Count -gt 0) {
-            throw "work/* branches must be created from feature/*, not another work/* branch. Containing work branch(es): $($otherWorkContains -join ', ')"
+        $otherDevelopmentContains = @($containsHead | Where-Object { $_ -match "^(work|bugfix)/" -and $_ -ne $branch })
+        if ($featureContains.Count -eq 0 -and $otherDevelopmentContains.Count -gt 0) {
+            throw "work/* and bugfix/* branches must be created from the matching feature/* branch. Containing development branch(es): $($otherDevelopmentContains -join ', ')"
         }
     }
     Write-Check "Branch policy ok: $branch"

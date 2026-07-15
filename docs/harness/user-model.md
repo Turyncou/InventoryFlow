@@ -33,9 +33,9 @@ Do not store secrets, private personal data, or unsupported personality claims.
 
 ### Preference: feature-branches-own-functionality
 
-- Observation: The user wants `feature/*` branches to represent functional streams and `work/*` branches to represent development branches.
-- Evidence: The user explicitly prohibited creating a `work/*` branch from another `work/*` branch.
-- Boundary: Transitional repair work may merge existing stacked work branches into the correct feature branch, but new work must start from `feature/*`.
+- Observation: The user wants `release/*` branches to represent versions, `feature/*` branches to represent exactly one feature, and short-lived development branches to start from the feature branch.
+- Evidence: The user clarified that `work/*` implements features, `bugfix/*` fixes feature bugs, each feature has one feature branch, and development branches merge back to feature only after development, acceptance, and testing.
+- Boundary: Transitional repair work may merge existing stacked work branches into the correct feature branch, but new work and feature bug fixes must start from the matching `feature/*`.
 - Confidence: high
 - Counterexample: If the user explicitly authorizes an emergency stacked work branch, record it as an exception.
 - Last reviewed: 2026-07-15

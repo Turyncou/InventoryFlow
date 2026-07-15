@@ -35,8 +35,10 @@ Produce:
 
 ## Guardrails
 
-- Never target `main` or `master` directly from a work branch.
-- Prefer `work/* -> feature/*`, then `feature/* -> release/*`.
+- Never target `main` or `master` directly from a development branch.
+- Development MRs must be `work/* -> feature/*` or `bugfix/* -> feature/*`.
+- Feature completion MRs must be `feature/* -> release/*`.
+- Each feature should have one owning `feature/*` branch.
 - Only the user decides whether `release/*` merges to `main` or `master`.
 - Do not hide failed checks in the MR description.
 - Do not prepare an MR until a self-learning review exists. The review may say

@@ -13,6 +13,8 @@ Implemented the self-learning framework itself.
 
 - Existing role-agent model provided a natural insertion point before MR.
 - Existing episode format provided durable evidence storage.
+- Clarifying branch responsibilities worked better than encoding the policy as
+  only a list of forbidden actions.
 
 ## Friction
 
@@ -34,11 +36,14 @@ Project-level harness capability, reusable across InventoryFlow feature work.
 - `.agents/agents/harness-learning-agent.md`
 - `.agents/agents/skill-curation-agent.md`
 - MR and acceptance agent handoff updates.
+- `docs/harness/git-branching-policy.md`
+- `harness/hooks/inventoryflow-checks.ps1`
 
 ## Safety Check
 
-Does not weaken sandbox, branch, review, or verification policy. Adds a required MR precondition.
+Does not weaken sandbox, branch, review, or verification policy. Adds a required MR precondition and clarifies that development branches must originate from feature branches.
 
 ## Decision
 
-solidify
+solidify. Branch responsibilities are documented as the source of truth, with
+hook checks kept as mechanical support.

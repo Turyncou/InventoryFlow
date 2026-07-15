@@ -22,6 +22,7 @@ Used harness evolution docs, episode format, existing role agents, and user-prov
 - `docs/harness/episode-format.md`
 - `docs/harness/git-branching-policy.md`
 - `harness/hooks/inventoryflow-checks.ps1`
+- `.agents/agents/mr-agent.md`
 
 ## Verification
 
@@ -34,4 +35,4 @@ None so far.
 
 ## Remaining Risks
 
-The first version is a process gate, not an automated scheduler or RAG-backed memory system. The `work/*` lineage check is intentionally conservative and catches obvious local work-from-work creation without trying to infer every historical branch origin.
+The first version is a process gate, not an automated scheduler or RAG-backed memory system. The development branch lineage check is intentionally conservative and catches obvious local work/bugfix branch stacking without trying to infer every historical branch origin.
