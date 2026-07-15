@@ -17,9 +17,14 @@ InventoryFlow/
   AGENTS.md                    # Agent navigation map
   app/                         # Java Spring Boot application
   docs/
-    domain/                    # Business model, invariants, state transitions
-    engineering/               # Java stack, testing, verification, implementation guidance
-    harness/                   # Harness workflow, context map, episode/report rules
+    README.md                  # Documentation layer policy
+    stable/                    # Stable architecture, module boundaries, data flow
+    standards/                 # Coding, testing, CI, review, harness rules
+    design/                    # Feature designs, progress, acceptance, release status
+    plans/                     # Current iteration, backlog, analyzed requirements
+    domain/                    # Legacy stable-layer compatibility entry points
+    engineering/               # Legacy standards-layer compatibility entry points
+    harness/                   # Legacy harness standards and routing entry points
   .agents/agents/              # Role agents for requirements, implementation, testing, acceptance, MR
   .agents/skills/              # Common and InventoryFlow-specific project skills
   episodes/                    # Persisted records for decision-grade agent runs
@@ -31,6 +36,9 @@ InventoryFlow/
 | Need | Read |
 | --- | --- |
 | Understand the harness concept for this repo | `docs/harness/overview.md` |
+| Understand documentation layers | `docs/README.md` |
+| Check stable architecture and boundaries | `docs/stable/system-architecture.md`, `docs/stable/module-boundaries.md`, `docs/stable/data-flow.md` |
+| Check current iteration or backlog | `docs/plans/current-iteration.md`, `docs/plans/backlog.md` |
 | Understand role-agent workflow | `docs/harness/agent-roles.md`, `.agents/agents/README.md` |
 | Run feature-completion self-learning | `docs/harness/self-learning.md`, `.agents/agents/harness-learning-agent.md` |
 | Decide which context files to read for a task | `docs/harness/context-map.md` |
@@ -61,6 +69,7 @@ InventoryFlow/
 | Test failure or wrong behavior | `docs/engineering/failure-attribution.md`, `docs/domain/invariants.md`, `docs/engineering/verification.md` |
 | Harness workflow or prompt changes | `docs/harness/overview.md`, `docs/harness/context-map.md`, `docs/harness/episode-format.md` |
 | RAG/MCP retrieval decisions | `docs/harness/rag-mcp-usage.md`, then the relevant domain or engineering document |
+| Documentation structure changes | `docs/README.md`, `docs/harness/context-map.md`, `docs/harness/harness-evolution.md` |
 
 ## Authority Order
 

@@ -8,6 +8,8 @@ The reference idea is agent self-improvement through persistent skills and revie
 - `.agents/skills/` for reusable agent workflows.
 - `.codex/config.toml` and `.codex/rules/default.rules` for Codex runtime policy.
 - `docs/harness/` for durable process rules.
+- `docs/stable/`, `docs/standards/`, `docs/design/`, and `docs/plans/` for
+  layered project documentation.
 - `episodes/` for evidence and learning signals.
 
 ## Growth Signals
@@ -58,8 +60,16 @@ Make harness changes on a `work/*` branch following `docs/harness/git-branching-
 Prefer the smallest durable surface:
 
 - Update `docs/harness/context-map.md` when routing is unclear.
-- Update `docs/domain/*` when business truth is missing.
-- Update `docs/engineering/*` when implementation or verification guidance is missing.
+- Update `docs/stable/*` when architecture, module boundaries, data flow, or
+  domain truth is missing.
+- Update `docs/standards/*` when implementation, verification, security,
+  branch, review, or harness rules are missing.
+- Update `docs/design/*` when feature design, progress, implementation result,
+  acceptance result, or release status changes.
+- Update `docs/plans/*` when current iteration, backlog, TODO, or analyzed
+  requirement planning changes.
+- Legacy `docs/domain/*`, `docs/engineering/*`, and `docs/harness/*` files may
+  remain as compatibility entry points until migrated.
 - Add or revise `.agents/skills/*` when repeated workflow steps should become reusable.
 - Update `.codex/rules/default.rules` only for command permissions or denials.
 - Update `AGENTS.md` only for navigation, authority, or critical entry points.

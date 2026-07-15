@@ -8,7 +8,26 @@ For any task that may change product behavior, harness workflow, verification ru
 
 1. `AGENTS.md`
 2. This file
-3. The task-specific documents below
+3. `docs/README.md` when creating or moving documentation
+4. The task-specific documents below
+
+## Documentation Layer Context
+
+Use when creating, moving, or reorganizing documentation.
+
+Read:
+
+- `docs/README.md`
+- `docs/stable/README.md`
+- `docs/standards/README.md`
+- `docs/design/README.md`
+- `docs/plans/README.md`
+
+Expected output:
+
+- New documents stored in the correct layer.
+- Compatibility notes when legacy paths remain.
+- Navigation updates in `AGENTS.md` or this context map when entry points change.
 
 ## Requirements Context
 

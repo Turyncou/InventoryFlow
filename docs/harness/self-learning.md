@@ -92,8 +92,12 @@ Choose the smallest durable surface:
 
 - `none`: no reusable learning.
 - `episode`: useful evidence, not a rule.
-- `docs/harness/*`: project workflow or policy.
-- `docs/engineering/*`: implementation or verification guidance.
+- `docs/stable/*`: architecture, module boundaries, data flow, or durable domain truth.
+- `docs/standards/*`: coding, testing, CI, review, branch, release, or harness rules.
+- `docs/design/*`: feature design, progress, implementation result, acceptance result, or release status.
+- `docs/plans/*`: current iteration, backlog, TODO, or analyzed requirement planning.
+- `docs/harness/*`: compatibility entry points for project workflow or policy while migration is incomplete.
+- `docs/engineering/*`: compatibility entry points for implementation or verification guidance while migration is incomplete.
 - `.agents/skills/common/*`: reusable engineering workflow.
 - `.agents/skills/inventoryflow/*`: InventoryFlow-specific domain workflow.
 - `.agents/agents/*`: role boundary or handoff change.
