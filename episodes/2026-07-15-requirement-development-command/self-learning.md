@@ -39,3 +39,7 @@ implemented, verified, accepted, and self-learning evidence exists.
 The user requested a persistent progress document for seamless handoff across
 new conversations. New sessions must read `docs/plans/development-progress.md`
 after `AGENTS.md` before planning or editing.
+
+The user clarified that "command" meant a user command typed in the Codex
+conversation box, for example `/status`, not a shell script. Project
+conversation commands now live in `docs/harness/user-commands.md`.

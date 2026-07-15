@@ -175,6 +175,7 @@ Add-Line $builder
 Add-Line $builder "- ``AGENTS.md``"
 Add-Line $builder "- ``docs/plans/development-progress.md``"
 Add-Line $builder "- ``docs/harness/context-map.md``"
+Add-Line $builder "- ``docs/harness/user-commands.md``"
 Add-Line $builder "- ``$InventoryPath``"
 Add-Line $builder "- Task-specific documents routed by the context map"
 

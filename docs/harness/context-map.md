@@ -100,6 +100,8 @@ Read:
 - `docs/harness/episode-format.md`
 - `docs/harness/rag-mcp-usage.md`
 - `docs/harness/hooks.md` when changing hook-based checks or autonomous Git gates.
+- `docs/harness/user-commands.md` when changing conversation commands such as
+  `/status`.
 - `docs/harness/startup-context.md` and
   `docs/standards/project-tool-inventory.md` when changing startup context
   collection or persistent tool knowledge.
@@ -156,6 +158,21 @@ Expected output:
 - Work branch is short-lived and belongs to the feature branch.
 - Requirement plan exists under `docs/plans/requirements/`.
 - Startup context has been refreshed before planning or implementation.
+
+## User Conversation Commands
+
+Use when the user sends a project slash command in the conversation box.
+
+Read:
+
+- `docs/harness/user-commands.md`
+- `docs/plans/development-progress.md` for `/status` and `/progress`
+
+Expected output:
+
+- Command behavior follows the registered command document.
+- Read-only commands do not edit files, commit, push, open MR, or merge.
+- Mutating commands still follow branch, verification, and approval policy.
 
 ## Agent Role Context
 

@@ -25,7 +25,8 @@ After Codex starts, read:
 1. `AGENTS.md`
 2. `docs/plans/development-progress.md`
 3. `docs/harness/context-map.md`
-4. The task-specific documents routed by the context map
+4. `docs/harness/user-commands.md`
+5. The task-specific documents routed by the context map
 
 ## Start Requirement Development
 

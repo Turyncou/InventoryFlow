@@ -32,6 +32,10 @@ Cross-session progress verification also passed: startup context collection
 refreshes `.codex/cache/startup-context.md`, and the generated snapshot
 recommends reading `docs/plans/development-progress.md` after `AGENTS.md`.
 
+Conversation command verification passed: `docs/harness/user-commands.md`
+defines `/status` and `/progress`, and AGENTS, context map, startup docs, and
+the generated startup snapshot all point to it.
+
 ## Failure Attribution
 
 Starting a requirement still required manual context refresh, branch planning,
