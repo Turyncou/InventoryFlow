@@ -27,6 +27,23 @@ No open signals yet.
 
 ## Accepted Signals
 
+## 2026-07-15 official-command-boundary
+
+- Signal: User clarified that `/status` is an official Codex command and must
+  not be redefined by the project harness.
+- Evidence: The assistant treated `/status` as the requested project command
+  instead of recognizing it as an example of command style.
+- Frequency: first explicit command-boundary correction, high workflow impact.
+- Impact: project instructions could conflict with Codex native behavior and
+  confuse users.
+- Suspected capability gap: missing distinction between official Codex command
+  names and project conversation commands.
+- Candidate persistence: `docs/harness/user-commands.md`, `AGENTS.md`,
+  `docs/harness/context-map.md`.
+- Generality: applies to all future project command design.
+- Status: accepted
+- Owner: harness-learning-agent
+
 ## 2026-07-15 mr-timing-feature-readiness
 
 - Signal: User clarified that a work branch should not automatically open or

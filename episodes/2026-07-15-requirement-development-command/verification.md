@@ -40,16 +40,18 @@
   command docs, and learning signals.
 - Cross-session progress rule was added to AGENTS, context map, startup context
   docs, startup snapshot recommended reads, and plan-layer documentation.
-- Project conversation commands were added in `docs/harness/user-commands.md`;
-  `/status` and `/progress` are read-only command flows.
+- Project conversation command docs were corrected in
+  `docs/harness/user-commands.md`; `@start-requirement` is the project command,
+  while official Codex slash commands such as `/status` are explicitly not
+  project commands.
 - `powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/collect-startup-context.ps1`
   - Exit code: 0
   - Result: refreshed startup snapshot after adding command docs.
-- `Select-String -Path AGENTS.md,docs/harness/context-map.md,docs/harness/startup-context.md,.codex/cache/startup-context.md -Pattern "user-commands|/status|/progress"`
+- `rg -n "/status|/progress|@start-requirement" AGENTS.md docs episodes .agents harness .codex`
   - Exit code: 0
-  - Result: AGENTS, context map, startup docs, and generated startup snapshot
-    all reference project conversation commands.
-- `codex debug prompt-input "conversation command status"`
+  - Result: `/status` remains only in official-command-boundary explanations,
+    and project command references use `@start-requirement`.
+- `codex debug prompt-input "project conversation command boundary"`
   - Exit code: 0
   - Result: Codex prompt input rendered successfully.
 - `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode syntax`

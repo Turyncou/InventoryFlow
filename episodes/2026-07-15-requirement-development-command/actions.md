@@ -16,5 +16,7 @@
   because a conversation ended; use feature readiness as the gate.
 - Added cross-session progress tracking with `docs/plans/development-progress.md`
   and wired it into startup reads.
-- Added project conversation command definitions for `/status` and `/progress`
-  after clarifying that the user wanted commands typed in the Codex dialog.
+- Added project conversation command definition for `@start-requirement` after
+  clarifying that the user wanted a command typed in the Codex dialog.
+- Corrected the command boundary after user feedback: official Codex slash
+  commands such as `/status` must not be redefined by project harness docs.

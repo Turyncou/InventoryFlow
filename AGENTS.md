@@ -59,7 +59,7 @@ InventoryFlow/
 | Check learning signals or user model | `docs/harness/learning-signals.md`, `docs/harness/user-model.md` |
 | Check hook-based workflow gates | `docs/harness/hooks.md`, `.codex/hooks.json`, `harness/hooks/inventoryflow-checks.ps1` |
 | Refresh startup environment and tool context | `docs/harness/startup-context.md`, `docs/standards/project-tool-inventory.md`, `harness/startup/collect-startup-context.ps1` |
-| Use conversation commands | `docs/harness/user-commands.md` |
+| Use project conversation commands | `docs/harness/user-commands.md` |
 | Start a requirement development flow | `docs/harness/requirement-development-command.md`, `harness/startup/start-requirement-development.ps1` |
 | Diagnose and fix a bug | `.agents/agents/bugfix-agent.md`, `docs/engineering/failure-attribution.md` |
 | Choose a role agent for a workflow stage | `.agents/agents/README.md` |
@@ -98,9 +98,9 @@ If the conflict affects behavior, stop and make the conflict explicit before edi
 At the start of every new session, read `docs/plans/development-progress.md`
 after this file.
 
-If the user sends a message that exactly matches a command in
-`docs/harness/user-commands.md`, execute that command flow. `/status` and
-`/progress` are read-only status commands.
+If the user sends a message that starts with a project command in
+`docs/harness/user-commands.md`, execute that command flow. Do not define,
+override, or reinterpret official Codex slash commands such as `/status`.
 
 Before changing code or harness behavior, read the documents routed above.
 Persist an episode only when the threshold in `docs/harness/episode-format.md`

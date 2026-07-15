@@ -41,5 +41,10 @@ new conversations. New sessions must read `docs/plans/development-progress.md`
 after `AGENTS.md` before planning or editing.
 
 The user clarified that "command" meant a user command typed in the Codex
-conversation box, for example `/status`, not a shell script. Project
-conversation commands now live in `docs/harness/user-commands.md`.
+conversation box, but `/status` was only an official Codex example and must not
+be changed by the project harness. Project-owned conversation commands now use
+the `@` prefix, with `@start-requirement` as the requirement development entry.
+
+Future command design must first distinguish examples from intended command
+names, then avoid official Codex slash-command names unless Codex provides a
+verified project command API.

@@ -50,8 +50,9 @@ editing.
 
 - Prefer continuing on the current active work branch unless the user starts a
   separate feature.
-- User conversation commands are defined in `docs/harness/user-commands.md`.
-  `/status` and `/progress` are read-only resume/status commands.
+- Project conversation commands are defined in `docs/harness/user-commands.md`.
+  `@start-requirement` starts the requirement development flow from the chat.
+  Official Codex slash commands such as `/status` are not project commands.
 - Use `docs/harness/requirement-development-command.md` for requirement start
   command behavior.
 - Use `docs/harness/git-branching-policy.md` for task-number and branch rules.

@@ -1,51 +1,60 @@
 # User Conversation Commands
 
-This file defines project-level commands that users may type directly in a
-Codex conversation.
+This file defines project-level conversation commands for InventoryFlow.
 
 These commands are handled by the agent through project instructions. They are
-not Codex CLI native slash-command registrations unless Codex later exposes a
-verified project command API.
+not Codex CLI native slash-command registrations. Do not define, override, or
+reinterpret official Codex slash commands such as `/status`.
 
 ## Command Rules
 
-- Treat an exact command message as an instruction, not as natural language.
+- Use the project prefix `@` for InventoryFlow commands, for example
+  `@start-requirement`.
+- Treat a message that starts with a registered project command as an
+  instruction, not as natural language.
 - Keep command output concise and action-oriented.
-- Do not make repository changes for read-only commands.
 - If a command would change files, branches, or remote state, follow the normal
   branch, verification, and approval rules.
+- Official Codex slash commands remain owned by Codex and must not be documented
+  here as project commands.
 
-## `/status`
+## `@start-requirement`
 
-Purpose: show the current development state so a user or a new conversation can
-resume work quickly.
+Purpose: start development for a requirement from the conversation box without
+manually remembering the branch and startup-context sequence.
 
-When the user sends:
+Example:
 
 ```text
-/status
+@start-requirement feature=inventory-reservation release=release/0.1.0 requirement="用户可以冻结库存并创建待支付订单"
 ```
 
-Do this:
+Equivalent multiline form:
 
-1. Read `docs/plans/development-progress.md`.
-2. Run `git status --short --branch`.
-3. Run `git log --oneline -5`.
-4. Report:
-   - active feature and work branch;
-   - current Git state;
-   - latest commits;
-   - open items and MR readiness from the progress document;
-   - whether the next step is continue work, verify, update progress, or prepare
-     MR evidence.
+```text
+@start-requirement
+feature: inventory-reservation
+release: release/0.1.0
+requirement: 用户可以冻结库存并创建待支付订单
+```
 
-Do not open an MR, merge, commit, or push as part of `/status`.
+When the user sends this command:
 
-## `/progress`
+1. Read `docs/plans/development-progress.md`,
+   `docs/harness/requirement-development-command.md`, and
+   `docs/harness/git-branching-policy.md`.
+2. Parse `feature`, `release`, `requirement`, optional `task`, and optional
+   `extra=true`.
+3. If required fields are missing, ask a concise clarification before running
+   any mutating command.
+4. When enough information exists, run
+   `harness/startup/start-requirement-development.ps1` with the matching
+   parameters.
+5. Report the selected task number, feature branch, work branch, requirement
+   plan file, and next analysis step.
 
-Purpose: alias of `/status`.
-
-Follow the same behavior as `/status`.
+This command does not commit, push, open an MR, or merge. MR timing remains
+based on feature readiness.
 
 ## Adding Commands
 
@@ -56,4 +65,5 @@ conversation box. Also update:
 - `docs/harness/context-map.md`
 - `docs/plans/development-progress.md` when the command affects handoff state.
 
-For command names, prefer short lower-case slash commands such as `/status`.
+Avoid official Codex slash-command names. Prefer project-prefixed names such as
+`@start-requirement`.
