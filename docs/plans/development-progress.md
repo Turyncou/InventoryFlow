@@ -22,8 +22,9 @@ editing.
 
 ## Current Work Summary
 
-- Startup context snapshot is automatically refreshed by the project-level
-  Codex `SessionStart` hook on startup and resume in this repository.
+- Startup context scanning is initiated by the model on the first user turn
+  after project startup or resume. The project-level Codex `SessionStart` hook
+  only installs that first-turn scan instruction.
 - Requirement development start command exists.
 - Task-number ownership and MR timing rules have been corrected:
   - one feature owns one `TurInv-###`;
@@ -32,9 +33,9 @@ editing.
   - MR is opened only when the feature slice is complete, verified, accepted,
     and self-learning evidence exists.
 - Cross-session progress tracking is being added in this work branch.
-- The prior misunderstanding around conversation commands was corrected:
-  startup context collection is automatic at project Codex startup, not
-  triggered by a chat command.
+- The prior misunderstanding around startup scanning was corrected: the hook
+  must not scan for the model or inject captured scan output; the model must
+  actively run the scan before handling the first user request.
 
 ## Open Items
 

@@ -54,3 +54,8 @@ conversation command at all. It must happen automatically when Codex starts in
 the InventoryFlow project folder, and it must be project-scoped so other Codex
 sessions are unaffected. The harness now uses a repository `.codex/hooks.json`
 `SessionStart` hook for this startup behavior.
+
+The user further clarified the execution boundary: the hook should not scan for
+the model or inject captured scan output. The hook should install a first-turn
+instruction, and the model must actively run the project scan before handling
+the user's first request.

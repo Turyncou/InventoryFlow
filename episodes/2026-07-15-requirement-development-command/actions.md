@@ -22,8 +22,9 @@
   commands such as `/status` must not be redefined by project harness docs.
 - Added repository-scoped Codex `SessionStart` hook configuration in
   `.codex/hooks.json`.
-- Added `harness/hooks/codex-session-start-hook.ps1` to refresh startup context
-  automatically when Codex starts or resumes inside InventoryFlow.
+- Added `harness/hooks/codex-session-start-hook.ps1` to install a first-turn
+  model scanning instruction when Codex starts or resumes inside InventoryFlow.
 - Updated startup, hook, tool-inventory, progress, AGENTS, and context-map
-  documentation to state that startup collection is project-level and does not
-  affect Codex sessions outside this repository.
+  documentation to state that startup scanning is project-level, model-driven
+  on the first user turn, and does not affect Codex sessions outside this
+  repository.

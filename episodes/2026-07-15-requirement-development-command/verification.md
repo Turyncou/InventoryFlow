@@ -34,12 +34,19 @@
   - Result: project hook configuration is valid JSON.
 - `$out = powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/codex-session-start-hook.ps1; $json = $out | ConvertFrom-Json; Write-Output $json.hookSpecificOutput.hookEventName`
   - Exit code: 0
-  - Result: hook stdout parsed as JSON and returned `SessionStart`; collector
-    status was emitted outside the JSON payload.
+  - Result: hook stdout parsed as JSON and returned `SessionStart`.
 - `rg -n "SessionStart|codex-session-start-hook|start-codex-with-context|startup context" .codex docs harness AGENTS.md`
   - Exit code: 0
   - Result: project startup context routing points to repository-scoped
-    `SessionStart` hook and manual fallback wrapper.
+    `SessionStart` hook, first-turn model scanning, and manual fallback wrapper.
+- `$out = powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/codex-session-start-hook.ps1; $json = $out | ConvertFrom-Json; Write-Output $json.hookSpecificOutput.hookEventName; Write-Output ($json.hookSpecificOutput.additionalContext -match 'first user turn'); Write-Output ($json.hookSpecificOutput.additionalContext -match 'collect-startup-context')`
+  - Exit code: 0
+  - Result: hook returns valid `SessionStart` JSON and instructs first-turn
+    model-driven scanning with `collect-startup-context`; the hook does not run
+    the collector itself.
+- `codex debug prompt-input "first turn model driven startup scan"`
+  - Exit code: 0
+  - Result: Codex prompt input rendered successfully.
 
 ## Correction Verification
 

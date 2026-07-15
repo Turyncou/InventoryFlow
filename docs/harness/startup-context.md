@@ -12,9 +12,10 @@ When Codex starts or resumes in this trusted repository, the project-level
 powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/codex-session-start-hook.ps1
 ```
 
-The hook refreshes `.codex/cache/startup-context.md` before normal planning and
-adds a short reminder to the model context. This is repository-scoped; starting
-Codex outside InventoryFlow does not run this project hook.
+The hook does not scan the project itself. It injects a first-turn instruction
+that requires the model to actively refresh and read startup context with tool
+calls before handling the user's first request. This is repository-scoped;
+starting Codex outside InventoryFlow does not run this project hook.
 
 If Codex says the project hook needs review, open the built-in `/hooks` UI from
 this project and trust the InventoryFlow `SessionStart` hook.
@@ -29,13 +30,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-codex-
 
 Pass Codex arguments after the script name when needed.
 
-After Codex starts, read:
+On the first user turn after startup or resume, the model must first run the
+startup scan, then continue with the user's request. The scan is:
 
-1. `AGENTS.md`
-2. `docs/plans/development-progress.md`
-3. `docs/harness/context-map.md`
-4. `.codex/cache/startup-context.md`
-5. The task-specific documents routed by the context map
+1. Run `harness/startup/collect-startup-context.ps1`.
+2. Read `AGENTS.md`.
+3. Read `docs/plans/development-progress.md`.
+4. Read `docs/harness/context-map.md`.
+5. Read `.codex/cache/startup-context.md`.
+6. Check `git status --short --branch`.
+7. Continue with the task-specific documents routed by the context map.
 
 ## Start Requirement Development
 

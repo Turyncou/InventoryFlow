@@ -38,9 +38,10 @@ and explicitly avoids redefining official Codex slash commands such as
 `/status`.
 
 Startup-context behavior was also corrected: InventoryFlow now uses a
-repository-scoped Codex `SessionStart` hook to refresh
-`.codex/cache/startup-context.md` automatically when Codex starts or resumes in
-this project. Other project folders are unaffected.
+repository-scoped Codex `SessionStart` hook to install a first-turn model scan
+instruction. On the first user turn, the model actively refreshes and reads
+startup context before handling the request. Other project folders are
+unaffected.
 
 ## Failure Attribution
 

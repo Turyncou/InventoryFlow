@@ -132,8 +132,8 @@ Read:
 Expected output:
 
 - Startup and resume guidance points to `docs/plans/development-progress.md`.
-- Startup context collection is repository-scoped through the project
-  `SessionStart` hook, not a global Codex behavior.
+- Startup context scanning is repository-scoped and model-driven on the first
+  user turn after the project `SessionStart` hook installs the scan instruction.
 - Startup snapshot remains machine-local under `.codex/cache/`.
 - Durable project tool knowledge is updated in
   `docs/standards/project-tool-inventory.md`.

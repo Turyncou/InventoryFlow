@@ -1,8 +1,9 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-# SessionStart stdout is model-visible hook protocol output. Keep human-readable
-# collector logs on stderr so Codex can parse the JSON response reliably.
+# SessionStart runs before the model can make tool calls. This hook therefore
+# does not scan the project itself. It injects a first-turn instruction so the
+# model actively scans InventoryFlow before handling the user's request.
 function Write-HookJson {
     param(
         [string]$SystemMessage,
@@ -18,57 +19,29 @@ function Write-HookJson {
         }
     }
 
-    $json = $payload | ConvertTo-Json -Depth 8 -Compress
-    [Console]::Out.WriteLine($json)
+    [Console]::Out.WriteLine(($payload | ConvertTo-Json -Depth 8 -Compress))
 }
 
-function Write-HookError {
-    param([string]$Message)
-    [Console]::Error.WriteLine($Message)
-}
+$context = @"
+InventoryFlow startup rule:
 
-try {
-    $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..")
-    Set-Location $repoRoot
+On the first user turn after this startup or resume, before answering the user's request or editing files, the model must actively gather project context with tool calls.
 
-    $collector = Join-Path $repoRoot "harness/startup/collect-startup-context.ps1"
-    $output = & $collector 2>&1
-    foreach ($line in $output) {
-        Write-HookError $line
-    }
+Required first-turn scan:
+1. Refresh local startup context by running:
+   powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/collect-startup-context.ps1
+2. Read:
+   - AGENTS.md
+   - docs/plans/development-progress.md
+   - docs/harness/context-map.md
+   - .codex/cache/startup-context.md
+3. Check current branch and worktree state with:
+   git status --short --branch
+4. Then continue with the user's original request using the routed project documents.
 
-    $snapshotPath = Join-Path $repoRoot ".codex/cache/startup-context.md"
-    $context = @"
-InventoryFlow SessionStart hook refreshed the startup context snapshot.
-
-Before planning or editing, read:
-- AGENTS.md
-- docs/plans/development-progress.md
-- docs/harness/context-map.md
-- .codex/cache/startup-context.md
-
-The snapshot contains current system information, installed tool versions, project signals, and a shallow directory overview. Treat it as local runtime context, not committed project truth.
+Do not treat this hook as the scanner. The scan must be performed by the model during the first user turn.
 "@
 
-    Write-HookJson `
-        -SystemMessage "InventoryFlow startup context refreshed: $snapshotPath" `
-        -AdditionalContext $context
-}
-catch {
-    Write-HookError "[InventoryFlow startup] SessionStart context refresh failed: $($_.Exception.Message)"
-
-    $context = @"
-InventoryFlow SessionStart hook attempted to refresh startup context but failed.
-
-Continue with the durable startup reads:
-- AGENTS.md
-- docs/plans/development-progress.md
-- docs/harness/context-map.md
-
-If startup context is needed, diagnose harness/hooks/codex-session-start-hook.ps1 and harness/startup/collect-startup-context.ps1 before relying on cached local data.
-"@
-
-    Write-HookJson `
-        -SystemMessage "InventoryFlow startup context refresh failed; see hook stderr." `
-        -AdditionalContext $context
-}
+Write-HookJson `
+    -SystemMessage "InventoryFlow startup scan instruction installed for the first user turn." `
+    -AdditionalContext $context

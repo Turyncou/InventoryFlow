@@ -98,6 +98,10 @@ If the conflict affects behavior, stop and make the conflict explicit before edi
 At the start of every new session, read `docs/plans/development-progress.md`
 after this file.
 
+On the first user turn after a project startup or resume, complete the
+InventoryFlow startup scan installed by the `SessionStart` hook before handling
+the user's request.
+
 If the user sends a message that starts with a project command in
 `docs/harness/user-commands.md`, execute that command flow. Do not define,
 override, or reinterpret official Codex slash commands such as `/status`.

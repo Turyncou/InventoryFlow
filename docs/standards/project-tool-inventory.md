@@ -11,13 +11,14 @@ snapshot under `.codex/cache/startup-context.md`.
 
 - `.codex/config.toml`: project Codex runtime policy.
 - `.codex/hooks.json`: repository-scoped Codex lifecycle hooks. Current project
-  hooks refresh startup context on `SessionStart`, run Stop checks, and use
-  PreToolUse protection for direct pushes to `main` or `master`.
+  hooks install a first-turn startup scan instruction on `SessionStart`, run
+  Stop checks, and use PreToolUse protection for direct pushes to `main` or
+  `master`.
 - `harness/hooks/inventoryflow-checks.ps1`: shared syntax, security,
   functional, branch, and commit-message checks.
 - `harness/hooks/codex-session-start-hook.ps1`: project-level Codex
-  `SessionStart` adapter that refreshes startup context and returns valid hook
-  JSON.
+  `SessionStart` adapter that returns valid hook JSON instructing the model to
+  perform the startup scan on the first user turn.
 - `.githooks/pre-commit`: blocks unsafe branch commits and runs local checks.
 - `.githooks/commit-msg`: enforces the `TurInv-###` commit message format.
 - `.githooks/pre-push`: blocks forbidden pushes and runs push checks.
