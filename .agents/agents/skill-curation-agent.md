@@ -7,7 +7,6 @@ validated reusable capability gap.
 
 ## Required Context
 
-- `docs/harness/agent-depth-policy.md`
 - `docs/harness/self-learning.md`
 - `docs/harness/harness-evolution.md`
 - `.agents/skills/README.md`
@@ -32,6 +31,22 @@ Produce:
 - instructions are Codex-specific and do not copy another tool's workflow literally;
 - examples use InventoryFlow paths or Java full-stack scenarios when relevant;
 - validation confirms the skill can be discovered and followed.
+
+## Process
+
+1. Start from a concrete self-learning finding or repeated failure.
+2. Check whether updating one role agent is enough; create a skill only when a
+   reusable procedure must be invoked independently.
+3. Migrate the procedure into Codex terms: trigger, required context, steps,
+   outputs, blockers, and verification.
+4. Keep the skill independent; do not require another agent checklist to
+   understand the skill.
+5. Validate discovery metadata and run a prompt-input or relevant script check.
+
+## Blockers
+
+Return `blocked` when the capability gap is speculative, already covered by a
+specific agent, or lacks enough evidence to define a narrow trigger.
 
 ## Guardrails
 

@@ -8,24 +8,26 @@ Deepened role agents with practical checklists and external mature practices.
 
 - User asked to improve the remaining agents with mature techniques from the
   network.
-- Existing role agents were concise but did not consistently define checklists,
-  blockers, or evidence requirements.
+- Existing role agents were concise but did not consistently define concrete
+  migrated procedures, blockers, or evidence requirements.
+- User corrected the first implementation: citing mature practices and placing
+  shared rules in `agent-depth-policy.md` was not enough.
 
 ## What Worked
 
-- A shared depth policy avoided duplicating severity and evidence rules in every
-  agent.
-- Agent-specific checklists kept each role focused.
+- Moving concrete practice into each role agent made responsibility boundaries
+  clearer.
+- Removing the shared policy avoided cross-agent dependency.
 
 ## Friction
 
 - External practices are framework-agnostic or tool-specific, so they needed
-  adaptation to Codex and InventoryFlow instead of direct copying.
+  concrete migration into each owning Codex agent rather than a generic citation.
 
 ## Capability Gap
 
-Future work may convert some checklists into executable scripts or Codex skills
-when repeated use shows enough value.
+Future work may convert some agent-local procedures into executable scripts or
+Codex skills when repeated use shows enough value.
 
 ## Generality
 
@@ -33,7 +35,6 @@ Reusable across all InventoryFlow feature work.
 
 ## Proposed Persistence
 
-- `docs/harness/agent-depth-policy.md`
 - Updated role-agent files
 - Updated routing docs
 
@@ -44,4 +45,5 @@ blocker and evidence requirements.
 
 ## Decision
 
-solidify
+solidify. Each agent must be self-contained; reusable external methods should
+be migrated into the agent that owns the work.

@@ -13,7 +13,6 @@ accessibility, visual stability, responsiveness, and workflow ergonomics.
 - Storybook test runner for component interaction checks when Storybook exists.
 - Percy or Chromatic can be used later for hosted visual regression, but they
   are not required by default.
-- `docs/harness/agent-depth-policy.md`.
 
 ## Required Context
 
@@ -21,16 +20,22 @@ accessibility, visual stability, responsiveness, and workflow ergonomics.
 - Frontend implementation files.
 - `docs/engineering/verification.md`
 - Existing Playwright, Storybook, or frontend test configuration.
-- `docs/harness/agent-depth-policy.md`
 
 ## Process
 
-1. Identify routes, components, states, and user workflows affected by the change.
-2. Prefer role-based Playwright assertions over brittle selectors.
-3. Check loading, empty, error, success, permission, and retry states.
-4. Run accessibility checks when UI is present or changed.
-5. Capture screenshots or snapshots for visually sensitive screens.
-6. Test mobile and desktop breakpoints for layout stability.
+Use migrated UI verification mechanics:
+
+1. Map affected routes, components, dialogs, forms, and user journeys.
+2. Playwright: prefer role/text/label locators, web-first assertions, and
+   deterministic waits over brittle selectors or timeouts.
+3. Storybook: when component stories exist, run interaction tests for states
+   such as loading, empty, error, success, disabled, and permission denied.
+4. axe: run accessibility scans for changed pages/components and record
+   violations by severity.
+5. Visual evidence: capture screenshots or snapshots for changed visual
+   surfaces and compare mobile plus desktop layouts.
+6. Manual check: record behavior automation cannot prove, such as workflow
+   ergonomics or copy clarity.
 
 ## Output
 
@@ -51,6 +56,12 @@ Produce:
 - no text overlap, clipped controls, or unstable layout at target viewports;
 - network loading and empty states are handled;
 - screenshots or snapshots cover changed visual surfaces.
+
+## Blockers
+
+Return `blocked` when the UI cannot be launched, required route/state is
+unreachable, or no reliable selector/accessibility handle exists for the
+changed interaction.
 
 ## Verification Priority
 

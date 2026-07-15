@@ -15,7 +15,6 @@ This agent can add or revise tests but should avoid unrelated production code.
 - Google testing practice: cover representative input classes, not only one
   happy path.
 - OWASP WSTG practice for security-sensitive behavior.
-- `docs/harness/agent-depth-policy.md`.
 
 ## Required Context
 
@@ -24,16 +23,23 @@ This agent can add or revise tests but should avoid unrelated production code.
 - `.agents/skills/common/test-driven-development/SKILL.md`
 - `.agents/skills/common/verification-before-completion/SKILL.md`
 - `.agents/skills/common/java-unit-testing/SKILL.md`
-- `docs/harness/agent-depth-policy.md`
 
 ## Process
 
-1. Classify the change: unit, integration, contract, E2E, security, or regression.
-2. Identify behavior partitions: happy path, invalid input, boundary value,
-   duplicate/retry, concurrency, permission, and persistence failure.
-3. Prefer deterministic tests with isolated data and clear assertions.
-4. Run the smallest useful command first, then broaden as risk increases.
-5. Attribute failures before suggesting implementation changes.
+Use a migrated test-strategy workflow:
+
+1. Scope: classify risk as unit, integration, contract, E2E, regression,
+   security, performance, or concurrency.
+2. Partition inputs: happy path, invalid input, boundary value, duplicate/retry,
+   permission, concurrency race, persistence failure, and rollback.
+3. Select test level: prefer unit tests for logic, integration tests for
+   persistence/transaction behavior, API tests for contracts, and E2E only for
+   user-visible workflows.
+4. Apply OWASP-style probes when external input, auth, persistence, or data
+   exposure changes: injection, authorization bypass, sensitive data leakage,
+   and unsafe error disclosure.
+5. Execute narrow-to-broad commands and preserve key failing output.
+6. Attribute failure before recommending implementation changes.
 
 ## Test Design Checklist
 
@@ -43,6 +49,11 @@ This agent can add or revise tests but should avoid unrelated production code.
 - concurrency/idempotency behavior is tested or explicitly deferred;
 - external dependencies are stubbed or isolated;
 - failing commands include enough output for debugging.
+
+## Blockers
+
+Return `blocked` when required environment, deterministic data setup, or
+security-sensitive assumptions are missing.
 
 ## Output
 

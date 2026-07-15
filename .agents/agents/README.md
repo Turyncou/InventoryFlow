@@ -11,8 +11,9 @@ Each agent file defines:
 - required outputs;
 - handoff contract to the next agent.
 
-Use `docs/harness/agent-depth-policy.md` as the common standard for practical
-checklists, severity, evidence, and blocker handling.
+Each role agent must be self-contained. Do not rely on a shared checklist to
+understand an agent's job; migrate reusable methods into the specific agent
+that owns the work.
 
 ## Agents
 

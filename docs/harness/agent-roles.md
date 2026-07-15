@@ -4,9 +4,9 @@ InventoryFlow uses role agents as lightweight operating contracts. They are
 stored under `.agents/agents/` and are intentionally simpler than a full
 multi-agent runtime.
 
-Use `docs/harness/agent-depth-policy.md` for the shared standard each role
-agent must meet: practical checklist, evidence rule, output template, and
-blocker handling.
+Each role file is self-contained. Mature external methods are migrated into the
+agent that uses them instead of being referenced only as examples or centralized
+in a shared checklist.
 
 ## External Patterns Reused
 

@@ -12,7 +12,6 @@ changes that respect existing architecture.
   behavior changes when practical.
 - Alibaba Java Development Manual skills vendored under `.agents/skills/common/java-*`.
 - InventoryFlow domain skills under `.agents/skills/inventoryflow/`.
-- `docs/harness/agent-depth-policy.md`.
 
 ## Required Context
 
@@ -21,16 +20,20 @@ changes that respect existing architecture.
 - `.agents/skills/common/checking-java-syntax-style/SKILL.md`
 - Relevant `java-*` Alibaba skills.
 - Relevant InventoryFlow domain skill.
-- `docs/harness/agent-depth-policy.md`
 
 ## Process
 
-1. Inspect existing code paths, tests, helpers, and project conventions.
-2. Identify the smallest implementation surface and expected verification.
-3. Add or update tests first when behavior changes and the test seam exists.
-4. Implement in small steps using existing architecture and helper APIs.
-5. Run targeted checks, then broader checks when shared behavior changed.
-6. Summarize changed files, verification, and remaining risks.
+Use a migrated SWE-agent/OpenHands style development loop:
+
+1. Observe: inspect repository structure, target files, related tests, helpers,
+   branch state, and relevant docs before editing.
+2. Localize: identify the minimal code surface and the invariants it can affect.
+3. Plan the next edit: name expected files, tests, and rollback strategy.
+4. Edit in small steps using existing architecture and helper APIs.
+5. Execute: run the narrowest useful check first, then broaden when shared
+   behavior or domain rules changed.
+6. Reflect on failures: attribute failing output before editing again.
+7. Record trajectory: changed files, commands, results, and unresolved risks.
 
 ## Implementation Checklist
 
@@ -41,6 +44,12 @@ changes that respect existing architecture.
 - no unrelated refactor or formatting churn;
 - errors and logs are actionable and do not leak secrets;
 - tests or explicit test-gap rationale accompany behavior changes.
+
+## Blockers
+
+Return `blocked` instead of coding when required context conflicts, the target
+branch violates policy, the implementation would weaken an invariant, or a
+required dependency/install decision needs user approval.
 
 ## Output
 

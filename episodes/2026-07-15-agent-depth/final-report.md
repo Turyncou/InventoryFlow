@@ -2,8 +2,8 @@
 
 ## Task
 
-Deepened all non-MR role agents with mature external practices and concrete
-InventoryFlow checklists.
+Deepened all non-MR role agents by migrating mature external practices into
+self-contained InventoryFlow agent contracts.
 
 ## Context Used
 
@@ -12,7 +12,6 @@ development agents, BDD, testing strategy, security testing, and UI acceptance.
 
 ## Files Changed
 
-- `docs/harness/agent-depth-policy.md`
 - `.agents/agents/requirements-analysis-agent.md`
 - `.agents/agents/implementation-agent.md`
 - `.agents/agents/testing-agent.md`
@@ -27,8 +26,9 @@ development agents, BDD, testing strategy, security testing, and UI acceptance.
 
 ## Verification
 
-Passed syntax, security, functional, and Codex prompt-input checks. Functional
-checks skipped app compile/tests because the Java app project is not present yet.
+Passed syntax, security, functional, and Codex prompt-input checks before and
+after the independent-agent correction. Functional checks skipped app
+compile/tests because the Java app project is not present yet.
 
 ## Failure Attribution
 
@@ -37,4 +37,5 @@ None so far.
 ## Remaining Risks
 
 The role agents are still document-driven contracts, not an automated
-orchestrator.
+orchestrator. Each agent now owns its own process instead of depending on a
+shared agent-depth checklist.

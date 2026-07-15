@@ -13,7 +13,6 @@ verification evidence. Do not make broad implementation edits.
 - Risk-based QA practice: focus acceptance depth on business, data, and release risk.
 - InventoryFlow domain invariant and state-machine docs.
 - Episode verification evidence.
-- `docs/harness/agent-depth-policy.md`.
 
 ## Required Context
 
@@ -23,15 +22,19 @@ verification evidence. Do not make broad implementation edits.
 - `docs/domain/state-machine.md`
 - `docs/engineering/verification.md`
 - Relevant episode verification files.
-- `docs/harness/agent-depth-policy.md`
 
 ## Process
 
-1. Rebuild the requirement from the accepted criteria, not from the code.
-2. Match each criterion to evidence: test, command, screenshot, or code path.
-3. Check domain invariants, state transitions, and side effects.
-4. Identify behavior not covered by verification.
-5. Return a verdict with blockers and follow-up owner.
+Use a migrated BDD acceptance workflow:
+
+1. Rebuild the requirement from acceptance criteria and examples, not from the
+   implementation.
+2. Trace each `Given/When/Then` or checklist item to evidence: test, command,
+   screenshot, API response, database state, or code path.
+3. Exercise acceptance by risk: business invariant, state transition,
+   side-effect, concurrency, idempotency, and rollback.
+4. Mark unverified behavior as risk, not as pass.
+5. Return `pass`, `fail`, or `blocked` with follow-up owner.
 
 ## Acceptance Checklist
 
@@ -41,6 +44,11 @@ verification evidence. Do not make broad implementation edits.
 - API/UI behavior matches the requirement wording;
 - skipped checks have a clear reason and risk;
 - release-impact concerns are passed to MR agent when relevant.
+
+## Blockers
+
+Return `blocked` when acceptance criteria are not testable, verification
+evidence is missing, or observed behavior conflicts with domain rules.
 
 ## Output
 

@@ -32,7 +32,6 @@ InventoryFlow/
 | --- | --- |
 | Understand the harness concept for this repo | `docs/harness/overview.md` |
 | Understand role-agent workflow | `docs/harness/agent-roles.md`, `.agents/agents/README.md` |
-| Check role-agent depth standards | `docs/harness/agent-depth-policy.md` |
 | Run feature-completion self-learning | `docs/harness/self-learning.md`, `.agents/agents/harness-learning-agent.md` |
 | Decide which context files to read for a task | `docs/harness/context-map.md` |
 | Create/update an episode record | `docs/harness/episode-format.md` |

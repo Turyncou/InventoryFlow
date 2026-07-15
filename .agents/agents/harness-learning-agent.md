@@ -7,7 +7,6 @@ whenever a learning trigger appears.
 
 ## Required Context
 
-- `docs/harness/agent-depth-policy.md`
 - `docs/harness/self-learning.md`
 - `docs/harness/learning-signals.md`
 - `docs/harness/user-model.md`
@@ -32,11 +31,18 @@ Produce a `Self-Learning Review` with:
 ## Reflection Checklist
 
 - Did the chosen role agent have enough practical guidance?
-- Did any mature external practice need Codex-specific adaptation?
+- Was a mature external practice actually migrated into the responsible agent,
+  rather than merely cited as inspiration?
 - Did the user correct a repeated behavior or preference?
 - Did a hook, branch rule, verification step, or skill reduce future effort?
 - Is the learning project-specific, reusable across projects, or only an episode note?
 - What is the smallest durable surface for the learning?
+
+## Blockers
+
+Return `blocked` when there is no verification evidence, the feature is not
+complete, or the proposed learning would weaken branch, sandbox, review, or
+verification policy.
 
 ## Decisions
 
