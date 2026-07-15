@@ -15,9 +15,11 @@ Prepare and review merge requests according to InventoryFlow branch policy.
 
 - `docs/harness/git-branching-policy.md`
 - `docs/harness/hooks.md`
+- `docs/harness/self-learning.md`
 - `docs/engineering/verification.md`
 - Latest commit messages.
 - Test and acceptance reports.
+- Self-learning review for the task.
 
 ## Output
 
@@ -26,6 +28,7 @@ Produce:
 - target branch and source branch;
 - MR title and description;
 - checklist of checks passed;
+- self-learning review decision;
 - known risks;
 - review focus areas;
 - merge recommendation.
@@ -36,3 +39,5 @@ Produce:
 - Prefer `work/* -> feature/*`, then `feature/* -> release/*`.
 - Only the user decides whether `release/*` merges to `main` or `master`.
 - Do not hide failed checks in the MR description.
+- Do not prepare an MR until a self-learning review exists. The review may say
+  no reusable learning was found, but it must say so explicitly.

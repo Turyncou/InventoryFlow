@@ -42,4 +42,5 @@ Produce:
 
 ## Handoff
 
-Handoff to `mr-agent` when UI acceptance passes or blockers are documented.
+Handoff to `harness-learning-agent` when UI acceptance passes or blockers are
+documented.

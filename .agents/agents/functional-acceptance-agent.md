@@ -33,4 +33,4 @@ Produce:
 ## Handoff
 
 If backend/API behavior passes and the change has UI impact, handoff to
-`ui-acceptance-agent`. Otherwise handoff to `mr-agent`.
+`ui-acceptance-agent`. Otherwise handoff to `harness-learning-agent`.

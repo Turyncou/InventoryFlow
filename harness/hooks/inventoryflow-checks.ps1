@@ -54,6 +54,14 @@ function Assert-BranchPolicy {
     } elseif ($branch -notmatch "^work/") {
         throw "Repository changes must be committed from work/* branches. Current: $branch"
     }
+    if ($branch -match "^work/") {
+        $containsHead = @(git branch --contains HEAD --format "%(refname:short)" 2>$null)
+        $featureContains = @($containsHead | Where-Object { $_ -match "^feature/" })
+        $otherWorkContains = @($containsHead | Where-Object { $_ -match "^work/" -and $_ -ne $branch })
+        if ($featureContains.Count -eq 0 -and $otherWorkContains.Count -gt 0) {
+            throw "work/* branches must be created from feature/*, not another work/* branch. Containing work branch(es): $($otherWorkContains -join ', ')"
+        }
+    }
     Write-Check "Branch policy ok: $branch"
 }
 

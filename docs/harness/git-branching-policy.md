@@ -24,6 +24,10 @@ feature/<task-or-feature> -> work/<task-or-change>
 
 Make code and harness changes only on `work/*` branches.
 
+Do not create a `work/*` branch from another `work/*` branch. A `feature/*`
+branch represents one functional stream; each implementation task inside that
+stream gets its own `work/*` branch from the feature branch.
+
 ## Review Flow
 
 After work is committed and pushed to `work/*`, open an MR from `work/*` into the matching `feature/*` branch.
@@ -40,6 +44,7 @@ Agents must not:
 
 - Push directly to `master`.
 - Push directly to `main`.
+- Create a `work/*` branch from another `work/*` branch.
 - Merge `release/*` into `master`.
 - Bypass MR review by force-pushing or direct-merging protected branches.
 

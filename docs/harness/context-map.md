@@ -101,3 +101,22 @@ Expected output:
 - Selected role agent.
 - Required inputs and handoff target.
 - Verification or acceptance evidence appropriate to that role.
+
+## Self-Learning Context
+
+Use after every feature implementation and whenever a learning trigger appears.
+
+Read:
+
+- `docs/harness/self-learning.md`
+- `docs/harness/learning-signals.md`
+- `docs/harness/user-model.md`
+- `.agents/agents/harness-learning-agent.md`
+- `docs/harness/harness-evolution.md`
+- The relevant episode and verification evidence
+
+Expected output:
+
+- Self-learning review.
+- Decision: `solidify`, `signal`, `episode-only`, or `none`.
+- Updated learning signal, user model, docs, skill, role agent, or hook only when justified.

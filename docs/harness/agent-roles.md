@@ -25,11 +25,16 @@ requirements-analysis-agent
   -> testing-agent
   -> functional-acceptance-agent
   -> ui-acceptance-agent
+  -> harness-learning-agent
   -> mr-agent
 ```
 
 Skip agents that do not apply. For example, a backend-only refactor may skip UI
 acceptance after the functional acceptance agent records why.
+
+Every feature implementation must pass through `harness-learning-agent` before
+MR preparation. The learning review is mandatory even when the decision is not
+to solidify any new capability.
 
 ## Why Not A Framework Yet
 

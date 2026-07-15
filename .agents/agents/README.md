@@ -20,6 +20,8 @@ Each agent file defines:
 | `testing-agent.md` | Design and run backend, frontend, integration, and regression tests. |
 | `functional-acceptance-agent.md` | Accept or reject behavior against requirements and domain rules. |
 | `ui-acceptance-agent.md` | Validate UI behavior, accessibility, visual stability, and interaction quality. |
+| `harness-learning-agent.md` | Run mandatory feature-completion self-learning reviews and classify learning signals. |
+| `skill-curation-agent.md` | Create or improve skills from validated reusable capability gaps. |
 | `mr-agent.md` | Prepare and review merge requests through the branch policy. |
 
 ## Orchestration
@@ -27,7 +29,7 @@ Each agent file defines:
 Default flow:
 
 ```text
-requirements -> implementation -> testing -> functional acceptance -> UI acceptance -> MR
+requirements -> implementation -> testing -> functional acceptance -> UI acceptance -> self-learning -> MR
 ```
 
 Use only the agents relevant to the task. Keep decision records in episodes when

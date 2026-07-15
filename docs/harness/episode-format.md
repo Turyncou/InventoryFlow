@@ -40,6 +40,7 @@ context.md
 plan.md
 actions.md
 verification.md
+self-learning.md      # required for feature implementation episodes
 final-report.md
 ```
 

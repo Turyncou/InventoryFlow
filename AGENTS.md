@@ -32,6 +32,7 @@ InventoryFlow/
 | --- | --- |
 | Understand the harness concept for this repo | `docs/harness/overview.md` |
 | Understand role-agent workflow | `docs/harness/agent-roles.md`, `.agents/agents/README.md` |
+| Run feature-completion self-learning | `docs/harness/self-learning.md`, `.agents/agents/harness-learning-agent.md` |
 | Decide which context files to read for a task | `docs/harness/context-map.md` |
 | Create/update an episode record | `docs/harness/episode-format.md` |
 | Understand the business domain | `docs/domain/domain-rules.md` |
@@ -44,6 +45,7 @@ InventoryFlow/
 | Check autonomous Git policy | `.codex/config.toml`, `.codex/rules/default.rules` |
 | Check branch and MR workflow | `docs/harness/git-branching-policy.md` |
 | Grow or revise the harness | `docs/harness/harness-evolution.md`, `.agents/skills/common/evolving-harness/SKILL.md` |
+| Check learning signals or user model | `docs/harness/learning-signals.md`, `docs/harness/user-model.md` |
 | Check hook-based workflow gates | `docs/harness/hooks.md`, `.codex/hooks.json`, `harness/hooks/inventoryflow-checks.ps1` |
 | Choose a role agent for a workflow stage | `.agents/agents/README.md` |
 | Find reusable or project-bound skills | `.agents/skills/README.md` |

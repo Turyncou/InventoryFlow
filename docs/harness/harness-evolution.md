@@ -20,6 +20,10 @@ Consider a harness improvement when an episode shows:
 - A useful manual workaround that should become a skill or rule.
 - A new project policy, branch rule, or verification gate.
 
+Every completed feature must also run the self-learning review defined in
+`docs/harness/self-learning.md`. This review may decide that no durable harness
+change is needed, but the decision must be explicit before MR preparation.
+
 Do not change the harness for one-off preferences, formatting-only edits, or failures caused by ignoring existing guidance.
 
 ## Change Proposal
