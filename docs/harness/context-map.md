@@ -84,3 +84,20 @@ Expected output:
 
 - Updated harness document or script.
 - No Java business code changes unless explicitly required.
+
+## Agent Role Context
+
+Use when assigning or designing a role-specific agent for Java full-stack work.
+
+Read:
+
+- `.agents/agents/README.md`
+- The selected role file under `.agents/agents/`
+- `.agents/skills/README.md`
+- The task-specific domain, engineering, or harness documents listed above
+
+Expected output:
+
+- Selected role agent.
+- Required inputs and handoff target.
+- Verification or acceptance evidence appropriate to that role.

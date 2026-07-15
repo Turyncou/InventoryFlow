@@ -1,0 +1,34 @@
+# InventoryFlow Agent Roles
+
+InventoryFlow uses lightweight role agents instead of adopting a full external
+multi-agent framework at this stage.
+
+Each agent file defines:
+
+- responsibility boundary;
+- required context;
+- mature external patterns or tools to reuse;
+- required outputs;
+- handoff contract to the next agent.
+
+## Agents
+
+| Agent | Purpose |
+| --- | --- |
+| `requirements-analysis-agent.md` | Convert user intent into requirements and acceptance criteria. |
+| `implementation-agent.md` | Implement Java full-stack changes under project and Alibaba Java standards. |
+| `testing-agent.md` | Design and run backend, frontend, integration, and regression tests. |
+| `functional-acceptance-agent.md` | Accept or reject behavior against requirements and domain rules. |
+| `ui-acceptance-agent.md` | Validate UI behavior, accessibility, visual stability, and interaction quality. |
+| `mr-agent.md` | Prepare and review merge requests through the branch policy. |
+
+## Orchestration
+
+Default flow:
+
+```text
+requirements -> implementation -> testing -> functional acceptance -> UI acceptance -> MR
+```
+
+Use only the agents relevant to the task. Keep decision records in episodes when
+the persistence threshold in `docs/harness/episode-format.md` is met.

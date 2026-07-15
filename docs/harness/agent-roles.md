@@ -1,0 +1,39 @@
+# Agent Roles
+
+InventoryFlow uses role agents as lightweight operating contracts. They are
+stored under `.agents/agents/` and are intentionally simpler than a full
+multi-agent runtime.
+
+## External Patterns Reused
+
+- MetaGPT: role-based software company workflow and SOP separation.
+- SWE-agent and OpenHands: issue-to-code, test, iterate, and PR review patterns.
+- LangGraph, AutoGen, and CrewAI: useful future orchestration options, not a
+  default dependency for this repository yet.
+- Playwright: browser E2E, screenshots, and accessibility-oriented assertions
+  for UI acceptance.
+- Storybook test runner: component interaction testing when a frontend component
+  catalog exists.
+- axe-core: accessibility checks for browser UI.
+- Percy or Chromatic: optional future hosted visual regression services.
+
+## Default Flow
+
+```text
+requirements-analysis-agent
+  -> implementation-agent
+  -> testing-agent
+  -> functional-acceptance-agent
+  -> ui-acceptance-agent
+  -> mr-agent
+```
+
+Skip agents that do not apply. For example, a backend-only refactor may skip UI
+acceptance after the functional acceptance agent records why.
+
+## Why Not A Framework Yet
+
+The current harness already has durable context files, skills, hooks, branch
+policy, and episodes. Role files provide the missing coordination layer without
+adding runtime complexity. Add LangGraph, AutoGen, CrewAI, or another
+orchestrator only when the project needs automated cross-agent scheduling.

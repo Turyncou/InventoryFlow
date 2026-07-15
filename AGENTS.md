@@ -20,6 +20,7 @@ InventoryFlow/
     domain/                    # Business model, invariants, state transitions
     engineering/               # Java stack, testing, verification, implementation guidance
     harness/                   # Harness workflow, context map, episode/report rules
+  .agents/agents/              # Role agents for requirements, implementation, testing, acceptance, MR
   .agents/skills/              # Common and InventoryFlow-specific project skills
   episodes/                    # Persisted records for decision-grade agent runs
   harness/                     # Optional executable harness scripts/prompts/configuration
@@ -30,6 +31,7 @@ InventoryFlow/
 | Need | Read |
 | --- | --- |
 | Understand the harness concept for this repo | `docs/harness/overview.md` |
+| Understand role-agent workflow | `docs/harness/agent-roles.md`, `.agents/agents/README.md` |
 | Decide which context files to read for a task | `docs/harness/context-map.md` |
 | Create/update an episode record | `docs/harness/episode-format.md` |
 | Understand the business domain | `docs/domain/domain-rules.md` |
@@ -43,6 +45,7 @@ InventoryFlow/
 | Check branch and MR workflow | `docs/harness/git-branching-policy.md` |
 | Grow or revise the harness | `docs/harness/harness-evolution.md`, `.agents/skills/common/evolving-harness/SKILL.md` |
 | Check hook-based workflow gates | `docs/harness/hooks.md`, `.codex/hooks.json`, `harness/hooks/inventoryflow-checks.ps1` |
+| Choose a role agent for a workflow stage | `.agents/agents/README.md` |
 | Find reusable or project-bound skills | `.agents/skills/README.md` |
 
 ## Task Routing
