@@ -5,6 +5,14 @@ manual setup and less repeated context scanning.
 
 ## Command
 
+Preferred Codex skill entry:
+
+```text
+$start-requirement-development 用户可以冻结库存并创建待支付订单
+```
+
+Script entry:
+
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-requirement-development.ps1 `
   -Requirement "用户可以冻结库存并创建待支付订单"

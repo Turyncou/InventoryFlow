@@ -18,10 +18,20 @@ reinterpret official Codex slash commands such as `/status`.
 - Official Codex slash commands remain owned by Codex and must not be documented
   here as project commands.
 
+## Preferred Skill Entry
+
+Use `$start-requirement-development <requirement>` when you want Codex to start
+a requirement through a discoverable skill.
+
+`@start-requirement` remains a project conversation shortcut for the same
+workflow. It is not a Codex native slash command and will not appear in the `/`
+command menu.
+
 ## `@start-requirement`
 
 Purpose: start development for a requirement from the conversation box without
-manually remembering the branch and startup-context sequence.
+manually remembering the branch and startup-context sequence. Prefer the skill
+entry for future use.
 
 Example:
 
@@ -75,3 +85,7 @@ conversation box. Also update:
 
 Avoid official Codex slash-command names. Prefer project-prefixed names such as
 `@start-requirement`.
+
+For commands that should be discoverable by Codex skill lookup, create or update
+a project skill under `.agents/skills/` instead of trying to register a native
+slash command.

@@ -6,7 +6,8 @@ discipline inside those boundaries.
 
 ## Trigger
 
-After `@start-requirement <requirement>` creates or selects the feature/work
+After `$start-requirement-development <requirement>` or the compatible
+`@start-requirement <requirement>` shortcut creates or selects the feature/work
 branch, use this sequence before coding:
 
 ```text

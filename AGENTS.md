@@ -68,7 +68,7 @@ InventoryFlow/
 | Check hook-based workflow gates | `docs/harness/hooks.md`, `.codex/hooks.json`, `harness/hooks/inventoryflow-checks.ps1` |
 | Refresh startup environment and tool context | `docs/harness/startup-context.md`, `docs/standards/project-tool-inventory.md`, `.codex/hooks.json`, `harness/hooks/codex-session-start-hook.ps1` |
 | Use project conversation commands | `docs/harness/user-commands.md` |
-| Start a requirement development flow | `docs/harness/requirement-development-command.md`, `harness/startup/start-requirement-development.ps1` |
+| Start a requirement development flow | `.agents/skills/common/start-requirement-development/SKILL.md`, `docs/harness/requirement-development-command.md`, `harness/startup/start-requirement-development.ps1` |
 | Diagnose and fix a bug | `.agents/agents/bugfix-agent.md`, `docs/engineering/failure-attribution.md` |
 | Choose a role agent for a workflow stage | `.agents/agents/README.md` |
 | Find reusable or project-bound skills | `.agents/skills/README.md` |

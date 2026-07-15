@@ -32,7 +32,9 @@ snapshot under `.codex/cache/startup-context.md`.
   arguments.
 - `docs/plans/development-progress.md`: cross-session progress handoff document
   that every new session must read after `AGENTS.md`.
-- `docs/harness/user-commands.md`: project-level conversation commands such as
+- `.agents/skills/common/start-requirement-development/`: preferred Codex skill
+  for starting requirement development from a natural-language requirement.
+- `docs/harness/user-commands.md`: project-level conversation shortcuts such as
   `@start-requirement`. Official Codex slash commands are not project tools.
 - `harness/startup/start-requirement-development.ps1`: starts a requirement
   development flow by refreshing startup context, preparing feature/work

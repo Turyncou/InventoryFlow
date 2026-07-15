@@ -30,6 +30,9 @@ editing.
   after project startup or resume. The project-level Codex `SessionStart` hook
   only installs that first-turn scan instruction.
 - Requirement development start command exists.
+- Requirement development is now exposed as the project skill
+  `$start-requirement-development`; `@start-requirement` remains only as a
+  compatibility conversation shortcut.
 - Requirement development now expects the user to provide only the requirement
   description. The model scans existing release, feature, work, and requirement
   plan context to decide whether to reuse an unfinished feature or create a new
@@ -66,8 +69,10 @@ editing.
 - Prefer continuing on the current active work branch unless the user starts a
   separate feature.
 - Project conversation commands are defined in `docs/harness/user-commands.md`.
-  `@start-requirement` starts the requirement development flow from the chat.
-  Official Codex slash commands such as `/status` are not project commands.
+  `$start-requirement-development` is the preferred skill entry for starting
+  requirement development. `@start-requirement` remains a compatibility
+  shortcut. Official Codex slash commands such as `/status` are not project
+  commands.
 - Use `docs/harness/requirement-development-command.md` for requirement start
   command behavior.
 - Use `docs/harness/git-branching-policy.md` for task-number and branch rules.
