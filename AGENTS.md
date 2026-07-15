@@ -48,6 +48,7 @@ InventoryFlow/
 | Grow or revise the harness | `docs/harness/harness-evolution.md`, `.agents/skills/common/evolving-harness/SKILL.md` |
 | Check learning signals or user model | `docs/harness/learning-signals.md`, `docs/harness/user-model.md` |
 | Check hook-based workflow gates | `docs/harness/hooks.md`, `.codex/hooks.json`, `harness/hooks/inventoryflow-checks.ps1` |
+| Diagnose and fix a bug | `.agents/agents/bugfix-agent.md`, `docs/engineering/failure-attribution.md` |
 | Choose a role agent for a workflow stage | `.agents/agents/README.md` |
 | Find reusable or project-bound skills | `.agents/skills/README.md` |
 

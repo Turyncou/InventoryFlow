@@ -21,6 +21,7 @@ that owns the work.
 | --- | --- |
 | `requirements-analysis-agent.md` | Convert user intent into requirements and acceptance criteria. |
 | `implementation-agent.md` | Implement Java full-stack changes under project and Alibaba Java standards. |
+| `bugfix-agent.md` | Reproduce, diagnose, fix, and verify defects from error evidence. |
 | `testing-agent.md` | Design and run backend, frontend, integration, and regression tests. |
 | `functional-acceptance-agent.md` | Accept or reject behavior against requirements and domain rules. |
 | `ui-acceptance-agent.md` | Validate UI behavior, accessibility, visual stability, and interaction quality. |
@@ -34,6 +35,7 @@ Default flow:
 
 ```text
 requirements -> implementation -> testing -> functional acceptance -> UI acceptance -> self-learning -> MR
+bug report -> bugfix -> testing -> functional acceptance -> self-learning -> MR
 ```
 
 Use only the agents relevant to the task. Keep decision records in episodes when

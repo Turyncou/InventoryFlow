@@ -51,18 +51,19 @@ The shared check script logs start, per-check status, failures, and success. `ha
 
 - Syntax: validates changed JSON files and checks `.codex/config.toml` for unsafe sandbox settings.
 - Java syntax/style: runs `harness/hooks/java-syntax-style-agent.ps1` for changed Java files. The authoritative standard is the vendored Alibaba Java Development Manual skill set under `.agents/skills/common/java-*`; the script automates the subset that can be checked deterministically.
+- CI constraints: runs `harness/hooks/ci-constraints-agent.ps1` for changed GitHub Actions workflow files. It checks workflow name/trigger/permissions declarations, blocks `permissions: write-all`, `pull_request_target`, direct pushes to `main`/`master`, Codex approval bypass flags, and obvious inline secrets.
 - Security: allows `sandbox_mode = "danger-full-access"` only with `approval_policy = "on-request"`, blocks dangerous sandbox bypass flags, and scans changed files for common secret patterns.
-- Branch policy: blocks commits on `master` or `main`; repository changes must be committed from `work/*`.
-- Push policy: allows agent pushes only from `work/*`, `feature/*`, or `release/*`; direct pushes to `master` or `main` remain forbidden.
+- Branch policy: blocks commits on `master` or `main`; repository changes must be committed from `work/*` or `bugfix/*`.
+- Push policy: allows agent pushes only from `work/*`, `bugfix/*`, `feature/*`, or `release/*`; direct pushes to `master` or `main` remain forbidden.
 - Commit message: requires `TurInv-[任务号] "本次改动说明"` plus `原因:`, `改动:`, and `影响:` lines.
 - Functional: runs the Java syntax/style compile check, then `app\mvnw.cmd test` when `app/` exists; skips with a clear message while the Java app is absent.
 
 ## Workflow Placement
 
-1. Create or switch to a `work/*` branch.
+1. Create or switch to a `work/*` branch for feature implementation, or a `bugfix/*` branch for feature bug fixes.
 2. Make changes and run targeted checks locally.
 3. Commit with the required `TurInv-*` message format.
-4. Push the `work/*` branch and open an MR into the matching `feature/*` branch.
+4. Push the `work/*` or `bugfix/*` branch and open an MR into the matching `feature/*` branch.
 5. Use review skills or a review agent before promotion to `feature/*` and then `release/*`.
 
 Only the user may approve release-to-`master`.

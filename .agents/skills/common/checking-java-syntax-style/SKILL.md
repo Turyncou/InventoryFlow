@@ -1,11 +1,12 @@
 ---
 name: checking-java-syntax-style
-description: Use when creating, editing, or reviewing Java code in InventoryFlow and a Java syntax, compile, or coding-style check is needed. Reuses the vendored Alibaba Java Development Manual Codex skills and runs project Java verification gates.
+description: Use when creating, editing, or reviewing Java code in InventoryFlow and a Java syntax, compile, coding-style, or CI-constraint check is needed. Reuses the vendored Alibaba Java Development Manual Codex skills and runs project Java and CI verification gates.
 ---
 
-# Checking Java Syntax And Style
+# Checking Java Syntax, Style, And CI Constraints
 
-Use this skill before completing Java implementation work or reviewing Java changes.
+Use this skill before completing Java implementation work, reviewing Java
+changes, or changing CI workflow files.
 
 This skill is a project router. The authoritative coding standard is the
 vendored Alibaba Java Development Manual skill set under
@@ -39,7 +40,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/java-syntax-st
 powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/java-syntax-style-agent.ps1 -Compile
 ```
 
-6. Fix failures before committing. Treat checker failures as blocking. For rules
+6. Run CI workflow constraints when `.github/workflows/*.yml` or `.yaml` files
+   are changed:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/ci-constraints-agent.ps1 -Staged
+```
+
+7. Fix failures before committing. Treat checker failures as blocking. For rules
    that require judgment, cite the relevant vendored Alibaba skill in review notes.
 
 ## Automation Scope
@@ -55,3 +63,13 @@ manual. It automates rules that are reliable to detect without a full Java AST:
 - No `is` prefix on POJO boolean fields.
 - No `System.out` or `System.err` in production code.
 - No tab indentation, long lines, or discouraged terminology.
+
+The CI constraint script checks changed GitHub Actions workflows for project
+release-safety and security constraints:
+
+- workflow has `name`, `on`, and `permissions` declarations;
+- no `permissions: write-all`;
+- no `pull_request_target` without explicit harness approval;
+- no workflow command pushes directly to `main` or `master`;
+- no Codex approval/sandbox bypass flag;
+- no obvious inline secrets.

@@ -152,6 +152,18 @@ function Invoke-JavaSyntaxStyleAgent {
     powershell @args
 }
 
+function Invoke-CiConstraintsAgent {
+    param([switch]$Staged)
+    $script = "harness/hooks/ci-constraints-agent.ps1"
+    if (-not (Test-Path -LiteralPath $script)) {
+        throw "CI constraints agent script is missing: $script"
+    }
+    $args = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $script)
+    if ($Staged) { $args += "-Staged" }
+    Write-Check "Running CI constraints agent."
+    powershell @args
+}
+
 function Invoke-FunctionalChecks {
     Invoke-JavaSyntaxStyleAgent -Compile
     if (Test-Path -LiteralPath "app/mvnw.cmd") {
@@ -193,6 +205,7 @@ try {
             Test-JsonFiles $files
             Test-CodexPolicy
             Invoke-JavaSyntaxStyleAgent -Staged
+            Invoke-CiConstraintsAgent -Staged
             Test-SecurityPatterns $files
         }
         "pre-push" {
@@ -204,6 +217,7 @@ try {
             Test-JsonFiles $files
             Test-CodexPolicy
             Invoke-JavaSyntaxStyleAgent
+            Invoke-CiConstraintsAgent
         }
         "security" {
             $files = Get-ChangedFiles
@@ -218,6 +232,7 @@ try {
             Test-JsonFiles $files
             Test-CodexPolicy
             Invoke-JavaSyntaxStyleAgent
+            Invoke-CiConstraintsAgent
             Test-SecurityPatterns $files
             Invoke-FunctionalChecks
         }

@@ -14,6 +14,10 @@ in a shared checklist.
 - SWE-agent and OpenHands: issue-to-code, test, iterate, and PR review patterns.
 - Cucumber BDD: discovery, formulation, automation-ready examples, and
   acceptance criteria.
+- Google SRE troubleshooting: symptom triage, observation gathering,
+  hypothesis testing, treatment, and verification for bugfix work.
+- Debugger workflows: breakpoints, watch variables, and state inspection when
+  command output is insufficient.
 - Test pyramid and Google testing practice: risk-based test depth and input
   coverage.
 - OWASP WSTG: security abuse cases for external input, auth, and persistence.
@@ -34,6 +38,18 @@ requirements-analysis-agent
   -> testing-agent
   -> functional-acceptance-agent
   -> ui-acceptance-agent
+  -> harness-learning-agent
+  -> mr-agent
+```
+
+Bugfix flow:
+
+```text
+bug report or failing command
+  -> bugfix-agent
+  -> testing-agent
+  -> functional-acceptance-agent
+  -> ui-acceptance-agent when UI is affected
   -> harness-learning-agent
   -> mr-agent
 ```

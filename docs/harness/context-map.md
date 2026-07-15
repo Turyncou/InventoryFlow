@@ -53,6 +53,7 @@ Use when tests fail, behavior is wrong, or an invariant appears violated.
 
 Read:
 
+- `.agents/agents/bugfix-agent.md`
 - `docs/engineering/failure-attribution.md`
 - `docs/domain/invariants.md`
 - `docs/domain/state-machine.md`
