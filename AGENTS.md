@@ -42,6 +42,7 @@ InventoryFlow/
 | Resume development progress | `docs/plans/development-progress.md`, then `docs/plans/current-iteration.md` |
 | Check current iteration or backlog | `docs/plans/current-iteration.md`, `docs/plans/backlog.md` |
 | Understand role-agent workflow | `docs/harness/agent-roles.md`, `.agents/agents/README.md` |
+| Apply Superpower skills in workflow | `docs/harness/superpower-skill-integration.md` |
 | Run feature-completion self-learning | `docs/harness/self-learning.md`, `.agents/agents/harness-learning-agent.md` |
 | Decide which context files to read for a task | `docs/harness/context-map.md` |
 | Create/update an episode record | `docs/harness/episode-format.md` |

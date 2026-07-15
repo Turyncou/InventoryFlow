@@ -40,3 +40,8 @@ bug report -> bugfix -> testing -> functional acceptance -> self-learning -> MR
 
 Use only the agents relevant to the task. Keep decision records in episodes when
 the persistence threshold in `docs/harness/episode-format.md` is met.
+
+Apply Superpower skills according to
+`docs/harness/superpower-skill-integration.md`. Project role agents remain the
+owner of each stage; Superpower skills provide stage-specific engineering
+discipline such as brainstorming, planning, TDD, verification, and review.

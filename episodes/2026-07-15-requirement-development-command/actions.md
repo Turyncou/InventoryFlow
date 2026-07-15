@@ -35,3 +35,8 @@
 - Updated `harness/startup/start-requirement-development.ps1` so
   `-FeatureName`, `-FeatureBranch`, `-ReleaseBranch`, and `-TaskId` are optional
   override inputs rather than required user inputs.
+- Added `docs/harness/superpower-skill-integration.md` to place Superpower
+  skills into each feature-development stage.
+- Updated AGENTS, context map, role-agent docs, user command docs, requirement
+  command docs, and progress handoff to route agents through the Superpower
+  stage map.

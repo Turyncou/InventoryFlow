@@ -189,13 +189,32 @@ Read:
 - `.agents/agents/README.md`
 - The selected role file under `.agents/agents/`
 - `.agents/skills/README.md`
+- `docs/harness/superpower-skill-integration.md`
 - The task-specific domain, engineering, or harness documents listed above
 
 Expected output:
 
 - Selected role agent.
+- Required Superpower skill for the workflow stage.
 - Required inputs and handoff target.
 - Verification or acceptance evidence appropriate to that role.
+
+## Superpower Skill Context
+
+Use when planning or executing a feature, bugfix, review, verification, or
+multi-step development workflow.
+
+Read:
+
+- `docs/harness/superpower-skill-integration.md`
+- The relevant role agent under `.agents/agents/`
+- The selected Superpower skill body before applying it
+
+Expected output:
+
+- Superpower skills are applied as stage-level engineering discipline.
+- InventoryFlow document layers, branch rules, self-learning, and MR gates
+  remain authoritative.
 
 ## MR Review Context
 

@@ -56,6 +56,23 @@
   - Result: command reused the supplied existing feature and inferred
     `TurInv-011` from the matching work branch.
 - Removed temporary requirement plans created by both verification runs.
+- `rg -n "superpower-skill-integration|superpowers:" AGENTS.md docs .agents/agents episodes/2026-07-15-requirement-development-command`
+  - Exit code: 0
+  - Result: AGENTS, context map, role docs, command docs, progress, and episode
+    all route Superpower skill usage through the stage integration document.
+- `codex debug prompt-input "superpower stage integration"`
+  - Exit code: 0
+  - Result: Codex prompt input rendered successfully.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode syntax`
+  - Exit code: 0
+  - Result: syntax checks passed.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode security`
+  - Exit code: 0
+  - Result: security checks passed.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode functional`
+  - Exit code: 0
+  - Result: functional checks passed; Java compile skipped because no Maven or
+    Gradle app project exists yet.
 
 ## Correction Verification
 

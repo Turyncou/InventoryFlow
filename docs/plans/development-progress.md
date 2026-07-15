@@ -30,6 +30,8 @@ editing.
   description. The model scans existing release, feature, work, and requirement
   plan context to decide whether to reuse an unfinished feature or create a new
   feature from the current/latest release.
+- Superpower skill usage is being integrated into each feature-development
+  stage through `docs/harness/superpower-skill-integration.md`.
 - Task-number ownership and MR timing rules have been corrected:
   - one feature owns one `TurInv-###`;
   - work and bugfix branches reuse the feature task number;

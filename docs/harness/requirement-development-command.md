@@ -100,3 +100,14 @@ Open an MR from `work/*` to `feature/*` only after the feature slice is ready:
 - known risks are explicit.
 
 Do not use "the conversation is over" as a merge trigger.
+
+## Superpower Skill Placement
+
+After the command selects the task, feature branch, work branch, and plan file,
+continue with `docs/harness/superpower-skill-integration.md`:
+
+- requirement analysis and design use `superpowers:brainstorming`;
+- implementation planning uses `superpowers:writing-plans`;
+- behavior changes use `superpowers:test-driven-development`;
+- completion and MR readiness use `superpowers:verification-before-completion`
+  and `superpowers:requesting-code-review`.

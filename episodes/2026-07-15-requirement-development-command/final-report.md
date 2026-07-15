@@ -48,6 +48,11 @@ requirement description. The model scans branch and planning context, reuses a
 similar unfinished feature when clear, or creates a new feature from the
 current/latest release when needed.
 
+Superpower skill usage was integrated into the feature workflow. Role agents
+own stages, while Superpower skills provide stage-specific discipline for
+brainstorming, implementation planning, TDD, verification, code review, and
+branch completion.
+
 ## Failure Attribution
 
 Starting a requirement still required manual context refresh, branch planning,

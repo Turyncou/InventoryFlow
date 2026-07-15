@@ -57,6 +57,9 @@ When the user sends this command:
    parameters.
 8. Report the selected task number, feature branch, work branch, requirement
    plan file, and next analysis step.
+9. Continue through the stage map in
+   `docs/harness/superpower-skill-integration.md`, beginning with requirement
+   analysis and the appropriate Superpower skill.
 
 This command does not commit, push, open an MR, or merge. MR timing remains
 based on feature readiness.

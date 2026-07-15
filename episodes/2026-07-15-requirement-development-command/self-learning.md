@@ -65,3 +65,8 @@ user to name feature or release branches. The framework should infer those from
 current repository state, reuse an unfinished similar feature when appropriate,
 and only create a new feature from the current/latest release when no existing
 feature matches.
+
+The user requested Superpower skills be placed into each development stage.
+The durable capability is now a stage map that keeps InventoryFlow role agents
+as owners while applying Superpower skills as engineering discipline for
+brainstorming, planning, TDD, verification, review, and branch completion.
