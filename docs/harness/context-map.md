@@ -102,6 +102,26 @@ Expected output:
 - Required inputs and handoff target.
 - Verification or acceptance evidence appropriate to that role.
 
+## MR Review Context
+
+Use when preparing or reviewing a merge request.
+
+Read:
+
+- `docs/harness/git-branching-policy.md`
+- `docs/harness/mr-review-policy.md`
+- `.agents/agents/mr-agent.md`
+- `docs/engineering/verification.md`
+- `docs/engineering/technical-guidelines.md`
+- Domain documents when business behavior changes
+
+Expected output:
+
+- MR type and target/source branches.
+- Findings ordered by severity.
+- Development-code maintainability assessment or release-impact assessment.
+- Verification evidence and merge recommendation.
+
 ## Self-Learning Context
 
 Use after every feature implementation and whenever a learning trigger appears.

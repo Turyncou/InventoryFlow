@@ -44,6 +44,7 @@ InventoryFlow/
 | Use RAG/MCP context | `docs/harness/rag-mcp-usage.md` |
 | Check autonomous Git policy | `.codex/config.toml`, `.codex/rules/default.rules` |
 | Check branch and MR workflow | `docs/harness/git-branching-policy.md` |
+| Check MR review responsibilities | `docs/harness/mr-review-policy.md`, `.agents/agents/mr-agent.md` |
 | Grow or revise the harness | `docs/harness/harness-evolution.md`, `.agents/skills/common/evolving-harness/SKILL.md` |
 | Check learning signals or user model | `docs/harness/learning-signals.md`, `docs/harness/user-model.md` |
 | Check hook-based workflow gates | `docs/harness/hooks.md`, `.codex/hooks.json`, `harness/hooks/inventoryflow-checks.ps1` |

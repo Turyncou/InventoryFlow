@@ -36,6 +36,12 @@ Every feature implementation must pass through `harness-learning-agent` before
 MR preparation. The learning review is mandatory even when the decision is not
 to solidify any new capability.
 
+The MR agent must classify the MR before review. Development MRs
+(`work/* -> feature/*` and `bugfix/* -> feature/*`) focus on code quality,
+readability, maintainability, tests, and feature correctness. Release MRs
+(`feature/* -> release/*`) focus on the feature's impact on the release,
+cross-feature risk, rollout, rollback, and remaining verification gaps.
+
 ## Why Not A Framework Yet
 
 The current harness already has durable context files, skills, hooks, branch
