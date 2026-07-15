@@ -27,6 +27,35 @@ Run a self-learning review when:
 - external mature practice is adopted;
 - handoff between role agents loses important context.
 
+## User Correction Loop
+
+When the user points out an agent mistake, self-learning must do more than
+record the correction. Treat the correction as evidence of a harness capability
+gap unless the user explicitly says it is a one-off preference.
+
+Use this loop in the same task:
+
+1. Failure attribution: state what the agent did wrong and which harness
+   surface allowed it.
+2. Capability extraction: name the reusable ability the harness lacked.
+3. Generality check: decide whether the ability applies to one agent, one
+   skill, a hook, branch policy, user model, or broader harness workflow.
+4. Persistence selection: update the smallest durable surface that would have
+   prevented the mistake.
+5. Replay check: compare the new rule against the correction and explain how it
+   changes the next similar run.
+
+Allowed outcomes:
+
+- `solidify`: update the owning agent, skill, doc, hook, or user model now.
+- `signal`: add an open learning signal when the correction is real but the
+  right durable surface is not yet clear.
+- `episode-only`: allowed only when the correction is explicitly one-off or not
+  reusable.
+
+Do not choose `none` after a user correction unless the correction is outside
+the repository, contradicts higher-priority rules, or the user withdraws it.
+
 ## Review Format
 
 Use this structure in the relevant episode or self-learning note:
@@ -44,9 +73,13 @@ Use this structure in the relevant episode or self-learning note:
 
 ## Capability Gap
 
+## Capability To Solidify
+
 ## Generality
 
 ## Proposed Persistence
+
+## Replay Check
 
 ## Safety Check
 
@@ -79,7 +112,13 @@ Persist a new capability only when:
 - it does not weaken sandbox, branch, review, or verification policy;
 - it does not add more process than it saves.
 
+For user corrections, the evidence threshold is already met. The remaining
+decision is where to persist the capability, not whether the correction matters.
+
 ## MR Gate
 
-The MR agent must confirm that a self-learning review exists for the task. A
-review that says "no reusable learning" is acceptable when supported by evidence.
+The MR agent must confirm that a self-learning review exists for the task. If
+the task includes a user correction, the review must include failure
+attribution, capability extraction, persistence decision, and replay check. A
+review that says "no reusable learning" is acceptable only when no user
+correction occurred and the decision is supported by evidence.

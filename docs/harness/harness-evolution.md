@@ -14,6 +14,8 @@ The reference idea is agent self-improvement through persistent skills and revie
 
 Consider a harness improvement when an episode shows:
 
+- A user correction that reveals missing agent behavior, weak workflow rules, or
+  shallow self-learning.
 - Repeated context lookup mistakes.
 - Missing domain, verification, or failure-attribution guidance.
 - A test or review failure caused by weak harness instructions.
@@ -24,6 +26,11 @@ Every completed feature must also run the self-learning review defined in
 `docs/harness/self-learning.md`. This review may decide that no durable harness
 change is needed, but the decision must be explicit before MR preparation.
 
+When the trigger is a user correction, the harness must attempt to convert the
+correction into durable capability in the same task: update the responsible
+agent, skill, doc, hook, rule, or user model. If the durable surface is unclear,
+create an open learning signal instead of ending with only an episode note.
+
 Do not change the harness for one-off preferences, formatting-only edits, or failures caused by ignoring existing guidance.
 
 ## Change Proposal
@@ -31,6 +38,8 @@ Do not change the harness for one-off preferences, formatting-only edits, or fai
 Before changing harness behavior, create or update an episode and record:
 
 - Signal: what happened and where the evidence is.
+- Failure attribution: what the harness failed to prevent.
+- Capability to solidify: what future behavior should improve.
 - Proposed change: doc, skill, rule, script, or context-map update.
 - Expected benefit: what future agent behavior should improve.
 - Risk: overfitting, weaker safety, stale guidance, or extra process cost.

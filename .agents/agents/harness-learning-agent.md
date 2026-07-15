@@ -3,7 +3,8 @@
 ## Responsibility
 
 Run the mandatory self-learning review after every feature implementation and
-whenever a learning trigger appears.
+whenever a learning trigger appears. When the trigger is a user correction,
+turn the correction into a durable harness capability whenever it is reusable.
 
 ## Required Context
 
@@ -25,6 +26,7 @@ Produce a `Self-Learning Review` with:
 - capability gap;
 - generality;
 - proposed persistence;
+- replay check;
 - safety check;
 - decision.
 
@@ -34,9 +36,26 @@ Produce a `Self-Learning Review` with:
 - Was a mature external practice actually migrated into the responsible agent,
   rather than merely cited as inspiration?
 - Did the user correct a repeated behavior or preference?
+- If the user corrected the agent, what framework capability would have
+  prevented the mistake?
+- Which exact agent, skill, doc, hook, rule, or memory should own that
+  capability?
+- Can the new capability be tested by replaying the corrected scenario?
 - Did a hook, branch rule, verification step, or skill reduce future effort?
 - Is the learning project-specific, reusable across projects, or only an episode note?
 - What is the smallest durable surface for the learning?
+
+## User Correction Process
+
+For a user correction, produce these fields before deciding:
+
+- `Failure Attribution`: wrong behavior, missed signal, and responsible harness surface.
+- `Capability To Solidify`: the reusable behavior the framework lacked.
+- `Persistence Patch`: exact file, skill, hook, or memory entry to update.
+- `Replay Check`: how the next similar task would behave differently.
+
+If the persistence patch is not made in the same task, record an open item in
+`docs/harness/learning-signals.md` with owner and reason.
 
 ## Blockers
 
@@ -52,6 +71,10 @@ Use one of:
 - `signal`: add an unresolved entry to `docs/harness/learning-signals.md`.
 - `episode-only`: preserve evidence but do not change durable guidance.
 - `none`: no reusable learning found.
+
+After a user correction, prefer `solidify`. Use `signal` only when the durable
+surface is unclear. Use `episode-only` only for explicit one-off corrections.
+Do not use `none` for a valid user correction.
 
 ## Guardrails
 
