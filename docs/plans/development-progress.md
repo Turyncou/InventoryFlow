@@ -22,6 +22,10 @@ editing.
 
 ## Current Work Summary
 
+- Project business direction has been stabilized:
+  `docs/stable/project-direction.md` defines InventoryFlow as a realistic
+  inventory and order consistency system focused on inventory, order, payment,
+  cancellation, and ledger traceability.
 - Startup context scanning is initiated by the model on the first user turn
   after project startup or resume. The project-level Codex `SessionStart` hook
   only installs that first-turn scan instruction.

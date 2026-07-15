@@ -3,6 +3,10 @@
 InventoryFlow is planned as a Java Spring Boot backend with a project-specific
 Engineering Harness around it.
 
+The product is an inventory and order consistency system. Its architecture must
+protect the lifecycle around inventory reservation, order creation, payment
+confirmation, cancellation, and inventory ledger tracking.
+
 ```text
 User/API Client
   -> Controller layer
@@ -19,4 +23,5 @@ Engineering Harness
 ```
 
 The application under `app/` is the product. The harness defines how agents
-change, verify, review, and learn around that product.
+change, verify, review, and learn around that product. See
+`docs/stable/project-direction.md` for the durable business direction.

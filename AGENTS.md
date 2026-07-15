@@ -6,7 +6,13 @@ Do not treat `AGENTS.md` as the full project rulebook. If you need details, foll
 
 ## Project Identity
 
-InventoryFlow is a Java backend project used to demonstrate a project-specific Engineering Harness.
+InventoryFlow is a Java backend inventory and order consistency system for
+realistic business scenarios. It manages product inventory, order creation,
+payment confirmation, order cancellation, and inventory ledger tracking.
+
+The product focus is preventing inventory oversell, duplicate deduction,
+inconsistent order states, and repeated payment callback effects while keeping
+every inventory freeze, deduction, and release traceable.
 
 The harness is not a generic platform detached from the project. It is the operating structure around InventoryFlow: it defines how agents read context, plan work, generate code, verify behavior, attribute failures, and record evidence.
 
@@ -36,9 +42,10 @@ InventoryFlow/
 
 | Need | Read |
 | --- | --- |
+| Understand the project business direction | `docs/stable/project-direction.md` |
 | Understand the harness concept for this repo | `docs/harness/overview.md` |
 | Understand documentation layers | `docs/README.md` |
-| Check stable architecture and boundaries | `docs/stable/system-architecture.md`, `docs/stable/module-boundaries.md`, `docs/stable/data-flow.md` |
+| Check stable architecture and boundaries | `docs/stable/project-direction.md`, `docs/stable/system-architecture.md`, `docs/stable/module-boundaries.md`, `docs/stable/data-flow.md` |
 | Resume development progress | `docs/plans/development-progress.md`, then `docs/plans/current-iteration.md` |
 | Check current iteration or backlog | `docs/plans/current-iteration.md`, `docs/plans/backlog.md` |
 | Understand role-agent workflow | `docs/harness/agent-roles.md`, `.agents/agents/README.md` |
@@ -70,8 +77,8 @@ InventoryFlow/
 
 | Task Type | First Documents To Read |
 | --- | --- |
-| Requirements or product behavior | `docs/domain/domain-rules.md`, `docs/domain/invariants.md`, `docs/harness/context-map.md` |
-| Java implementation | `docs/domain/invariants.md`, `docs/domain/state-machine.md`, `docs/engineering/technical-guidelines.md`, `docs/engineering/verification.md` |
+| Requirements or product behavior | `docs/stable/project-direction.md`, `docs/domain/domain-rules.md`, `docs/domain/invariants.md`, `docs/harness/context-map.md` |
+| Java implementation | `docs/stable/project-direction.md`, `docs/domain/invariants.md`, `docs/domain/state-machine.md`, `docs/engineering/technical-guidelines.md`, `docs/engineering/verification.md` |
 | Test failure or wrong behavior | `docs/engineering/failure-attribution.md`, `docs/domain/invariants.md`, `docs/engineering/verification.md` |
 | Harness workflow or prompt changes | `docs/harness/overview.md`, `docs/harness/context-map.md`, `docs/harness/episode-format.md` |
 | Startup context or project tool inventory changes | `docs/harness/startup-context.md`, `docs/standards/project-tool-inventory.md`, `docs/harness/context-map.md` |
@@ -85,12 +92,13 @@ When sources conflict, use this order:
 
 1. `AGENTS.md`
 2. `docs/harness/context-map.md`
-3. `docs/domain/invariants.md`
-4. `docs/domain/domain-rules.md`
-5. `docs/domain/state-machine.md`
-6. `docs/engineering/technical-guidelines.md`
-7. Existing code and tests under `app/`
-8. Episode notes under `episodes/`
+3. `docs/stable/project-direction.md`
+4. `docs/domain/invariants.md`
+5. `docs/domain/domain-rules.md`
+6. `docs/domain/state-machine.md`
+7. `docs/engineering/technical-guidelines.md`
+8. Existing code and tests under `app/`
+9. Episode notes under `episodes/`
 
 If the conflict affects behavior, stop and make the conflict explicit before editing.
 

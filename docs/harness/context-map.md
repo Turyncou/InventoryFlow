@@ -30,12 +30,31 @@ Expected output:
 - Compatibility notes when legacy paths remain.
 - Navigation updates in `AGENTS.md` or this context map when entry points change.
 
+## Project Direction Context
+
+Use when changing the product background, durable business purpose, reliability
+goals, or product scope boundary.
+
+Read:
+
+- `docs/stable/project-direction.md`
+- `docs/domain/domain-rules.md`
+- `docs/domain/invariants.md`
+- `docs/stable/system-architecture.md`
+
+Expected output:
+
+- Stable direction remains the source of truth.
+- Legacy domain and harness entry points link back to the stable direction.
+- No implementation behavior changes unless explicitly requested.
+
 ## Requirements Context
 
 Use when changing product behavior, API behavior, or acceptance criteria.
 
 Read:
 
+- `docs/stable/project-direction.md`
 - `docs/domain/domain-rules.md`
 - `docs/domain/invariants.md`
 - `docs/domain/state-machine.md`
@@ -53,6 +72,7 @@ Use when adding or changing Java application code.
 
 Read:
 
+- `docs/stable/project-direction.md`
 - `docs/domain/invariants.md`
 - `docs/domain/domain-rules.md`
 - `docs/domain/state-machine.md`
