@@ -24,6 +24,8 @@ snapshot under `.codex/cache/startup-context.md`.
   installed tool versions, project signals, and a shallow directory overview.
 - `harness/startup/start-codex-with-context.ps1`: refreshes the startup context
   snapshot, then starts `codex` with any supplied arguments.
+- `docs/plans/development-progress.md`: cross-session progress handoff document
+  that every new session must read after `AGENTS.md`.
 - `harness/startup/start-requirement-development.ps1`: starts a requirement
   development flow by refreshing startup context, preparing feature/work
   branches, and writing a planning artifact.

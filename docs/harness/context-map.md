@@ -7,9 +7,10 @@ Use this file to decide which project documents to read before acting.
 For any task that may change product behavior, harness workflow, verification rules, or project policy, start with:
 
 1. `AGENTS.md`
-2. This file
-3. `docs/README.md` when creating or moving documentation
-4. The task-specific documents below
+2. `docs/plans/development-progress.md`
+3. This file
+4. `docs/README.md` when creating or moving documentation
+5. The task-specific documents below
 
 ## Documentation Layer Context
 
@@ -116,6 +117,7 @@ snapshots, or persistent project tool inventory.
 Read:
 
 - `docs/harness/startup-context.md`
+- `docs/plans/development-progress.md`
 - `docs/harness/requirement-development-command.md` when changing requirement
   start commands.
 - `docs/standards/project-tool-inventory.md`
@@ -126,6 +128,7 @@ Read:
 
 Expected output:
 
+- Startup and resume guidance points to `docs/plans/development-progress.md`.
 - Startup snapshot remains machine-local under `.codex/cache/`.
 - Durable project tool knowledge is updated in
   `docs/standards/project-tool-inventory.md`.
@@ -140,6 +143,7 @@ Use when starting a new requirement implementation from the command line.
 
 Read:
 
+- `docs/plans/development-progress.md`
 - `docs/harness/requirement-development-command.md`
 - `docs/harness/git-branching-policy.md`
 - `docs/plans/requirements/` for existing requirement starts
@@ -147,6 +151,7 @@ Read:
 
 Expected output:
 
+- Development progress is updated when starting or materially changing work.
 - Feature branch represents the requirement's functional scope.
 - Work branch is short-lived and belongs to the feature branch.
 - Requirement plan exists under `docs/plans/requirements/`.

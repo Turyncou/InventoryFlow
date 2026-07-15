@@ -20,6 +20,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-codex-
 The wrapper runs `harness/startup/collect-startup-context.ps1` first, then
 starts `codex`.
 
+After Codex starts, read:
+
+1. `AGENTS.md`
+2. `docs/plans/development-progress.md`
+3. `docs/harness/context-map.md`
+4. The task-specific documents routed by the context map
+
 ## Start Requirement Development
 
 Use `harness/startup/start-requirement-development.ps1` when beginning work on a
@@ -45,6 +52,7 @@ It contains:
 - project signals such as `.codex`, `.githooks`, `.agents`, and Java build
   files;
 - a shallow directory overview excluding heavy generated folders.
+- recommended startup reads, including the development progress document.
 
 ## Stable Tool Inventory
 

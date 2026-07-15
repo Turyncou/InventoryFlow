@@ -39,6 +39,7 @@ InventoryFlow/
 | Understand the harness concept for this repo | `docs/harness/overview.md` |
 | Understand documentation layers | `docs/README.md` |
 | Check stable architecture and boundaries | `docs/stable/system-architecture.md`, `docs/stable/module-boundaries.md`, `docs/stable/data-flow.md` |
+| Resume development progress | `docs/plans/development-progress.md`, then `docs/plans/current-iteration.md` |
 | Check current iteration or backlog | `docs/plans/current-iteration.md`, `docs/plans/backlog.md` |
 | Understand role-agent workflow | `docs/harness/agent-roles.md`, `.agents/agents/README.md` |
 | Run feature-completion self-learning | `docs/harness/self-learning.md`, `.agents/agents/harness-learning-agent.md` |
@@ -93,4 +94,9 @@ If the conflict affects behavior, stop and make the conflict explicit before edi
 
 ## Working Rule
 
-Before changing code or harness behavior, read the documents routed above. Persist an episode only when the threshold in `docs/harness/episode-format.md` is met.
+At the start of every new session, read `docs/plans/development-progress.md`
+after this file.
+
+Before changing code or harness behavior, read the documents routed above.
+Persist an episode only when the threshold in `docs/harness/episode-format.md`
+is met.

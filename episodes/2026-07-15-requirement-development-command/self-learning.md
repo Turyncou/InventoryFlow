@@ -35,3 +35,7 @@ task number, with at most one extra work branch using the `-extra` suffix.
 The user also clarified that a conversation ending is not an MR trigger. MR
 preparation and merge recommendation are allowed only when the feature slice is
 implemented, verified, accepted, and self-learning evidence exists.
+
+The user requested a persistent progress document for seamless handoff across
+new conversations. New sessions must read `docs/plans/development-progress.md`
+after `AGENTS.md` before planning or editing.

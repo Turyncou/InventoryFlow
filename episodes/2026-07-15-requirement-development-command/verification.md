@@ -38,3 +38,25 @@
   replacement suffixes.
 - MR timing rule was added to branch policy, MR policy, MR agent, requirement
   command docs, and learning signals.
+- Cross-session progress rule was added to AGENTS, context map, startup context
+  docs, startup snapshot recommended reads, and plan-layer documentation.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/collect-startup-context.ps1`
+  - Exit code: 0
+  - Result: refreshed `.codex/cache/startup-context.md`.
+- `Select-String -Path .codex/cache/startup-context.md -Pattern "Recommended Startup Reads|development-progress|AGENTS.md|context-map"`
+  - Exit code: 0
+  - Result: startup snapshot recommends `AGENTS.md`,
+    `docs/plans/development-progress.md`, and `docs/harness/context-map.md`.
+- `codex debug prompt-input "cross session development progress"`
+  - Exit code: 0
+  - Result: Codex prompt input rendered successfully.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode syntax`
+  - Exit code: 0
+  - Result: syntax checks passed.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode security`
+  - Exit code: 0
+  - Result: security checks passed.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/inventoryflow-checks.ps1 -Mode functional`
+  - Exit code: 0
+  - Result: functional checks passed; Java compile skipped because no Maven or
+    Gradle app project exists yet.

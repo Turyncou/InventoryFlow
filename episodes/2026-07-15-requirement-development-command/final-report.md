@@ -28,6 +28,10 @@ temporary artifact cleanup, `git diff --check`, Codex prompt rendering, and
 InventoryFlow syntax, security, and functional hook modes. Java compile was
 skipped because no Maven or Gradle app project exists yet.
 
+Cross-session progress verification also passed: startup context collection
+refreshes `.codex/cache/startup-context.md`, and the generated snapshot
+recommends reading `docs/plans/development-progress.md` after `AGENTS.md`.
+
 ## Failure Attribution
 
 Starting a requirement still required manual context refresh, branch planning,

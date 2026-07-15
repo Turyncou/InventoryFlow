@@ -4,6 +4,8 @@ This layer stores current and future work after requirement analysis.
 
 ## Contents
 
+- `development-progress.md`: first progress document to read when starting or
+  resuming a session.
 - `current-iteration.md`: active iteration, focus, and sequencing.
 - `backlog.md`: accepted but unscheduled work.
 - `todo.md`: small pending tasks and cleanup.

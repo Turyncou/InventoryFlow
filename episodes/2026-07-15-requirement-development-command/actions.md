@@ -14,3 +14,5 @@
   uses the `-extra` suffix.
 - Revised MR timing semantics after user correction: do not open or merge MR
   because a conversation ended; use feature readiness as the gate.
+- Added cross-session progress tracking with `docs/plans/development-progress.md`
+  and wired it into startup reads.
