@@ -25,3 +25,13 @@ requirement into the standard branch, planning, and context workflow.
 If future requirement starts repeatedly need more inputs, add parameters to the
 script and update `docs/harness/requirement-development-command.md` in the same
 task.
+
+## User Correction
+
+The user clarified that a task number belongs to a feature, not an individual
+work branch or push. All work branches under the feature must reuse the same
+task number, with at most one extra work branch using the `-extra` suffix.
+
+The user also clarified that a conversation ending is not an MR trigger. MR
+preparation and merge recommendation are allowed only when the feature slice is
+implemented, verified, accepted, and self-learning evidence exists.

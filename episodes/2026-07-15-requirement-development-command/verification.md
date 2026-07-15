@@ -6,6 +6,11 @@
   - Exit code: 0
   - Result: refreshed startup context and generated a temporary requirement
     plan without switching branches.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-requirement-development.ps1 -Requirement "测试任务号归属" -FeatureName "command-test" -TaskId "TurInv-999" -NoBranch -AllowDirty -ExtraWork`
+  - Exit code: 0
+  - Result: generated `feature/TurInv-999-command-test` and
+    `work/TurInv-999-command-test-extra`, proving feature and work branches
+    reuse the same task number.
 - Deleted the temporary `docs/plans/requirements/TurInv-999-command-test.md`
   test artifact.
 - `git diff --check`
@@ -24,3 +29,12 @@
   - Exit code: 0
   - Result: functional checks passed; Java compile skipped because no Maven or
     Gradle app project exists yet.
+
+## Correction Verification
+
+- Current branch was renamed to `work/TurInv-012-requirement-dev-command-extra`
+  before committing the correction.
+- Updated branch policy hook accepts the `-extra` suffix and blocks `-v2` style
+  replacement suffixes.
+- MR timing rule was added to branch policy, MR policy, MR agent, requirement
+  command docs, and learning signals.

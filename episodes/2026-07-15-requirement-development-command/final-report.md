@@ -23,10 +23,10 @@ context map, and project tool inventory.
 
 ## Verification
 
-Passed no-branch script execution, temporary artifact cleanup, `git diff
---check`, Codex prompt rendering, and InventoryFlow syntax, security, and
-functional hook modes. Java compile was skipped because no Maven or Gradle app
-project exists yet.
+Passed no-branch script execution, task-number reuse check with `-ExtraWork`,
+temporary artifact cleanup, `git diff --check`, Codex prompt rendering, and
+InventoryFlow syntax, security, and functional hook modes. Java compile was
+skipped because no Maven or Gradle app project exists yet.
 
 ## Failure Attribution
 

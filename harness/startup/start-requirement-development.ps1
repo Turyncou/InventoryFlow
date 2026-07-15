@@ -3,7 +3,7 @@ param(
     [string]$FeatureName = "",
     [string]$ReleaseBranch = "",
     [string]$TaskId = "",
-    [string]$WorkName = "",
+    [switch]$ExtraWork,
     [switch]$NoBranch,
     [switch]$AllowDirty
 )
@@ -94,12 +94,11 @@ if ([string]::IsNullOrWhiteSpace($TaskId)) {
 }
 
 $slug = Get-Slug $FeatureName
-$featureBranch = "feature/$slug"
-if ([string]::IsNullOrWhiteSpace($WorkName)) {
-    $workBranch = "work/$TaskId-$slug"
-}
-else {
-    $workBranch = "work/$(Get-Slug $WorkName)"
+$branchBase = "$TaskId-$slug"
+$featureBranch = "feature/$branchBase"
+$workBranch = "work/$branchBase"
+if ($ExtraWork) {
+    $workBranch = "$workBranch-extra"
 }
 
 $initialBranch = (& git branch --show-current).Trim()

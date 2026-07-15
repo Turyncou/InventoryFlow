@@ -9,3 +9,8 @@
   `docs/plans/README.md`.
 - Verified the script using `-NoBranch -AllowDirty` with a temporary
   `TurInv-999` test plan and removed the generated test artifact.
+- Revised task-number semantics after user correction: task number belongs to
+  the feature, work branches reuse the same number, and the second work branch
+  uses the `-extra` suffix.
+- Revised MR timing semantics after user correction: do not open or merge MR
+  because a conversation ended; use feature readiness as the gate.

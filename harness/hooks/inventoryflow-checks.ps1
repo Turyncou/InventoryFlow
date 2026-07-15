@@ -54,6 +54,24 @@ function Assert-BranchPolicy {
     } elseif ($branch -notmatch "^(work|bugfix)/") {
         throw "Repository changes must be committed from work/* or bugfix/* branches. Current: $branch"
     }
+    if ($branch -match "^feature/") {
+        if ($branch -notmatch "^feature/TurInv-\d+-[a-z0-9][a-z0-9-]*$") {
+            throw "Feature branches must be named feature/TurInv-###-<feature-name>. Current: $branch"
+        }
+    }
+    if ($branch -match "^work/") {
+        if ($branch -notmatch "^work/TurInv-\d+-[a-z0-9][a-z0-9-]*(-extra)?$") {
+            throw "Work branches must be named work/TurInv-###-<feature-name> or work/TurInv-###-<feature-name>-extra. Current: $branch"
+        }
+        if ($branch -match "-v\d+$") {
+            throw "Do not use version suffixes for parallel work branches. Use the -extra suffix for the second work branch."
+        }
+    }
+    if ($branch -match "^bugfix/") {
+        if ($branch -notmatch "^bugfix/TurInv-\d+-[a-z0-9][a-z0-9-]*$") {
+            throw "Bugfix branches must reuse the owning feature task number: bugfix/TurInv-###-<feature-name>-<bug-name>. Current: $branch"
+        }
+    }
     if ($branch -match "^(work|bugfix)/") {
         $containsHead = @(git branch --contains HEAD --format "%(refname:short)" 2>$null)
         $featureContains = @($containsHead | Where-Object { $_ -match "^feature/" })
