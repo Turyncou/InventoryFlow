@@ -53,6 +53,8 @@ Produce:
 - MR title and description;
 - changed-file walkthrough and recommended review order;
 - findings ordered by severity;
+- mandatory standards and CI gate result, including exact command, skill, hook,
+  or blocker for Java/build/CI/hook changes;
 - checklist of checks passed;
 - self-learning review decision;
 - maintainability/readability assessment for development MRs;
@@ -73,6 +75,9 @@ Produce:
   must use the `-extra` suffix.
 - Only the user decides whether `release/*` merges to `main` or `master`.
 - Do not hide failed checks in the MR description.
+- Do not approve an MR with Java, build, CI, hook, or verification changes when
+  standards and CI gate evidence is missing. Missing evidence is a blocker for
+  development MRs and prevents a release merge recommendation.
 - Do not approve code that is correct but unnecessarily hard to maintain when a
   focused simplification is practical.
 - Do not review `feature/* -> release/*` as a line-only code review; summarize

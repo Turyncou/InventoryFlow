@@ -14,6 +14,30 @@ and target branches first, then apply the matching review responsibility.
 - CodeRabbit-style PR review practice: provide an actionable walkthrough,
   issue list, pre-merge checks, and risk-focused suggestions.
 
+## Mandatory Standards And CI Gate
+
+The MR agent must check whether the MR changes Java code, tests, build files,
+CI configuration, hooks, or harness verification rules.
+
+When Java code or tests change, the MR cannot be approved unless the review
+contains explicit evidence for:
+
+- Java syntax and coding-style verification through
+  `.agents/skills/common/checking-java-syntax-style/SKILL.md` or the project
+  hook command in `docs/engineering/verification.md`;
+- the relevant Maven test command for the changed module;
+- Alibaba Java Development Manual compliance for the changed code category.
+
+When build files, dependencies, CI configuration, hooks, or verification
+scripts change, the MR cannot be approved unless the review contains explicit
+evidence that the affected build, CI, or hook path was executed or a concrete
+blocker explains why it could not run.
+
+Missing standards or CI evidence is a `blocker` for development MRs and a
+release risk that prevents recommending a release MR. The MR agent may not
+replace this gate with a general statement such as "looks compliant"; it must
+name the command, skill, hook, or documented blocker.
+
 ## MR Types
 
 ### Development MR: `work/* -> feature/*`
@@ -33,6 +57,8 @@ Required checks:
 - changed code readability, naming, structure, and local complexity;
 - maintainability risks such as duplication, unclear boundaries, oversized
   methods/classes, brittle conditionals, or hidden coupling;
+- mandatory standards and CI gate evidence when Java, build, CI, hook, or
+  verification files change;
 - Alibaba Java coding and design standards when Java code changes;
 - InventoryFlow invariants, state transitions, idempotency, ledger integrity,
   and concurrency risks when domain behavior changes;
@@ -65,6 +91,8 @@ Required checks:
 - feature scope is complete and matches the owning `feature/*` branch;
 - feature branch task number represents exactly this feature;
 - all development and bugfix MRs for the feature have passed review;
+- mandatory standards and CI gate evidence from the development MRs is present
+  and still applies to the release diff;
 - functional acceptance, UI acceptance when applicable, and self-learning
   review are complete;
 - release impact is described: APIs, database, configuration, dependencies,
