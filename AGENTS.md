@@ -25,6 +25,7 @@ InventoryFlow/
   frontend/                    # Future browser UI package when introduced
   docs/
     README.md                  # Documentation layer policy
+    guide/                     # Local README companion and visual project guide
     stable/                    # Stable architecture, module boundaries, data flow
     standards/                 # Coding, testing, CI, review, harness rules
     design/                    # Feature designs, progress, acceptance, release status
@@ -44,6 +45,7 @@ InventoryFlow/
 | Need | Read |
 | --- | --- |
 | Understand the project business direction | `docs/stable/project-direction.md` |
+| Get the project overview quickly | `README.md`, `docs/guide/index.html` |
 | Navigate implemented capabilities and all requirement statuses | `docs/stable/project-capability-catalog.md` |
 | Read local external-method summaries | `docs/standards/local-reference-materials.md`, `docs/references/` |
 | Understand the harness concept for this repo | `docs/harness/overview.md` |
