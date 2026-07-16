@@ -17,9 +17,9 @@ Generated: 2026-07-16T15:19:05.4945702+08:00
 
 - Resolution reason: similar existing feature branch detected
 - Feature hint: frontend-agent
-- Supplied feature branch: 
+- Supplied feature branch: (none)
 - Reused feature branch: feature/TurFro-001-frontend-agent
-- Release branch: 
+- Release branch: (none)
 - Extra work branch: False
 - Task prefix: TurFro
 
