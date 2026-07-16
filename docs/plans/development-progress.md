@@ -37,16 +37,15 @@ branches:
 | `TurInv-020` | `stop-hook-summary` | merged into `release/0.1.0`; merged branches deleted |
 | `TurFro-001` | `frontend-agent` | documentation/workflow update in progress |
 | `TurInv-021` | `goal-oriented-requirements-exploration` | agent and initial discovery list in progress |
-| `TurInv-022` | `project-capability-catalog` | global capability and requirement navigation in progress |
+| `TurInv-022` | `project-capability-catalog` | merged into `release/0.1.0`; merged branches deleted |
 
 ## Current Active Feature
 
-- Task number: `TurInv-022`
-- Feature branch: `feature/TurInv-022-project-capability-catalog`
-- Active work branch: `work/TurInv-022-project-capability-catalog`
-- Scope: global navigation for implemented capabilities and all requirement
-  statuses, loaded during startup.
-- Status: catalog and startup routing in progress.
+- Task number: none
+- Feature branch: none
+- Active work branch: none
+- Scope: roadmap discovery and the next user-selected requirement.
+- Status: `release/0.1.0` is the current baseline; no active feature is selected.
 
 ## Current Work Summary
 
@@ -61,7 +60,6 @@ branches:
 
 ## Open Items
 
-- Finish TurInv-022 catalog verification, commit, push, and MR flow.
 - Add concrete load/stress tooling such as k6, JMeter, Gatling, or wrk when a
   future requirement asks for executable high-concurrency tests.
 - Add the actual frontend application package and UI test runner when the first
@@ -84,5 +82,6 @@ branches:
 
 ## Handoff Notes
 
-- Continue on `work/TurInv-022-project-capability-catalog` until TurInv-022 is merged.
+- Select the next adopted item from `docs/stable/project-capability-catalog.md`
+  before starting a new feature branch.
 - Use `docs/harness/git-branching-policy.md` for branch and task-number rules.

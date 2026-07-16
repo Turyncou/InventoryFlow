@@ -16,7 +16,9 @@ progress synchronization, and episode evidence.
 
 ## Verification
 
-Updated after final verification commands.
+`git diff --check`, Codex prompt routing, and repository hooks passed. No Java
+tests were rerun because this task changed only documentation and harness
+routing.
 
 ## Failure Attribution
 
