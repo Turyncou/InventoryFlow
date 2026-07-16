@@ -80,7 +80,7 @@ The shared check script logs start, per-check status, failures, and success. `ha
   be committed from `work/*` or `bugfix/*`; feature, work, and bugfix branch
   names must carry the owning `TurInv-###` task number.
 - Push policy: allows agent pushes only from `work/*`, `bugfix/*`, `feature/*`, or `release/*`; direct pushes to `master` or `main` remain forbidden.
-- Commit message: requires `TurInv-[任务号] "本次改动说明"` plus `原因:`, `改动:`, and `影响:` lines.
+- Commit message: requires `TurInv-[任务号] <type> "本次改动说明"` plus `原因:`, `改动:`, and `影响:` lines. Allowed types are `feat`, `fix`, `test`, `docs`, `ci`, `build`, `refactor`, `style`, `perf`, and `chore`.
 - Functional: runs the Java syntax/style compile check, then `app\mvnw.cmd test` when `app/` exists; skips with a clear message while the Java app is absent.
 
 ## Workflow Placement

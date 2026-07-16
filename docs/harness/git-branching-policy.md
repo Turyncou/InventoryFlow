@@ -7,13 +7,15 @@ This repository forbids agent pushes to `master` and `main`.
 - `master`: protected production baseline. Only the user may decide whether a
   release branch is merged into it.
 - `release/*`: version preparation branch created from `master`.
-- `feature/*`: one functional branch for one feature. Each feature must have
-  exactly one task number and exactly one feature branch.
+- `feature/*`: one functional branch for one feature. Each feature has exactly
+  one task number and exactly one feature branch.
 - `work/*`: development branch created from the matching `feature/*` to
   implement that feature. It uses the same task number as the feature branch.
-- `bugfix/*`: development branch created from the matching `feature/*` to fix
-  bugs found in that feature before release. It uses the same task number as
-  the feature branch.
+- `work/*-extra`: optional second development branch for the same feature when
+  parallel work is useful. More than two work branches need explicit approval.
+- `test/*`: test or acceptance branch created from the matching `feature/*`.
+- `bugfix/*`: release-fix branch created from the matching `release/*` after a
+  feature has entered release.
 
 ## Task Number Ownership
 
@@ -26,24 +28,11 @@ Use this naming pattern:
 feature/TurInv-###-<feature-name>
 work/TurInv-###-<feature-name>
 work/TurInv-###-<feature-name>-extra
+test/TurInv-###-<feature-name>-<test-name>
 bugfix/TurInv-###-<feature-name>-<bug-name>
 ```
 
-The `feature/*` branch owns the task number. All `work/*` and `bugfix/*`
-branches for that feature reuse the same task number.
-
-Normally a feature should use one `work/*` branch. If parallel implementation is
-really useful, create at most one additional `work/*` branch and add the
-`-extra` suffix. More than two work branches for one feature require explicit
-user approval.
-
 ## Required Branch Flow
-
-Before creating a new feature branch, inspect existing unmerged `feature/*`
-branches, related `work/*` branches, requirement plans, and current iteration
-state. If the user's requirement belongs to an existing unfinished feature,
-create or switch to a matching `work/*` branch from that feature instead of
-creating another `feature/*` branch.
 
 Create a release branch from `master` when preparing a version:
 
@@ -57,37 +46,52 @@ Create feature branches from the release branch:
 release/<version> -> feature/TurInv-###-<feature-name>
 ```
 
-Create implementation and feature bugfix branches from the feature branch:
+Create implementation and feature test branches from the feature branch:
 
 ```text
 feature/TurInv-###-<feature-name> -> work/TurInv-###-<feature-name>
 feature/TurInv-###-<feature-name> -> work/TurInv-###-<feature-name>-extra
-feature/TurInv-###-<feature-name> -> bugfix/TurInv-###-<feature-name>-<bug-name>
+feature/TurInv-###-<feature-name> -> test/TurInv-###-<feature-name>-<test-name>
 ```
 
-Make code and harness changes only on `work/*` or `bugfix/*` branches. Both
-branch types are short-lived development branches and must start from the
-matching `feature/*` branch.
+Create release bugfix branches from the release branch:
+
+```text
+release/<version> -> bugfix/TurInv-###-<feature-name>-<bug-name>
+```
+
+Make code and harness changes only on `work/*`, `test/*`, or `bugfix/*`
+branches. These branches must start from the matching branch shown above.
 
 ## Review Flow
 
 Do not open or merge an MR merely because a conversation ended or a work branch
-was pushed. A `work/*` or `bugfix/*` branch should remain open while the feature
-work is still in progress.
+was pushed. Open a development MR only when the branch implements a complete,
+reviewable slice with verification and acceptance evidence.
 
-Open an MR from the development branch into the matching `feature/*` branch
-only when the feature slice on that branch is ready for review:
+Use the project MR review skill or review agent before merging. The MR must
+pass review and the verification commands in `docs/engineering/verification.md`.
 
-- implementation is complete for the agreed scope;
-- required tests or verification commands have passed or skipped checks are
-  explicitly justified;
-- functional acceptance evidence exists;
-- self-learning review is complete for feature work;
-- known risks and remaining work are documented.
+After development lands in `feature/*`, run the feature test stage:
 
-Use the project MR review skill or review agent before merging. The MR must pass review and the verification commands in `docs/engineering/verification.md`.
+- automated tests and CI constraints;
+- functional acceptance;
+- UI acceptance when UI changes exist;
+- self-learning review for completed feature work.
 
-After the feature is complete, run another code review and functional verification before opening a release MR from `feature/*` into the matching `release/*` branch.
+If feature-stage testing finds a bug before release, create a new `work/*`
+branch from the same `feature/*`, fix it, and merge it back through review.
+
+After feature-stage checks pass, run release MR review before merging
+`feature/*` into the matching `release/*` branch.
+
+If a bug is found after a feature enters `release/*`, create `bugfix/*` from
+that release branch and merge it back after bugfix review and regression checks.
+
+After a branch is merged, delete merged `work/*`, `test/*`, `bugfix/*`, and
+completed feature branches locally and remotely. Before deleting any branch,
+verify its tip is contained in the target branch or document why it is obsolete
+or patch-equivalent to an already merged branch.
 
 ## Master Protection
 
@@ -97,18 +101,53 @@ Agents must not:
 
 - Push directly to `master`.
 - Push directly to `main`.
-- Create `work/*` or `bugfix/*` from any branch other than the matching
+- Create `work/*` or `test/*` from any branch other than the matching
   `feature/*` branch.
+- Create `bugfix/*` from any branch other than the matching `release/*` branch.
 - Create more than one `feature/*` branch for the same feature.
-- Use a different `TurInv-###` task number on a work or bugfix branch than the
-  owning feature branch.
-- Create more than two work branches for the same feature without explicit user
-  approval.
+- Use a different `TurInv-###` task number on a work, test, or bugfix branch
+  than the owning feature branch.
+- Create more than two work branches for one feature without explicit approval.
 - Merge `release/*` into `master`.
 - Bypass MR review by force-pushing or direct-merging protected branches.
+- Keep merged short-lived branches after their target merge unless the user
+  explicitly asks to preserve one for investigation.
 
 ## Commit Task Numbers
 
 Use the next available `TurInv-###` task number only when starting a new
 feature. Reuse the owning feature's task number for every commit, push, work
-branch, bugfix branch, and MR that belongs to that feature.
+branch, test branch, bugfix branch, and MR that belongs to that feature.
+
+## Commit Types
+
+Commit subjects must combine the project task number with a Conventional
+Commits-style type:
+
+```text
+TurInv-013 feat "搭建最小可运行框架"
+TurInv-014 docs "完善MR门禁规则"
+TurInv-015 test "补充库存冻结验收测试"
+TurInv-016 fix "修复支付回调重复处理"
+```
+
+Allowed types:
+
+- `feat`: feature implementation.
+- `fix`: bug fix on `work/*` or release-stage fix on `bugfix/*`.
+- `test`: test automation, functional acceptance, or UI acceptance.
+- `docs`: documentation, policy, or agent instruction changes.
+- `ci`: CI workflow, hook, or verification gate changes.
+- `build`: build system, dependency, or wrapper changes.
+- `refactor`: behavior-preserving structure changes.
+- `style`: formatting-only changes.
+- `perf`: performance-only changes.
+- `chore`: repository maintenance with no behavior change.
+
+The body must still include:
+
+```text
+原因:[改动原因]
+改动:[改动说明]
+影响:[改动的影响面]
+```

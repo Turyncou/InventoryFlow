@@ -14,6 +14,30 @@ and target branches first, then apply the matching review responsibility.
 - CodeRabbit-style PR review practice: provide an actionable walkthrough,
   issue list, pre-merge checks, and risk-focused suggestions.
 
+## Mandatory Standards And CI Gate
+
+The MR agent must check whether the MR changes Java code, tests, build files,
+CI configuration, hooks, or harness verification rules.
+
+When Java code or tests change, the MR cannot be approved unless the review
+contains explicit evidence for:
+
+- Java syntax and coding-style verification through
+  `.agents/skills/common/checking-java-syntax-style/SKILL.md` or the project
+  hook command in `docs/engineering/verification.md`;
+- the relevant Maven test command for the changed module;
+- Alibaba Java Development Manual compliance for the changed code category.
+
+When build files, dependencies, CI configuration, hooks, or verification
+scripts change, the MR cannot be approved unless the review contains explicit
+evidence that the affected build, CI, or hook path was executed or a concrete
+blocker explains why it could not run.
+
+Missing standards or CI evidence is a `blocker` for development MRs and a
+release risk that prevents recommending a release MR. The MR agent may not
+replace this gate with a general statement such as "looks compliant"; it must
+name the command, skill, hook, or documented blocker.
+
 ## MR Types
 
 ### Development MR: `work/* -> feature/*`
@@ -33,6 +57,8 @@ Required checks:
 - changed code readability, naming, structure, and local complexity;
 - maintainability risks such as duplication, unclear boundaries, oversized
   methods/classes, brittle conditionals, or hidden coupling;
+- mandatory standards and CI gate evidence when Java, build, CI, hook, or
+  verification files change;
 - Alibaba Java coding and design standards when Java code changes;
 - InventoryFlow invariants, state transitions, idempotency, ledger integrity,
   and concurrency risks when domain behavior changes;
@@ -40,20 +66,40 @@ Required checks:
 - security, error handling, logging, and data access risks;
 - no unrelated refactor or branch-policy bypass.
 
-### Feature Bugfix MR: `bugfix/* -> feature/*`
+The MR must not be approved unless the source `work/*` branch implements a
+complete, reviewable feature slice with tests and acceptance evidence for that
+slice. After approval and merge, the merged `work/*` branch must be deleted
+locally and remotely.
 
-Use this for fixing bugs found before the feature is released. The review
-focuses on root cause and regression safety.
+### Test MR: `test/* -> feature/*`
+
+Use this for feature-stage test automation, functional acceptance, or UI
+acceptance work. The review focuses on whether the test branch proves the
+feature is ready for release.
+
+Required checks:
+
+- tests or acceptance checks map to the feature acceptance criteria;
+- negative, regression, and edge cases are meaningful for the changed behavior;
+- UI acceptance includes evidence only when UI behavior changed;
+- no production behavior is changed unless explicitly part of the test harness;
+- branch cleanup is planned after merge.
+
+### Release Bugfix MR: `bugfix/* -> release/*`
+
+Use this for fixing bugs found after the feature has entered release. The
+review focuses on root cause and regression safety.
 
 Required checks:
 
 - bugfix branch uses the same `TurInv-###` task number as the target feature
   branch;
 - bug is reproduced or clearly attributed;
-- fix is minimal and inside the feature boundary;
+- fix is minimal and inside the release boundary;
 - regression test or explicit verification evidence exists;
 - no new feature scope is introduced;
-- affected acceptance criteria are rechecked.
+- affected acceptance criteria are rechecked;
+- the merged `bugfix/*` branch is deleted locally and remotely after merge.
 
 ### Release MR: `feature/* -> release/*`
 
@@ -65,6 +111,10 @@ Required checks:
 - feature scope is complete and matches the owning `feature/*` branch;
 - feature branch task number represents exactly this feature;
 - all development and bugfix MRs for the feature have passed review;
+- feature-stage test, functional acceptance, and UI acceptance when applicable
+  have passed after the final `work/* -> feature/*` merge;
+- mandatory standards and CI gate evidence from the development MRs is present
+  and still applies to the release diff;
 - functional acceptance, UI acceptance when applicable, and self-learning
   review are complete;
 - release impact is described: APIs, database, configuration, dependencies,

@@ -92,8 +92,9 @@ function Assert-CommitMessage {
     }
     $message = Get-Content -Raw -Encoding UTF8 -LiteralPath $Path
     $lines = @($message -split "\r?\n")
-    if ($lines.Count -lt 1 -or $lines[0] -notmatch '^TurInv-\d+\s+".+"$') {
-        throw 'Commit subject must match: TurInv-[task-number] "change summary"'
+    $allowedTypes = "feat|fix|test|docs|ci|build|refactor|style|perf|chore"
+    if ($lines.Count -lt 1 -or $lines[0] -notmatch "^TurInv-\d+\s+($allowedTypes)\s+`".+`"$") {
+        throw 'Commit subject must match: TurInv-[task-number] <type> "change summary"'
     }
     $reasonLabel = "$([char]0x539f)$([char]0x56e0):"
     $changeLabel = "$([char]0x6539)$([char]0x52a8):"
