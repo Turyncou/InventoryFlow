@@ -73,7 +73,8 @@ No open signals yet.
 - Impact: commit history, branch names, MR routing, and release evidence could
   become fragmented by work branch instead of feature.
 - Suspected capability gap: branch policy and requirement start command did not
-  bind `TurInv-###` to the feature branch.
+  bind the owning `TurInv-###` or `TurFro-###` task number to the feature
+  branch.
 - Candidate persistence: `docs/harness/git-branching-policy.md`,
   `docs/harness/mr-review-policy.md`, `.agents/agents/mr-agent.md`,
   `harness/startup/start-requirement-development.ps1`.

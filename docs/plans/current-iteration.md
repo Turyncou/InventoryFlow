@@ -2,14 +2,14 @@
 
 ## Focus
 
-- Stabilize InventoryFlow's high-concurrency/high-availability foundation.
-- Make verification standards cover concurrency correctness, pressure testing,
-  stability testing, fault recovery, and release readiness.
+- Extend InventoryFlow from backend-only foundation toward full-stack delivery.
+- Add a dedicated frontend task prefix and frontend development agent.
+- Make UI acceptance mandatory for frontend feature work.
 - Keep release-to-main/master decisions user-controlled.
 
 ## Active Feature Branch
 
-- `feature/TurInv-019-high-concurrency-testing-standards`
+- `feature/TurFro-001-frontend-agent`
 
 ## Notes
 

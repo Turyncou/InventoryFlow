@@ -55,6 +55,28 @@ If HTTP API behavior changes, include either:
 - Automated integration tests, or
 - Documented curl/HTTP smoke test results in `episodes/.../verification.md`.
 
+## Frontend And UI Acceptance Verification
+
+Frontend features use `TurFro-###` task numbers and must run through
+`.agents/agents/frontend-development-agent.md` plus
+`.agents/agents/ui-acceptance-agent.md`.
+
+When a change affects browser UI, frontend routes, components, API clients,
+styles, accessibility, or visual behavior, include the applicable checks:
+
+- frontend package build or typecheck once a frontend package exists;
+- unit or component tests for frontend logic;
+- Playwright browser flow tests for changed user journeys;
+- accessibility scan with axe or equivalent tooling;
+- desktop and mobile viewport evidence;
+- screenshots, snapshots, or visual-regression evidence for changed visual
+  surfaces.
+
+If no frontend package or UI test runner exists yet, record that as a blocker
+or explicit deferred setup item. Do not mark a `TurFro` feature ready for MR
+without UI acceptance evidence unless the change is documentation-only or
+non-visual tooling.
+
 ## Completion Rule
 
 Do not claim completion unless verification was run and the result is recorded, or the exact blocker is documented.

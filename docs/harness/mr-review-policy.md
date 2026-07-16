@@ -49,7 +49,7 @@ Required checks:
 - MR was opened because the branch is ready for review, not merely because a
   Codex conversation ended;
 - implementation scope on the work branch is complete enough for review;
-- source and target branches use the same `TurInv-###` task number;
+- source and target branches use the same `TurInv-###` or `TurFro-###` task number;
 - the task number belongs to exactly one feature branch;
 - if this is a second work branch for the feature, the source branch ends with
   `-extra`;
@@ -92,8 +92,8 @@ review focuses on root cause and regression safety.
 
 Required checks:
 
-- bugfix branch uses the same `TurInv-###` task number as the target feature
-  branch;
+- bugfix branch uses the same `TurInv-###` or `TurFro-###` task number as the
+  target feature branch;
 - bug is reproduced or clearly attributed;
 - fix is minimal and inside the release boundary;
 - regression test or explicit verification evidence exists;
@@ -205,7 +205,7 @@ area touched by the feature.
 
 Request changes when any of the following is true:
 
-- A work or bugfix branch uses a different task number from the target feature.
+- A work or bugfix branch uses a different task prefix or number from the target feature.
 - A task number is reused for two unrelated feature branches.
 - A feature creates more than two work branches without explicit user approval.
 - A second work branch does not use the `-extra` suffix.

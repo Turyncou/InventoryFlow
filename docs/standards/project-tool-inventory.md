@@ -20,7 +20,8 @@ snapshot under `.codex/cache/startup-context.md`.
   `SessionStart` adapter that returns valid hook JSON instructing the model to
   perform the startup scan on the first user turn.
 - `.githooks/pre-commit`: blocks unsafe branch commits and runs local checks.
-- `.githooks/commit-msg`: enforces the `TurInv-###` commit message format.
+- `.githooks/commit-msg`: enforces the `TurInv-###` and `TurFro-###` commit
+  message format.
 - `.githooks/pre-push`: blocks forbidden pushes and runs push checks.
 
 ## Startup Context Tools
@@ -45,16 +46,17 @@ snapshot under `.codex/cache/startup-context.md`.
 ## Agent And Skill Tools
 
 - `.agents/agents/`: role agents for requirements, implementation, testing,
-  acceptance, UI acceptance, bugfix, MR review, and harness learning.
+  acceptance, frontend development, UI acceptance, bugfix, MR review, and
+  harness learning.
 - `.agents/skills/common/`: shared project skills, including Java standards,
   verification, self-learning, RAG context, and debugging.
 - `.agents/skills/inventoryflow/`: domain-specific inventory, payment, ledger,
   concurrency, and state-machine skills.
 
-## Java Project Tools
+## Java And Frontend Project Tools
 
-The Java application scaffold is not present yet. When `app/pom.xml`,
-`app/build.gradle`, or related wrappers are added, update this inventory with:
+The Java application exists under `app/`. A frontend package is not present
+yet. When a frontend package is added, update this inventory with:
 
 - build command;
 - test command;

@@ -90,6 +90,30 @@ Expected output:
 - Verification result.
 - Episode record only if the persistence threshold in `docs/harness/episode-format.md` is met.
 
+## Frontend Implementation Context
+
+Use when adding or changing browser UI, frontend routes, components, state,
+API clients, styles, visual behavior, or accessibility behavior.
+
+Read:
+
+- `docs/stable/project-direction.md`
+- `docs/domain/domain-rules.md`
+- `docs/engineering/verification.md`
+- `.agents/agents/frontend-development-agent.md`
+- `.agents/agents/ui-acceptance-agent.md`
+- `docs/harness/git-branching-policy.md`
+- Existing frontend package, tests, routes, components, and design conventions
+  once a frontend directory exists.
+
+Expected output:
+
+- `TurFro-###` task number for frontend features.
+- Frontend implementation using `frontend-design`.
+- Browser, accessibility, and responsive verification evidence.
+- UI acceptance result before MR.
+- Episode record only if the persistence threshold in `docs/harness/episode-format.md` is met.
+
 ## Debugging Context
 
 Use when tests fail, behavior is wrong, or an invariant appears violated.

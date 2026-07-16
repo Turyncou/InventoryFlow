@@ -19,17 +19,24 @@ This repository forbids agent pushes to `master` and `main`.
 
 ## Task Number Ownership
 
-A task number represents one feature. Do not allocate a new `TurInv-###` for
+A task number represents one feature. Do not allocate a new task number for
 each push, commit, work branch, or implementation attempt.
+
+Use task prefixes by feature area:
+
+- `TurInv-###`: backend, domain, harness, release, and shared InventoryFlow
+  platform work.
+- `TurFro-###`: frontend UI, browser interaction, frontend API integration,
+  visual design, and UI acceptance work.
 
 Use this naming pattern:
 
 ```text
-feature/TurInv-###-<feature-name>
-work/TurInv-###-<feature-name>
-work/TurInv-###-<feature-name>-extra
-test/TurInv-###-<feature-name>-<test-name>
-bugfix/TurInv-###-<feature-name>-<bug-name>
+feature/<task-prefix>-###-<feature-name>
+work/<task-prefix>-###-<feature-name>
+work/<task-prefix>-###-<feature-name>-extra
+test/<task-prefix>-###-<feature-name>-<test-name>
+bugfix/<task-prefix>-###-<feature-name>-<bug-name>
 ```
 
 ## Required Branch Flow
@@ -43,21 +50,21 @@ master -> release/<version>
 Create feature branches from the release branch:
 
 ```text
-release/<version> -> feature/TurInv-###-<feature-name>
+release/<version> -> feature/<task-prefix>-###-<feature-name>
 ```
 
 Create implementation and feature test branches from the feature branch:
 
 ```text
-feature/TurInv-###-<feature-name> -> work/TurInv-###-<feature-name>
-feature/TurInv-###-<feature-name> -> work/TurInv-###-<feature-name>-extra
-feature/TurInv-###-<feature-name> -> test/TurInv-###-<feature-name>-<test-name>
+feature/<task-prefix>-###-<feature-name> -> work/<task-prefix>-###-<feature-name>
+feature/<task-prefix>-###-<feature-name> -> work/<task-prefix>-###-<feature-name>-extra
+feature/<task-prefix>-###-<feature-name> -> test/<task-prefix>-###-<feature-name>-<test-name>
 ```
 
 Create release bugfix branches from the release branch:
 
 ```text
-release/<version> -> bugfix/TurInv-###-<feature-name>-<bug-name>
+release/<version> -> bugfix/<task-prefix>-###-<feature-name>-<bug-name>
 ```
 
 Make code and harness changes only on `work/*`, `test/*`, or `bugfix/*`
@@ -105,7 +112,7 @@ Agents must not:
   `feature/*` branch.
 - Create `bugfix/*` from any branch other than the matching `release/*` branch.
 - Create more than one `feature/*` branch for the same feature.
-- Use a different `TurInv-###` task number on a work, test, or bugfix branch
+- Use a different task prefix or task number on a work, test, or bugfix branch
   than the owning feature branch.
 - Create more than two work branches for one feature without explicit approval.
 - Merge `release/*` into `master`.
@@ -115,9 +122,10 @@ Agents must not:
 
 ## Commit Task Numbers
 
-Use the next available `TurInv-###` task number only when starting a new
-feature. Reuse the owning feature's task number for every commit, push, work
-branch, test branch, bugfix branch, and MR that belongs to that feature.
+Use the next available task number for the relevant prefix only when starting a
+new feature. Reuse the owning feature's task prefix and number for every
+commit, push, work branch, test branch, bugfix branch, and MR that belongs to
+that feature.
 
 ## Commit Types
 
@@ -129,6 +137,8 @@ TurInv-013 feat "搭建最小可运行框架"
 TurInv-014 docs "完善MR门禁规则"
 TurInv-015 test "补充库存冻结验收测试"
 TurInv-016 fix "修复支付回调重复处理"
+TurFro-001 feat "搭建库存操作台前端"
+TurFro-002 test "补充前端UI验收测试"
 ```
 
 Allowed types:

@@ -29,12 +29,15 @@ in a shared checklist.
   catalog exists.
 - axe-core: accessibility checks for browser UI.
 - Percy or Chromatic: optional future hosted visual regression services.
+- InventoryFlow frontend development agent: a project-local browser-facing role
+  that migrates practical frontend agent methods into a self-contained
+  contract and uses the `frontend-design` skill for UI implementation.
 
 ## Default Flow
 
 ```text
 requirements-analysis-agent
-  -> implementation-agent
+  -> implementation-agent or frontend-development-agent
   -> testing-agent
   -> functional-acceptance-agent
   -> ui-acceptance-agent
@@ -65,6 +68,10 @@ bug report or failing command
   -> harness-learning-agent
   -> mr-agent
 ```
+
+Frontend features use `frontend-development-agent` and `TurFro-###` task
+numbers. UI acceptance is mandatory for frontend feature work unless the change
+is documentation-only or non-visual tooling.
 
 Skip agents that do not apply. For example, a backend-only refactor may skip UI
 acceptance after the functional acceptance agent records why.

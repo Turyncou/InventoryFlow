@@ -19,7 +19,8 @@ editing.
   fixes through `TurInv-012`, product/inventory foundation through
   `TurInv-015`, order stock reservation through `TurInv-016`, and payment
   idempotent deduction through `TurInv-017`, and order cancellation ledger
-  through `TurInv-018`.
+  through `TurInv-018`, high-concurrency testing standards through
+  `TurInv-019`, and Stop Hook summary repair through `TurInv-020`.
 
 ## Active Feature Set
 
@@ -32,15 +33,17 @@ branches:
 | `TurInv-016` | `order-stock-reservation` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-017` | `payment-idempotent-deduction` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-018` | `order-cancellation-ledger` | merged into `release/0.1.0`; merged branches deleted |
-| `TurInv-019` | `high-concurrency-testing-standards` | documentation/workflow update in progress |
+| `TurInv-019` | `high-concurrency-testing-standards` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-020` | `stop-hook-summary` | merged into `release/0.1.0`; merged branches deleted |
+| `TurFro-001` | `frontend-agent` | documentation/workflow update in progress |
 
 ## Current Active Feature
 
-- Task number: `TurInv-019`
-- Feature branch: `feature/TurInv-019-high-concurrency-testing-standards`
-- Active work branch: `work/TurInv-019-high-concurrency-testing-standards`
-- Scope: high-concurrency and high-availability testing standards, verification
-  routing, and testing-agent responsibilities.
+- Task number: `TurFro-001`
+- Feature branch: `feature/TurFro-001-frontend-agent`
+- Active work branch: `work/TurFro-001-frontend-agent`
+- Scope: frontend task prefix, frontend development agent, UI acceptance
+  routing, and frontend verification expectations.
 - Status: documentation/workflow update in progress.
 
 ## Current Work Summary
@@ -51,12 +54,16 @@ branches:
 - Current workflow update makes high-concurrency/high-availability testing
   explicit: deterministic concurrency tests, load/stress/soak/spike/fault
   testing, and production-equivalent database verification when required.
+- Frontend work now has a dedicated `TurFro-###` task prefix and must use the
+  frontend development and UI acceptance agents when browser UI changes.
 
 ## Open Items
 
-- Finish TurInv-019 docs verification, commit, push, and MR flow.
+- Finish TurFro-001 frontend agent verification, commit, push, and MR flow.
 - Add concrete load/stress tooling such as k6, JMeter, Gatling, or wrk when a
   future requirement asks for executable high-concurrency tests.
+- Add the actual frontend application package and UI test runner when the first
+  browser-facing feature is implemented.
 - Use multi-agent parallel development inside a feature when slices are
   independent; use serial feature development when feature dependencies exist.
 
@@ -70,9 +77,10 @@ branches:
 - `app\mvnw.cmd -Dtest=OrderCancellationServiceTests test`: 3 tests passed.
 - `app\mvnw.cmd -Dtest=OrderCancellationControllerTests test`: 1 test passed.
 - `app\mvnw.cmd test`: 23 tests passed on `release/0.1.0` after TurInv-018.
+- `harness\hooks\codex-stop-hook.ps1`: Stop Hook summary reports
+  `Functional check passed` after Maven tests pass.
 
 ## Handoff Notes
 
-- Continue on `work/TurInv-019-high-concurrency-testing-standards` until
-  TurInv-019 is merged.
+- Continue on `work/TurFro-001-frontend-agent` until TurFro-001 is merged.
 - Use `docs/harness/git-branching-policy.md` for branch and task-number rules.

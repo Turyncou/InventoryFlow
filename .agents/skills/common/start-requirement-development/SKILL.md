@@ -22,8 +22,9 @@ Optional:
 - `no branch`: draft the requirement plan without switching or creating
   branches.
 
-Do not require the user to name release, feature, work branch, task number, or
-feature slug. Infer them from project context unless ambiguity is unsafe.
+Do not require the user to name release, feature, work branch, task number,
+task prefix, or feature slug. Infer them from project context unless ambiguity
+is unsafe.
 
 ## Required Reads
 
@@ -53,7 +54,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/collect-star
    branch, or let the startup script create `release/next` from `main` or
    `master` when no release branch exists.
 6. Infer a stable English feature slug.
-7. Run the startup script with the inferred values:
+7. Run the startup script with the inferred values. Use `TurFro` for frontend
+   UI/browser requirements and `TurInv` for backend, domain, harness, or shared
+   platform work:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-requirement-development.ps1 `
@@ -61,7 +64,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File harness/startup/start-requir
 ```
 
 Add `-FeatureBranch`, `-FeatureName`, `-ExtraWork`, or `-NoBranch` only when the
-analysis justifies it.
+analysis justifies it. Add `-TaskPrefix TurFro` when a frontend requirement is
+not obvious from the text but the intended work is browser-facing.
 
 8. Report:
 
@@ -76,10 +80,11 @@ analysis justifies it.
 
 ## Branch Rules
 
-- A `feature/*` branch represents one functional requirement and owns one
-  `TurInv-###` task number.
+- A `feature/*` branch represents one functional requirement and owns one task
+  number. Use `TurInv-###` for backend/domain/harness/shared work and
+  `TurFro-###` for frontend UI work.
 - `work/*` branches are development branches under a feature and reuse the same
-  task number.
+  task prefix and number.
 - Use at most one normal work branch and one `-extra` work branch per feature
   unless the user explicitly approves more.
 - Do not create `work/*` from another `work/*`.
