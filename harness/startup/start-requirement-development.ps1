@@ -247,12 +247,12 @@ else {
 }
 
 if (-not [string]::IsNullOrWhiteSpace($resolvedExistingFeature)) {
-    $featureBranch = $resolvedExistingFeature
-    $existingTaskId = Get-TaskIdFromBranch $featureBranch
+    $targetFeatureBranch = $resolvedExistingFeature
+    $existingTaskId = Get-TaskIdFromBranch $targetFeatureBranch
     if (-not [string]::IsNullOrWhiteSpace($existingTaskId)) {
         $TaskId = $existingTaskId
     }
-    $slug = Get-FeatureSlugFromBranch $featureBranch
+    $slug = Get-FeatureSlugFromBranch $targetFeatureBranch
     if ([string]::IsNullOrWhiteSpace($TaskId)) {
         $TaskId = Find-TaskIdForFeatureSlug $slug
     }
@@ -268,7 +268,7 @@ else {
         $FeatureName = $Requirement
     }
     $slug = Get-Slug $FeatureName
-    $featureBranch = "feature/$TaskId-$slug"
+    $targetFeatureBranch = "feature/$TaskId-$slug"
     $resolutionReason = "new feature branch"
 }
 
@@ -279,8 +279,8 @@ if ($ExtraWork) {
 }
 
 if (-not $NoBranch) {
-    if (Test-BranchExists $featureBranch) {
-        Switch-Branch $featureBranch
+    if (Test-BranchExists $targetFeatureBranch) {
+        Switch-Branch $targetFeatureBranch
     }
     else {
         $baseBranch = $resolvedReleaseBranch
@@ -292,7 +292,7 @@ if (-not $NoBranch) {
         }
         $resolvedReleaseBranch = $baseBranch
         Ensure-ReleaseBranch $baseBranch
-        Invoke-Git @("switch", "-c", $featureBranch)
+        Invoke-Git @("switch", "-c", $targetFeatureBranch)
     }
 
     if (Test-BranchExists $workBranch) {
@@ -323,7 +323,7 @@ $Requirement
 
 ## Branches
 
-- Feature branch: $featureBranch
+- Feature branch: $targetFeatureBranch
 - Work branch: $workBranch
 - Current branch after command: $currentBranch
 - Initial branch: $initialBranch
@@ -365,6 +365,6 @@ $Requirement
 Set-Content -LiteralPath $planPath -Value $content -Encoding UTF8
 
 Write-Output "[InventoryFlow requirement] Task: $TaskId"
-Write-Output "[InventoryFlow requirement] Feature branch: $featureBranch"
+Write-Output "[InventoryFlow requirement] Feature branch: $targetFeatureBranch"
 Write-Output "[InventoryFlow requirement] Work branch: $workBranch"
 Write-Output "[InventoryFlow requirement] Plan: $planPath"
