@@ -9,7 +9,8 @@
 
 ## Active Feature Branch
 
-- `feature/TurInv-022-project-capability-catalog`
+- No active feature branch; select the next adopted requirement from
+  `docs/stable/project-capability-catalog.md`.
 
 ## Notes
 
