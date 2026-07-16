@@ -53,4 +53,15 @@ public class Inventory {
     public long getFrozenQuantity() {
         return frozenQuantity;
     }
+
+    public void freeze(long quantity) {
+        if (quantity <= 0) {
+            throw new BusinessException("Freeze quantity must be positive");
+        }
+        if (availableQuantity < quantity) {
+            throw new BusinessException("Insufficient available inventory");
+        }
+        availableQuantity -= quantity;
+        frozenQuantity += quantity;
+    }
 }
