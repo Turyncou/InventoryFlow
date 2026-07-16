@@ -8,9 +8,10 @@ For any task that may change product behavior, harness workflow, verification ru
 
 1. `AGENTS.md`
 2. `docs/plans/development-progress.md`
-3. This file
-4. `docs/README.md` when creating or moving documentation
-5. The task-specific documents below
+3. `docs/stable/project-capability-catalog.md`
+4. This file
+5. `docs/README.md` when creating or moving documentation
+6. The task-specific documents below
 
 ## Documentation Layer Context
 
@@ -74,6 +75,7 @@ is complete, or which capabilities and extreme cases are still missing.
 Read:
 
 - `.agents/agents/goal-oriented-requirements-exploration-agent.md`
+- `docs/stable/project-capability-catalog.md`
 - `docs/stable/project-direction.md`
 - `docs/stable/system-architecture.md`
 - `docs/plans/development-progress.md`
@@ -206,6 +208,8 @@ Read:
 Expected output:
 
 - Startup and resume guidance points to `docs/plans/development-progress.md`.
+- Startup and resume also read `docs/stable/project-capability-catalog.md` as
+  the global function and requirement navigation.
 - Startup context scanning is repository-scoped and model-driven on the first
   user turn after the project `SessionStart` hook installs the scan instruction.
 - Startup snapshot remains machine-local under `.codex/cache/`.

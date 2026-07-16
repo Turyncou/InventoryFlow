@@ -23,6 +23,7 @@ commercial return. Mark those questions `out of scope`.
 ## Required Context
 
 Read `AGENTS.md`, `docs/plans/development-progress.md`,
+`docs/stable/project-capability-catalog.md`,
 `docs/stable/project-direction.md`, `docs/stable/system-architecture.md`,
 `docs/domain/invariants.md`, `docs/engineering/verification.md`, and existing
 files under `docs/plans/requirements/`. Inspect current code and tests before
@@ -65,8 +66,10 @@ value evidence, negative and abuse cases, high-concurrency/availability
 scenarios, dependencies, non-goals, open questions, and a traceability matrix.
 Each adopted requirement must include EARS or Given/When/Then acceptance
 criteria, verification type, and a handoff to the normal requirement
-development flow. Use `$start-requirement-development` only after the item is
-adopted; never create branches merely to record an exploration result.
+development flow. Update `docs/stable/project-capability-catalog.md` for every
+candidate status change, including `implemented`, `deferred`, and `rejected`.
+Use `$start-requirement-development` only after the item is adopted; never
+create branches merely to record an exploration result.
 
 ## Handoff
 

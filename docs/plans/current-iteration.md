@@ -9,7 +9,7 @@
 
 ## Active Feature Branch
 
-- `feature/TurInv-021-goal-requirements-exploration`
+- `feature/TurInv-022-project-capability-catalog`
 
 ## Notes
 

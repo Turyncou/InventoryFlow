@@ -36,10 +36,11 @@ startup scan, then continue with the user's request. The scan is:
 1. Run `harness/startup/collect-startup-context.ps1`.
 2. Read `AGENTS.md`.
 3. Read `docs/plans/development-progress.md`.
-4. Read `docs/harness/context-map.md`.
-5. Read `.codex/cache/startup-context.md`.
-6. Check `git status --short --branch`.
-7. Continue with the task-specific documents routed by the context map.
+4. Read `docs/stable/project-capability-catalog.md`.
+5. Read `docs/harness/context-map.md`.
+6. Read `.codex/cache/startup-context.md`.
+7. Check `git status --short --branch`.
+8. Continue with the task-specific documents routed by the context map.
 
 ## Start Requirement Development
 
