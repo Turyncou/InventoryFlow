@@ -38,16 +38,15 @@ branches:
 | `TurFro-001` | `frontend-agent` | documentation/workflow update in progress |
 | `TurInv-021` | `goal-oriented-requirements-exploration` | agent and initial discovery list in progress |
 | `TurInv-022` | `project-capability-catalog` | merged into `release/0.1.0`; merged branches deleted |
-| `TurInv-023` | `local-reference-materials` | local reference policy and requirements summary in progress |
+| `TurInv-023` | `local-reference-materials` | merged into `release/0.1.0`; merged branches deleted |
 
 ## Current Active Feature
 
-- Task number: `TurInv-023`
-- Feature branch: `feature/TurInv-023-local-reference-materials`
-- Active work branch: `work/TurInv-023-local-reference-materials`
-- Scope: localize external method references and remove runtime dependency on
-  external URLs.
-- Status: local reference policy and requirements summary in progress.
+- Task number: none
+- Feature branch: none
+- Active work branch: none
+- Scope: roadmap discovery and the next user-selected requirement.
+- Status: `release/0.1.0` is the current baseline; no active feature is selected.
 
 ## Current Work Summary
 
@@ -84,5 +83,6 @@ branches:
 
 ## Handoff Notes
 
-- Finish TurInv-023 local reference policy verification, commit, push, and MR flow.
+- Select the next adopted item from `docs/stable/project-capability-catalog.md`
+  before starting a new feature branch.
 - Use `docs/harness/git-branching-policy.md` for branch and task-number rules.
