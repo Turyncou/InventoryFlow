@@ -23,3 +23,5 @@ Until migration is complete, standards are also found in:
 - `docs/harness/self-learning.md`
 - `docs/harness/harness-evolution.md`
 - `docs/standards/project-tool-inventory.md`
+- `docs/standards/local-reference-materials.md`
+- `docs/references/requirements-engineering-reference.md`

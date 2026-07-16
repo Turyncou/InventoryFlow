@@ -10,5 +10,6 @@
 
 ## External Reference
 
-- User supplied: `https://zhuanlan.zhihu.com/p/2030036889776940089`.
+- User supplied a Claude Code harness-evolution article; its applicable ideas
+  were adapted to Codex project surfaces and recorded in the repository.
 - The article is Claude Code oriented; this process maps the idea to Codex surfaces such as `AGENTS.md`, `.agents/skills`, `.codex/rules`, and episodes.

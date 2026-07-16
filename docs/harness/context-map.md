@@ -177,6 +177,8 @@ Read:
 - `docs/harness/rag-mcp-usage.md`
 - `docs/harness/hooks.md` when changing hook-based checks or autonomous Git gates.
 - `docs/harness/user-commands.md` when changing project conversation commands.
+- `docs/standards/local-reference-materials.md` when external research is
+  being localized for agents or skills.
 - `docs/harness/startup-context.md` and
   `docs/standards/project-tool-inventory.md` when changing startup context
   collection or persistent tool knowledge.
