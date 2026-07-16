@@ -78,6 +78,9 @@ Read:
 - `docs/domain/state-machine.md`
 - `docs/engineering/technical-guidelines.md`
 - `docs/engineering/verification.md`
+- `docs/standards/high-concurrency-testing.md` when the change touches
+  inventory, order state, payment, ledger, locking, transaction behavior, or
+  release readiness.
 - Related code and tests under `app/`
 
 Expected output:

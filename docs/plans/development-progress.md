@@ -18,7 +18,8 @@ editing.
   workflow, requirement-start skill, MR/branch gates, requirement-start script
   fixes through `TurInv-012`, product/inventory foundation through
   `TurInv-015`, order stock reservation through `TurInv-016`, and payment
-  idempotent deduction through `TurInv-017`.
+  idempotent deduction through `TurInv-017`, and order cancellation ledger
+  through `TurInv-018`.
 
 ## Active Feature Set
 
@@ -30,29 +31,32 @@ branches:
 | `TurInv-015` | `product-inventory-foundation` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-016` | `order-stock-reservation` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-017` | `payment-idempotent-deduction` | merged into `release/0.1.0`; merged branches deleted |
-| `TurInv-018` | `order-cancellation-ledger` | implemented locally on work branch; full verification pending |
+| `TurInv-018` | `order-cancellation-ledger` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-019` | `high-concurrency-testing-standards` | documentation/workflow update in progress |
 
 ## Current Active Feature
 
-- Task number: `TurInv-018`
-- Feature branch: `feature/TurInv-018-order-cancellation-ledger`
-- Active work branch: `work/TurInv-018-order-cancellation-ledger`
-- Scope: order cancellation, `CREATED -> CANCELLED`, frozen stock release,
-  `RELEASE` ledger event, and paid/cancelled order rejection.
-- Status: implemented locally; full verification, commit, push, and MR flow are next.
+- Task number: `TurInv-019`
+- Feature branch: `feature/TurInv-019-high-concurrency-testing-standards`
+- Active work branch: `work/TurInv-019-high-concurrency-testing-standards`
+- Scope: high-concurrency and high-availability testing standards, verification
+  routing, and testing-agent responsibilities.
+- Status: documentation/workflow update in progress.
 
 ## Current Work Summary
 
-- `OrderService.cancelOrder` releases frozen inventory for `CREATED` orders and
-  writes `RELEASE` ledger records.
-- `PAID` and already `CANCELLED` orders fail cancellation explicitly.
-- The system direction is high-concurrency and high-availability oriented; do
-  not use multi-feature parallel development when features depend on shared
-  inventory, order, payment, ledger, schema, or API contracts.
+- The product foundation is complete on `release/0.1.0`: product inventory,
+  order creation/freeze, payment confirmation/deduction, cancellation/release,
+  and ledger tracking.
+- Current workflow update makes high-concurrency/high-availability testing
+  explicit: deterministic concurrency tests, load/stress/soak/spike/fault
+  testing, and production-equivalent database verification when required.
 
 ## Open Items
 
-- Finish TurInv-018 full hooks, commit, push, and MR flow.
+- Finish TurInv-019 docs verification, commit, push, and MR flow.
+- Add concrete load/stress tooling such as k6, JMeter, Gatling, or wrk when a
+  future requirement asks for executable high-concurrency tests.
 - Use multi-agent parallel development inside a feature when slices are
   independent; use serial feature development when feature dependencies exist.
 
@@ -65,9 +69,10 @@ branches:
 - `app\mvnw.cmd -Dtest=PaymentControllerTests test`: 1 test passed.
 - `app\mvnw.cmd -Dtest=OrderCancellationServiceTests test`: 3 tests passed.
 - `app\mvnw.cmd -Dtest=OrderCancellationControllerTests test`: 1 test passed.
+- `app\mvnw.cmd test`: 23 tests passed on `release/0.1.0` after TurInv-018.
 
 ## Handoff Notes
 
-- Continue on `work/TurInv-018-order-cancellation-ledger` until TurInv-018 is
-  merged.
+- Continue on `work/TurInv-019-high-concurrency-testing-standards` until
+  TurInv-019 is merged.
 - Use `docs/harness/git-branching-policy.md` for branch and task-number rules.

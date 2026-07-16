@@ -2,14 +2,14 @@
 
 ## Focus
 
-- Build the InventoryFlow Engineering Harness foundation.
-- Establish role agents, skills, branch workflow, hooks, and self-learning.
-- Prepare the repository for Java backend implementation work.
+- Stabilize InventoryFlow's high-concurrency/high-availability foundation.
+- Make verification standards cover concurrency correctness, pressure testing,
+  stability testing, fault recovery, and release readiness.
+- Keep release-to-main/master decisions user-controlled.
 
 ## Active Feature Branch
 
-- `feature/startup-context-inventory` for startup context collection and
-  persistent project tool inventory.
+- `feature/TurInv-019-high-concurrency-testing-standards`
 
 ## Notes
 
