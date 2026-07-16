@@ -17,7 +17,7 @@ editing.
 - Release includes the minimum runnable Spring Boot framework, startup context
   workflow, requirement-start skill, MR/branch gates, requirement-start script
   fixes through `TurInv-012`, and product/inventory foundation through
-  `TurInv-015`.
+  `TurInv-015`, and order stock reservation through `TurInv-016`.
 
 ## Active Feature Set
 
@@ -27,46 +27,52 @@ branches:
 | Task | Feature | Status |
 | --- | --- | --- |
 | `TurInv-015` | `product-inventory-foundation` | merged into `release/0.1.0`; merged branches deleted |
-| `TurInv-016` | `order-stock-reservation` | implemented locally on work branch; final hooks/MR pending |
-| `TurInv-017` | `payment-idempotent-deduction` | planned, waits for TurInv-016 base |
+| `TurInv-016` | `order-stock-reservation` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-017` | `payment-idempotent-deduction` | implementation in progress on work branch |
 | `TurInv-018` | `order-cancellation-ledger` | planned, waits for TurInv-016 base |
 
 ## Current Active Feature
 
-- Task number: `TurInv-016`
-- Feature branch: `feature/TurInv-016-order-stock-reservation`
-- Active work branch: `work/TurInv-016-order-stock-reservation`
-- Scope: order creation, pessimistic inventory freezing, `CREATED` order state,
-  freeze ledger record, insufficient stock rejection, concurrent oversell test.
-- Status: implemented locally; final hooks, commit, push, and MR flow are next.
+- Task number: `TurInv-017`
+- Feature branch: `feature/TurInv-017-payment-idempotent-deduction`
+- Active work branch: `work/TurInv-017-payment-idempotent-deduction`
+- Scope: payment confirmation, idempotent payment identifier handling,
+  `CREATED -> PAID`, frozen stock deduction, and `DEDUCT` ledger event.
+- Status: implemented locally; full verification, commit, push, and MR flow are next.
 
 ## Current Work Summary
 
-- `OrderService` creates orders in `CREATED` status and freezes inventory in
-  one transaction.
-- Inventory reservation uses pessimistic write locking after the conditional
-  JPQL update approach failed the H2 concurrency proof.
-- `InventoryLedger` records `FREEZE` events with available/frozen deltas.
-- `POST /api/orders` creates an order or returns a 400 business error.
+- `PaymentService` is implemented on top of the TurInv-016 order and frozen
+  inventory model.
+- Payment confirmation uses a stable payment identifier as the idempotency key.
+- Repeated callbacks must not repeat order state changes, frozen stock
+  deduction, or ledger writes.
+- Concurrent repeated callbacks with the same payment id are covered by a
+  service-level concurrency test.
+- The system direction is high-concurrency and high-availability oriented; do
+  not use multi-feature parallel development when features depend on shared
+  inventory, order, payment, ledger, schema, or API contracts.
 
 ## Open Items
 
-- Finish TurInv-016 hooks, commit, push, and MR flow.
-- After TurInv-016 enters `release/0.1.0`, update TurInv-017 and TurInv-018
-  branches from the latest release/feature base.
-- Use multi-agent parallel development only for independent slices after shared
-  order/inventory contracts are stable.
+- Finish TurInv-017 full hooks, commit, push, and MR flow.
+- After TurInv-017 enters `release/0.1.0`, update TurInv-018 from the latest
+  release/feature base.
+- Use multi-agent parallel development inside a feature when slices are
+  independent; use serial feature development when feature dependencies exist.
 
 ## Latest Verification Snapshot
 
 - `app\mvnw.cmd -Dtest=OrderServiceTests test`: 3 tests passed.
 - `app\mvnw.cmd -Dtest=OrderControllerTests test`: 2 tests passed.
 - `app\mvnw.cmd test`: 14 tests passed.
+- `app\mvnw.cmd -Dtest=PaymentServiceTests test`: 4 tests passed.
+- `app\mvnw.cmd -Dtest=PaymentControllerTests test`: 1 test passed.
 
 ## Handoff Notes
 
-- Continue on `work/TurInv-016-order-stock-reservation` until TurInv-016 is
-  merged.
-- Do not start TurInv-017/018 implementation from stale release branches;
-  update them after TurInv-016 is merged.
+- Continue on `work/TurInv-017-payment-idempotent-deduction` until TurInv-017
+  is merged.
+- Do not start TurInv-018 implementation from a stale release branch; update it
+  after TurInv-017 is merged.
 - Use `docs/harness/git-branching-policy.md` for branch and task-number rules.

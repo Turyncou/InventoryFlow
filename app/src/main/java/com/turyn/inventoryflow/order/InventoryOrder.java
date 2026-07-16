@@ -1,5 +1,6 @@
 package com.turyn.inventoryflow.order;
 
+import com.turyn.inventoryflow.common.BusinessException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -60,5 +61,12 @@ public class InventoryOrder {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public void markPaid() {
+        if (status != OrderStatus.CREATED) {
+            throw new BusinessException("Order is not payable");
+        }
+        status = OrderStatus.PAID;
     }
 }
