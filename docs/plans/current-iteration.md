@@ -9,7 +9,7 @@
 
 ## Active Feature Branch
 
-- `feature/TurFro-001-frontend-agent`
+- `feature/TurInv-021-goal-requirements-exploration`
 
 ## Notes
 

@@ -36,15 +36,16 @@ branches:
 | `TurInv-019` | `high-concurrency-testing-standards` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-020` | `stop-hook-summary` | merged into `release/0.1.0`; merged branches deleted |
 | `TurFro-001` | `frontend-agent` | documentation/workflow update in progress |
+| `TurInv-021` | `goal-oriented-requirements-exploration` | agent and initial discovery list in progress |
 
 ## Current Active Feature
 
-- Task number: `TurFro-001`
-- Feature branch: `feature/TurFro-001-frontend-agent`
-- Active work branch: `work/TurFro-001-frontend-agent`
-- Scope: frontend task prefix, frontend development agent, UI acceptance
-  routing, and frontend verification expectations.
-- Status: documentation/workflow update in progress.
+- Task number: `TurInv-021`
+- Feature branch: `feature/TurInv-021-goal-requirements-exploration`
+- Active work branch: `work/TurInv-021-goal-requirements-exploration`
+- Scope: goal-oriented requirements exploration, market/scenario value gates,
+  and evidence-backed capability-gap discovery.
+- Status: agent and initial discovery list in progress.
 
 ## Current Work Summary
 
@@ -59,7 +60,7 @@ branches:
 
 ## Open Items
 
-- Finish TurFro-001 frontend agent verification, commit, push, and MR flow.
+- Finish TurInv-021 agent verification, commit, push, and MR flow.
 - Add concrete load/stress tooling such as k6, JMeter, Gatling, or wrk when a
   future requirement asks for executable high-concurrency tests.
 - Add the actual frontend application package and UI test runner when the first
@@ -82,5 +83,5 @@ branches:
 
 ## Handoff Notes
 
-- Continue on `work/TurFro-001-frontend-agent` until TurFro-001 is merged.
+- Continue on `work/TurInv-021-goal-requirements-exploration` until TurInv-021 is merged.
 - Use `docs/harness/git-branching-policy.md` for branch and task-number rules.

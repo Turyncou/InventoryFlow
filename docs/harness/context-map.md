@@ -66,6 +66,33 @@ Expected output:
 - Updated acceptance criteria.
 - Episode record only if the persistence threshold in `docs/harness/episode-format.md` is met.
 
+## Goal-Oriented Requirements Exploration
+
+Use when the user asks what the project should build next, whether the target
+is complete, or which capabilities and extreme cases are still missing.
+
+Read:
+
+- `.agents/agents/goal-oriented-requirements-exploration-agent.md`
+- `docs/stable/project-direction.md`
+- `docs/stable/system-architecture.md`
+- `docs/plans/development-progress.md`
+- `docs/plans/requirements/`
+- authoritative external market and requirements-engineering sources
+
+Expected output:
+
+- goal tree and impact map;
+- current capability inventory and evidence-backed gaps;
+- market/scenario value assessment and project engineering value assessment;
+- explicit `adopt`, `defer`, `reject`, or `needs-research` decisions;
+- extreme cases, dependencies, and traceability links;
+- an adopted requirement that can enter the normal
+  `$start-requirement-development` flow.
+
+Do not calculate InventoryFlow revenue or commercial ROI: this is an
+experimental engineering-validation project.
+
 ## Java Implementation Context
 
 Use when adding or changing Java application code.
