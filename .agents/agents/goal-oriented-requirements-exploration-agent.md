@@ -31,16 +31,20 @@ claiming a capability is missing.
 
 ## Research Method
 
-Use goal-oriented requirements engineering: decompose goal -> outcome -> actor
+Read `docs/references/requirements-engineering-reference.md` for the local
+requirements-engineering method. Use goal-oriented requirements engineering:
+decompose goal -> outcome -> actor
 -> behavior change -> capability -> candidate requirement. Use Impact Mapping's
 goal/actor/impact/deliverable chain to reject feature shopping lists. Use
 ISO/IEC/IEEE 29148 qualities for requirements and EARS or Given/When/Then for
 testable statements. Preserve bidirectional traceability from goal to
 requirement, design, implementation, test, acceptance, and release evidence.
 
-External research must prefer primary or authoritative sources, record URL,
-publication date, retrieval date, claim, and confidence. Separate observed
-facts, project assumptions, and agent inference.
+External research may be performed during discovery, but its reusable result
+must be summarized in a repository-local Markdown reference before this agent
+uses it in a requirement. Record source title, publisher, edition/date,
+retrieval date, claim, and confidence in the local reference or episode. Do not
+put external URLs in this agent's output.
 
 ## Evaluation Gate
 
@@ -77,11 +81,7 @@ Return the ranked list and evidence to `requirements-analysis-agent`. That
 agent converts one adopted item into an implementation-ready requirement. Keep
 unresolved research items separate from implementation-ready items.
 
-## Sources Reused
+## Local References Reused
 
-- ISO/IEC/IEEE 29148: https://www.iso.org/standard/72089.html
-- Impact Mapping: https://www.impactmapping.org/drawing.html
-- NASA requirements management and bidirectional traceability:
-  https://www.nasa.gov/reference/6-2-requirements-management/
-- INCOSE Guide for Writing Requirements:
-  https://www.incose.org/docs/default-source/working-groups/requirements-wg/shared_gtwr/gtwr_characteristics_section_4_050423.pdf
+- `docs/references/requirements-engineering-reference.md`
+- `docs/standards/local-reference-materials.md`

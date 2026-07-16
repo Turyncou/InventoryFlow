@@ -16,6 +16,14 @@ Use RAG/MCP when local project documents are insufficient or when an agent needs
 - Prefer focused queries over broad ones.
 - Include query text and useful chunk references in the episode context file.
 
+## External Material Localization
+
+RAG/MCP or web research is an acquisition step, not a runtime dependency for
+agents. Before external findings become part of an agent, skill, plan, or
+standard, store a permitted local source file or a concise Markdown summary in
+the repository. Agents must reference the local path and must not instruct the
+next model to open an external URL. Follow `docs/standards/local-reference-materials.md`.
+
 ## Good Query Examples
 
 ```text

@@ -39,12 +39,12 @@ or industry evidence may become an implementation requirement.
 
 ## Evidence Register
 
-| Claim | Source | Confidence | Use |
+| Claim | Local source summary | Confidence | Use |
 | --- | --- | --- | --- |
-| Inventory record accuracy matters for real-time stock visibility and reliable fulfillment | emlyon research summary: https://research.em-lyon.com/esploro/outputs/journalArticle/On-the-measurement-of-inventory-record/9940215609453 | medium | motivates reconciliation research |
-| Requirements engineering should define lifecycle information items and processes | ISO/IEC/IEEE 29148: https://www.iso.org/standard/72089.html | high | defines discovery artifact quality |
-| Goal/actor/impact/deliverable links expose unjustified feature work | Impact Mapping: https://www.impactmapping.org/drawing.html | high | value gate and prioritization |
-| Requirements need links to verification and validation evidence | NASA: https://www.nasa.gov/reference/6-2-requirements-management/ | high | traceability contract |
+| Inventory record accuracy matters for real-time stock visibility and reliable fulfillment | `docs/references/requirements-engineering-reference.md` | medium | motivates reconciliation research |
+| Requirements engineering should define lifecycle information items and processes | `docs/references/requirements-engineering-reference.md` | high | defines discovery artifact quality |
+| Goal/actor/impact/deliverable links expose unjustified feature work | `docs/references/requirements-engineering-reference.md` | high | value gate and prioritization |
+| Requirements need links to verification and validation evidence | `docs/references/requirements-engineering-reference.md` | high | traceability contract |
 
 Market claims that affect prioritization must be refreshed per candidate; the
 register is not a substitute for candidate-specific research.
@@ -75,11 +75,7 @@ in `needs-research` or `defer` status.
 
 ## Research Basis
 
-- ISO/IEC/IEEE 29148 defines requirements-engineering processes and information
-  items: https://www.iso.org/standard/72089.html
-- Impact Mapping connects goals, actors, impacts, and deliverables and helps
-  reject unconnected feature lists: https://www.impactmapping.org/drawing.html
-- NASA describes bidirectional traceability and mapping verification/validation
-  evidence to requirements: https://www.nasa.gov/reference/6-2-requirements-management/
-- INCOSE provides condition/entity/action requirement wording and cites EARS:
-  https://www.incose.org/docs/default-source/working-groups/requirements-wg/shared_gtwr/gtwr_characteristics_section_4_050423.pdf
+The methods are summarized in the local reference
+`docs/references/requirements-engineering-reference.md`. External source
+details are maintained there so agents do not need network access during normal
+execution.

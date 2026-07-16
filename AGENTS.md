@@ -45,6 +45,7 @@ InventoryFlow/
 | --- | --- |
 | Understand the project business direction | `docs/stable/project-direction.md` |
 | Navigate implemented capabilities and all requirement statuses | `docs/stable/project-capability-catalog.md` |
+| Read local external-method summaries | `docs/standards/local-reference-materials.md`, `docs/references/` |
 | Understand the harness concept for this repo | `docs/harness/overview.md` |
 | Understand documentation layers | `docs/README.md` |
 | Check stable architecture and boundaries | `docs/stable/project-direction.md`, `docs/stable/system-architecture.md`, `docs/stable/module-boundaries.md`, `docs/stable/data-flow.md` |
