@@ -43,6 +43,51 @@ function Write-HookJson {
     $response | ConvertTo-Json -Compress
 }
 
+function Get-StopHookSummary {
+    param([string]$CheckOutput)
+
+    $parts = @("InventoryFlow Hook Summary: Stop hook passed.")
+
+    if ($CheckOutput -match "JSON check skipped: no changed JSON files") {
+        $parts += "JSON check skipped: no changed JSON files."
+    } elseif ($CheckOutput -match "JSON ok:") {
+        $parts += "JSON check passed."
+    }
+
+    if ($CheckOutput -match "Codex policy ok") {
+        $parts += "Codex policy check passed."
+    }
+
+    if ($CheckOutput -match "Java syntax/style agent") {
+        if ($CheckOutput -match "Static Java check skipped: no changed Java files") {
+            $parts += "Java static check skipped: no changed Java files."
+        } else {
+            $parts += "Java syntax/style check passed."
+        }
+    }
+
+    if ($CheckOutput -match "CI constraint check skipped: no changed GitHub workflow files") {
+        $parts += "CI constraint check skipped: no changed GitHub workflow files."
+    } elseif ($CheckOutput -match "CI constraints agent") {
+        $parts += "CI constraint check passed."
+    }
+
+    if ($CheckOutput -match "Security pattern check ok") {
+        $parts += "Security scan passed."
+    }
+
+    if ($CheckOutput -match "functional checks passed" -or
+            (($CheckOutput -match 'Running \.\\mvnw\.cmd test|Running mvn test') -and
+            ($CheckOutput -match "BUILD SUCCESS"))) {
+        $parts += "Functional check passed."
+    } elseif ($CheckOutput -match "No app Maven project found; functional check skipped") {
+        $parts += "Functional check skipped because no app Maven project exists."
+    }
+
+    $parts += "Mention this Hook Summary to the user in the final response."
+    return ($parts -join " ")
+}
+
 if ($output) {
     $outputText = $output -join [Environment]::NewLine
 }
@@ -68,5 +113,5 @@ if ($outputText) {
 }
 
 Send-HookError
-Write-HookJson "InventoryFlow Hook Summary: Stop hook passed. Syntax/JSON check passed. Codex policy check passed. Security scan passed. Functional check skipped because no app Maven project exists. Mention this Hook Summary to the user in the final response."
+Write-HookJson (Get-StopHookSummary $outputText)
 exit 0
