@@ -1,0 +1,162 @@
+# Harness Context Map
+
+Use this file to decide which project documents to read before acting.
+
+## Default Context
+
+For any task that may change product behavior, harness workflow, verification rules, or project policy, start with:
+
+1. `AGENTS.md`
+2. This file
+3. `docs/README.md` when creating or moving documentation
+4. The task-specific documents below
+
+## Documentation Layer Context
+
+Use when creating, moving, or reorganizing documentation.
+
+Read:
+
+- `docs/README.md`
+- `docs/stable/README.md`
+- `docs/standards/README.md`
+- `docs/design/README.md`
+- `docs/plans/README.md`
+
+Expected output:
+
+- New documents stored in the correct layer.
+- Compatibility notes when legacy paths remain.
+- Navigation updates in `AGENTS.md` or this context map when entry points change.
+
+## Requirements Context
+
+Use when changing product behavior, API behavior, or acceptance criteria.
+
+Read:
+
+- `docs/domain/domain-rules.md`
+- `docs/domain/invariants.md`
+- `docs/domain/state-machine.md`
+- `docs/harness/episode-format.md`
+
+Expected output:
+
+- Updated requirement or domain document.
+- Updated acceptance criteria.
+- Episode record only if the persistence threshold in `docs/harness/episode-format.md` is met.
+
+## Java Implementation Context
+
+Use when adding or changing Java application code.
+
+Read:
+
+- `docs/domain/invariants.md`
+- `docs/domain/domain-rules.md`
+- `docs/domain/state-machine.md`
+- `docs/engineering/technical-guidelines.md`
+- `docs/engineering/verification.md`
+- Related code and tests under `app/`
+
+Expected output:
+
+- Tests for the changed behavior.
+- Minimal implementation.
+- Verification result.
+- Episode record only if the persistence threshold in `docs/harness/episode-format.md` is met.
+
+## Debugging Context
+
+Use when tests fail, behavior is wrong, or an invariant appears violated.
+
+Read:
+
+- `.agents/agents/bugfix-agent.md`
+- `docs/engineering/failure-attribution.md`
+- `docs/domain/invariants.md`
+- `docs/domain/state-machine.md`
+- `docs/engineering/verification.md`
+- Failing output and related code.
+
+Expected output:
+
+- Root cause.
+- Regression test or preserved failing test.
+- Fix.
+- Verification result.
+- Failure attribution in the episode final report.
+
+## Harness Context
+
+Use when changing prompts, scripts, context routing, verification workflow, or episode structure.
+
+Read:
+
+- `docs/harness/overview.md`
+- `docs/harness/context-map.md`
+- `docs/harness/harness-evolution.md`
+- `docs/harness/episode-format.md`
+- `docs/harness/rag-mcp-usage.md`
+- `docs/harness/hooks.md` when changing hook-based checks or autonomous Git gates.
+
+Expected output:
+
+- Updated harness document or script.
+- No Java business code changes unless explicitly required.
+
+## Agent Role Context
+
+Use when assigning or designing a role-specific agent for Java full-stack work.
+
+Read:
+
+- `.agents/agents/README.md`
+- The selected role file under `.agents/agents/`
+- `.agents/skills/README.md`
+- The task-specific domain, engineering, or harness documents listed above
+
+Expected output:
+
+- Selected role agent.
+- Required inputs and handoff target.
+- Verification or acceptance evidence appropriate to that role.
+
+## MR Review Context
+
+Use when preparing or reviewing a merge request.
+
+Read:
+
+- `docs/harness/git-branching-policy.md`
+- `docs/harness/mr-review-policy.md`
+- `.agents/agents/mr-agent.md`
+- `docs/engineering/verification.md`
+- `docs/engineering/technical-guidelines.md`
+- Domain documents when business behavior changes
+
+Expected output:
+
+- MR type and target/source branches.
+- Findings ordered by severity.
+- Development-code maintainability assessment or release-impact assessment.
+- Verification evidence and merge recommendation.
+
+## Self-Learning Context
+
+Use after every feature implementation and whenever a learning trigger appears.
+
+Read:
+
+- `docs/harness/self-learning.md`
+- `docs/harness/learning-signals.md`
+- `docs/harness/user-model.md`
+- `.agents/agents/harness-learning-agent.md`
+- `docs/harness/harness-evolution.md`
+- The relevant episode and verification evidence
+
+Expected output:
+
+- Self-learning review.
+- Decision: `solidify`, `signal`, `episode-only`, or `none`.
+- Updated learning signal, user model, docs, skill, role agent, or hook only when justified.

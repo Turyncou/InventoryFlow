@@ -1,0 +1,10 @@
+#:schema https://developers.openai.com/codex/config-schema.json
+
+# Project-scoped Codex defaults for InventoryFlow.
+# This layer is loaded only when the project is trusted.
+#
+# Codex's Windows workspace-write sandbox treats .git and .codex as managed
+# read-only paths in this repository. InventoryFlow therefore uses full access
+# with approval prompts enabled; do not bypass approvals.
+approval_policy = "on-request"
+sandbox_mode = "danger-full-access"

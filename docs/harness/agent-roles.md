@@ -1,0 +1,75 @@
+# Agent Roles
+
+InventoryFlow uses role agents as lightweight operating contracts. They are
+stored under `.agents/agents/` and are intentionally simpler than a full
+multi-agent runtime.
+
+Each role file is self-contained. Mature external methods are migrated into the
+agent that uses them instead of being referenced only as examples or centralized
+in a shared checklist.
+
+## External Patterns Reused
+
+- MetaGPT: role-based software company workflow and SOP separation.
+- SWE-agent and OpenHands: issue-to-code, test, iterate, and PR review patterns.
+- Cucumber BDD: discovery, formulation, automation-ready examples, and
+  acceptance criteria.
+- Google SRE troubleshooting: symptom triage, observation gathering,
+  hypothesis testing, treatment, and verification for bugfix work.
+- Debugger workflows: breakpoints, watch variables, and state inspection when
+  command output is insufficient.
+- Test pyramid and Google testing practice: risk-based test depth and input
+  coverage.
+- OWASP WSTG: security abuse cases for external input, auth, and persistence.
+- LangGraph, AutoGen, and CrewAI: useful future orchestration options, not a
+  default dependency for this repository yet.
+- Playwright: browser E2E, screenshots, and accessibility-oriented assertions
+  for UI acceptance.
+- Storybook test runner: component interaction testing when a frontend component
+  catalog exists.
+- axe-core: accessibility checks for browser UI.
+- Percy or Chromatic: optional future hosted visual regression services.
+
+## Default Flow
+
+```text
+requirements-analysis-agent
+  -> implementation-agent
+  -> testing-agent
+  -> functional-acceptance-agent
+  -> ui-acceptance-agent
+  -> harness-learning-agent
+  -> mr-agent
+```
+
+Bugfix flow:
+
+```text
+bug report or failing command
+  -> bugfix-agent
+  -> testing-agent
+  -> functional-acceptance-agent
+  -> ui-acceptance-agent when UI is affected
+  -> harness-learning-agent
+  -> mr-agent
+```
+
+Skip agents that do not apply. For example, a backend-only refactor may skip UI
+acceptance after the functional acceptance agent records why.
+
+Every feature implementation must pass through `harness-learning-agent` before
+MR preparation. The learning review is mandatory even when the decision is not
+to solidify any new capability.
+
+The MR agent must classify the MR before review. Development MRs
+(`work/* -> feature/*` and `bugfix/* -> feature/*`) focus on code quality,
+readability, maintainability, tests, and feature correctness. Release MRs
+(`feature/* -> release/*`) focus on the feature's impact on the release,
+cross-feature risk, rollout, rollback, and remaining verification gaps.
+
+## Why Not A Framework Yet
+
+The current harness already has durable context files, skills, hooks, branch
+policy, and episodes. Role files provide the missing coordination layer without
+adding runtime complexity. Add LangGraph, AutoGen, CrewAI, or another
+orchestrator only when the project needs automated cross-agent scheduling.

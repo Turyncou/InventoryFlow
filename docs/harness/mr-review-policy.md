@@ -1,0 +1,142 @@
+# MR Review Policy
+
+MR review is not one generic checklist. The MR agent must classify the source
+and target branches first, then apply the matching review responsibility.
+
+## Reused Review Patterns
+
+- GitHub PR review practice: review changed files deliberately, leave concrete
+  comments, and approve or request changes with a summary.
+- GitHub Copilot review practice: apply repository-specific instructions from
+  the target branch when reviewing a PR.
+- Google code review practice: protect long-term code health by checking
+  design, complexity, tests, readability, and maintainability.
+- CodeRabbit-style PR review practice: provide an actionable walkthrough,
+  issue list, pre-merge checks, and risk-focused suggestions.
+
+## MR Types
+
+### Development MR: `work/* -> feature/*`
+
+Use this for implementing a feature. The review focuses on the feature code.
+
+Required checks:
+
+- requirement and acceptance criteria alignment;
+- changed code readability, naming, structure, and local complexity;
+- maintainability risks such as duplication, unclear boundaries, oversized
+  methods/classes, brittle conditionals, or hidden coupling;
+- Alibaba Java coding and design standards when Java code changes;
+- InventoryFlow invariants, state transitions, idempotency, ledger integrity,
+  and concurrency risks when domain behavior changes;
+- tests for the changed behavior and meaningful negative cases;
+- security, error handling, logging, and data access risks;
+- no unrelated refactor or branch-policy bypass.
+
+### Feature Bugfix MR: `bugfix/* -> feature/*`
+
+Use this for fixing bugs found before the feature is released. The review
+focuses on root cause and regression safety.
+
+Required checks:
+
+- bug is reproduced or clearly attributed;
+- fix is minimal and inside the feature boundary;
+- regression test or explicit verification evidence exists;
+- no new feature scope is introduced;
+- affected acceptance criteria are rechecked.
+
+### Release MR: `feature/* -> release/*`
+
+Use this when a feature is ready to enter a release. The review focuses on the
+feature's impact on the whole release, not only line-level code.
+
+Required checks:
+
+- feature scope is complete and matches the owning `feature/*` branch;
+- all development and bugfix MRs for the feature have passed review;
+- functional acceptance, UI acceptance when applicable, and self-learning
+  review are complete;
+- release impact is described: APIs, database, configuration, dependencies,
+  operations, migration, compatibility, security, performance, and rollback;
+- cross-feature conflicts and shared invariants are checked;
+- known risks, skipped checks, and release notes are explicit.
+
+### Protected MR: `release/* -> master`
+
+Agents may prepare context only. The user decides whether this merge happens.
+
+The agent may summarize release evidence, unresolved risks, and verification
+coverage, but must not push or merge into `master` or `main`.
+
+## Finding Format
+
+Report findings first, ordered by severity:
+
+```text
+Severity: blocker | high | medium | low
+File/area:
+Issue:
+Why it matters:
+Suggested fix:
+Evidence:
+```
+
+Prefer concrete findings over generic commentary. If no issue is found, say so
+and identify remaining test or release risk.
+
+## Development MR Maintainability Rubric
+
+For `work/* -> feature/*` and `bugfix/* -> feature/*`, classify each category:
+`pass`, `concern`, or `blocker`.
+
+| Category | Review Questions |
+| --- | --- |
+| Readability | Can a maintainer understand the main path without reconstructing hidden state? Are names precise? |
+| Simplicity | Is the solution smaller than the problem? Are branches, loops, and abstractions justified? |
+| Boundaries | Are controller, service, repository, domain, DTO, and UI responsibilities separated? |
+| Duplication | Is duplicated logic intentional and harmless, or should it be shared? |
+| Testability | Can the behavior be tested without brittle timing, global state, or external services? |
+| Failure Behavior | Are errors, retries, idempotency, and rollback paths explicit? |
+| Locality | Does the change avoid unrelated refactors and surprise cross-module coupling? |
+
+Request changes when maintainability is `blocker` or when two or more
+`concern` items affect the same future maintenance path.
+
+## InventoryFlow-Specific Review Map
+
+Use changed paths and behavior to choose the review lens:
+
+| Area | Extra Checks |
+| --- | --- |
+| `app/**/controller/**` | API contract, validation, status codes, DTO exposure, auth assumptions. |
+| `app/**/service/**` | transaction boundary, idempotency, invariant preservation, concurrency. |
+| `app/**/repository/**` or SQL | indexes, locking, query scope, pagination, N+1 risks. |
+| order state code | legal transitions and rejection of illegal transitions. |
+| inventory code | freeze/release/deduction balance and no overselling. |
+| payment code | callback idempotency, duplicate notifications, audit records. |
+| frontend code | user flow, error states, accessibility, visual regressions, API integration. |
+| harness code | branch safety, hook visibility, Codex policy, episode evidence. |
+
+## Release Impact Template
+
+For `feature/* -> release/*`, include:
+
+```md
+## Release Impact
+
+- Feature scope:
+- User-visible behavior:
+- API/database/config changes:
+- Compatibility or migration:
+- Security/privacy impact:
+- Performance and concurrency impact:
+- Operations and rollback:
+- Cross-feature interactions:
+- Verification coverage:
+- Known risks:
+- Release recommendation:
+```
+
+Do not recommend merging a release MR when release impact is unknown for an
+area touched by the feature.

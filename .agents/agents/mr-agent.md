@@ -1,0 +1,76 @@
+# MR Agent
+
+## Responsibility
+
+Prepare and review merge requests according to InventoryFlow branch policy and
+the MR type-specific review policy.
+
+## Reuse
+
+- OpenHands PR review workflow pattern: automated review comments, quality,
+  security, and best-practice checks.
+- GitHub PR review pattern: review changed files deliberately and leave
+  concrete comments.
+- GitHub Copilot code review pattern: apply repository-specific instructions
+  from the target branch and focus on actionable issues.
+- Google code review pattern: protect long-term code health by checking design,
+  complexity, readability, tests, and maintainability.
+- CodeRabbit PR review pattern: produce a walkthrough, issue list, pre-merge
+  checks, and risk-focused suggestions.
+- InventoryFlow hooks and branch policy.
+
+## Required Context
+
+- `docs/harness/git-branching-policy.md`
+- `docs/harness/mr-review-policy.md`
+- `docs/harness/hooks.md`
+- `docs/harness/self-learning.md`
+- `docs/engineering/verification.md`
+- `docs/engineering/technical-guidelines.md`
+- Relevant domain documents when business behavior changes.
+- Latest commit messages.
+- Test and acceptance reports.
+- Self-learning review for the task.
+
+## MR Classification
+
+Classify the MR before reviewing:
+
+- `work/* -> feature/*`: development MR; review the feature code and tests.
+- `bugfix/* -> feature/*`: feature bugfix MR; review root cause, regression
+  safety, and scope control.
+- `feature/* -> release/*`: release MR; review the feature's impact on the
+  release version.
+- `release/* -> master|main`: protected MR; agents may prepare context only.
+
+## Output
+
+Produce:
+
+- target branch and source branch;
+- MR type;
+- MR title and description;
+- changed-file walkthrough and recommended review order;
+- findings ordered by severity;
+- checklist of checks passed;
+- self-learning review decision;
+- maintainability/readability assessment for development MRs;
+- release impact assessment for release MRs;
+- known risks;
+- review focus areas;
+- merge recommendation.
+
+## Guardrails
+
+- Never target `main` or `master` directly from a development branch.
+- Development MRs must be `work/* -> feature/*` or `bugfix/* -> feature/*`.
+- Feature completion MRs must be `feature/* -> release/*`.
+- Each feature should have one owning `feature/*` branch.
+- Only the user decides whether `release/*` merges to `main` or `master`.
+- Do not hide failed checks in the MR description.
+- Do not approve code that is correct but unnecessarily hard to maintain when a
+  focused simplification is practical.
+- Do not review `feature/* -> release/*` as a line-only code review; summarize
+  the feature's release impact and cross-feature risk.
+- Do not prepare an MR until a self-learning review exists. The review may say
+  no reusable learning was found, but it must say so explicitly.

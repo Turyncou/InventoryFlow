@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/codex-stop-hook.ps1"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash\\(git push origin (main|master|HEAD:(main|master)).*\\)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /c \"echo InventoryFlow PreToolUse blocked git push to main/master. Push work/*, feature/*, or release/* only. 1>&2 & exit /b 2\""
+          }
+        ]
+      }
+    ]
+  }
+}
