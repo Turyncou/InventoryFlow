@@ -62,6 +62,11 @@ instruction on stdout; it does not run collector commands itself.
 
 The Stop hook must not turn successful checks into a non-zero continuation cycle. When Stop checks pass, `harness/hooks/codex-stop-hook.ps1` exits `0` and emits valid Codex hook JSON on stdout with a `systemMessage` that tells the agent to report a Hook Summary in the final response. Ordinary stdout/stderr from successful hooks is not guaranteed to be shown directly in the Codex CLI transcript. When Stop checks fail, the hook blocks completion so the failed check can be reported and fixed.
 
+The Stop hook summary must be derived from the shared check output. Do not
+hard-code pass, skip, or failure text in `codex-stop-hook.ps1`; otherwise the
+conversation can report stale information, such as saying the functional check
+was skipped after `app/mvnw.cmd` exists and Maven tests actually ran.
+
 Stop hooks are also responsible for blocking an agent from finishing when required checks fail. For Codex, the failure path is:
 
 - write an actionable continuation prompt to stderr;
@@ -69,6 +74,24 @@ Stop hooks are also responsible for blocking an agent from finishing when requir
 - keep stdout empty unless returning validated Stop hook JSON.
 
 The shared check script logs start, per-check status, failures, and success. `harness/hooks/codex-stop-hook.ps1` is the Codex adapter that captures shared check output, writes human-readable hook text to a temp log, replays that log through `cmd.exe` to stderr, and keeps stdout reserved for Codex hook JSON. Do not use PowerShell `Write-Host`, `Write-Warning`, or `Write-Error` in the Codex Stop adapter; in this environment they can either pollute stdout or turn diagnostics into hook failures.
+
+## Multi-Agent Completion Visibility
+
+InventoryFlow may use official Codex multi-agent tools for parallel review or
+implementation. Project hooks can add visible lifecycle output, including
+`SubagentStop` hook output when supported by the active Codex runtime, but the
+repository should not assume a project-level config can automatically wake the
+main agent when a child agent finishes.
+
+For now, use one of these patterns:
+
+- Prefer bounded `wait_agent` calls with a long enough timeout when the main
+  thread is blocked on the child result.
+- If the work is not blocking, continue useful local work and consume the
+  official subagent completion notification when it arrives in the conversation.
+- Do not close a still-running subagent only because a short wait timed out;
+  close it only when the result is no longer useful or the task is being
+  cancelled.
 
 ## Checks
 
