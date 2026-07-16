@@ -12,6 +12,11 @@ without a globally installed Maven.
 **Tech Stack:** Java 17 source compatibility, Spring Boot, Maven, JUnit 5,
 Spring Boot Test.
 
+**Execution Model:** Default to multi-agent development. The coordinator splits
+independent tasks across specialized agents for implementation, tests, review,
+and acceptance, then integrates their results. Keep serial execution for tasks
+that modify the same files or have unavoidable ordering constraints.
+
 ---
 
 ### Task 1: Build Tooling

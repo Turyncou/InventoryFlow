@@ -11,6 +11,8 @@ Signals:
   runner or wrapper.
 - Maven Central timed out from this environment, requiring a local mirror
   setting for repeatable verification.
+- The user clarified that development work should be organized as multi-agent
+  parallel execution, with a coordinator integrating specialist agent outputs.
 
 Capabilities to solidify later:
 
@@ -19,3 +21,6 @@ Capabilities to solidify later:
 - Java project verification should support `app/mvnw.cmd` when Maven is absent.
 - Release branch preparation should include required harness context before
   product feature branches start.
+- Requirement implementation plans should explicitly declare whether tasks are
+  parallelizable and which role agents own implementation, tests, review, and
+  acceptance evidence.

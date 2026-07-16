@@ -46,6 +46,14 @@ Out of scope:
 - Implementation plan:
   `docs/plans/TurInv-013-minimum-runnable-framework-implementation.md`
 
+## Development Execution
+
+- Default execution model: multi-agent parallel development.
+- The coordinator decides task boundaries, assigns independent work to
+  specialist agents, and performs integration plus final verification.
+- Use one agent at a time only when work touches the same files, has strict
+  sequencing dependencies, or cannot be validated independently.
+
 ## Verification
 
 - RED: `app\mvnw.cmd test` failed before implementation because

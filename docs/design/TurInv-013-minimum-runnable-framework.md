@@ -39,6 +39,18 @@ com.turyn.inventoryflow
   ledger      # inventory audit trail boundary
 ```
 
+## Development Workflow
+
+Feature development should use multiple role agents in parallel whenever the
+work can be split without file or domain conflicts. The coordinating agent owns
+task decomposition, dependency ordering, integration, conflict resolution, and
+final verification. Specialist agents should handle implementation, tests,
+review, acceptance, and UI checks independently, then report evidence back to
+the coordinator.
+
+Use serial execution only when tasks share the same files, require strict
+stateful sequencing, or cannot be reviewed independently.
+
 ## Verification
 
 Run from the repository root:
