@@ -27,6 +27,60 @@ No open signals yet.
 
 ## Accepted Signals
 
+## 2026-07-15 official-command-boundary
+
+- Signal: User clarified that `/status` is an official Codex command and must
+  not be redefined by the project harness.
+- Evidence: The assistant treated `/status` as the requested project command
+  instead of recognizing it as an example of command style.
+- Frequency: first explicit command-boundary correction, high workflow impact.
+- Impact: project instructions could conflict with Codex native behavior and
+  confuse users.
+- Suspected capability gap: missing distinction between official Codex command
+  names and project conversation commands.
+- Candidate persistence: `docs/harness/user-commands.md`, `AGENTS.md`,
+  `docs/harness/context-map.md`.
+- Generality: applies to all future project command design.
+- Status: accepted
+- Owner: harness-learning-agent
+
+## 2026-07-15 mr-timing-feature-readiness
+
+- Signal: User clarified that a work branch should not automatically open or
+  merge an MR at the end of a conversation.
+- Evidence: The assistant previously treated conversation completion as a
+  prompt to push and prepare merge flow even when feature readiness was the real
+  gate.
+- Frequency: first explicit MR timing correction, high process impact.
+- Impact: incomplete feature work could be reviewed or merged prematurely.
+- Suspected capability gap: branch/MR workflow lacked an explicit readiness
+  gate independent of chat-session boundaries.
+- Candidate persistence: `docs/harness/git-branching-policy.md`,
+  `docs/harness/mr-review-policy.md`, `.agents/agents/mr-agent.md`,
+  `docs/harness/requirement-development-command.md`.
+- Generality: applies to all work and bugfix branches.
+- Status: accepted
+- Owner: mr-agent
+
+## 2026-07-15 feature-owned-task-number
+
+- Signal: User clarified that each feature corresponds to one task number, and
+  work branches under that feature reuse the same task number.
+- Evidence: The prior command design allocated task numbers as if work branches
+  or development attempts could represent separate tasks.
+- Frequency: first explicit task-number ownership correction, high process
+  impact.
+- Impact: commit history, branch names, MR routing, and release evidence could
+  become fragmented by work branch instead of feature.
+- Suspected capability gap: branch policy and requirement start command did not
+  bind `TurInv-###` to the feature branch.
+- Candidate persistence: `docs/harness/git-branching-policy.md`,
+  `docs/harness/mr-review-policy.md`, `.agents/agents/mr-agent.md`,
+  `harness/startup/start-requirement-development.ps1`.
+- Generality: applies to all future product and harness features.
+- Status: accepted
+- Owner: mr-agent
+
 ## 2026-07-15 correction-to-capability-loop
 
 - Signal: User observed that self-learning did not turn a correction into

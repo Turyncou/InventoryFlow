@@ -22,6 +22,13 @@ Use this for implementing a feature. The review focuses on the feature code.
 
 Required checks:
 
+- MR was opened because the branch is ready for review, not merely because a
+  Codex conversation ended;
+- implementation scope on the work branch is complete enough for review;
+- source and target branches use the same `TurInv-###` task number;
+- the task number belongs to exactly one feature branch;
+- if this is a second work branch for the feature, the source branch ends with
+  `-extra`;
 - requirement and acceptance criteria alignment;
 - changed code readability, naming, structure, and local complexity;
 - maintainability risks such as duplication, unclear boundaries, oversized
@@ -40,6 +47,8 @@ focuses on root cause and regression safety.
 
 Required checks:
 
+- bugfix branch uses the same `TurInv-###` task number as the target feature
+  branch;
 - bug is reproduced or clearly attributed;
 - fix is minimal and inside the feature boundary;
 - regression test or explicit verification evidence exists;
@@ -54,6 +63,7 @@ feature's impact on the whole release, not only line-level code.
 Required checks:
 
 - feature scope is complete and matches the owning `feature/*` branch;
+- feature branch task number represents exactly this feature;
 - all development and bugfix MRs for the feature have passed review;
 - functional acceptance, UI acceptance when applicable, and self-learning
   review are complete;
@@ -140,3 +150,22 @@ For `feature/* -> release/*`, include:
 
 Do not recommend merging a release MR when release impact is unknown for an
 area touched by the feature.
+
+## Task Number Blockers
+
+Request changes when any of the following is true:
+
+- A work or bugfix branch uses a different task number from the target feature.
+- A task number is reused for two unrelated feature branches.
+- A feature creates more than two work branches without explicit user approval.
+- A second work branch does not use the `-extra` suffix.
+
+## MR Timing Blockers
+
+Request changes when any of the following is true:
+
+- The MR is opened only as an end-of-conversation ritual.
+- The work branch still has unresolved implementation, verification, acceptance,
+  or self-learning work that is required for the feature slice.
+- The MR description cannot state what scope is complete and what evidence
+  proves it.

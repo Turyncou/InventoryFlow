@@ -22,3 +22,4 @@ Until migration is complete, standards are also found in:
 - `docs/harness/hooks.md`
 - `docs/harness/self-learning.md`
 - `docs/harness/harness-evolution.md`
+- `docs/standards/project-tool-inventory.md`

@@ -8,7 +8,8 @@
 
 ## Active Feature Branch
 
-- `feature/self-learning-harness`
+- `feature/startup-context-inventory` for startup context collection and
+  persistent project tool inventory.
 
 ## Notes
 

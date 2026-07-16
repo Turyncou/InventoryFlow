@@ -1,6 +1,18 @@
 # InventoryFlow Domain Rules
 
-InventoryFlow models inventory reservation and order payment consistency.
+InventoryFlow models inventory reservation and order payment consistency for a
+realistic inventory-order lifecycle.
+
+## Business Direction
+
+InventoryFlow manages product inventory, order creation, payment confirmation,
+order cancellation, and inventory ledger tracking. The system exists to prevent
+inventory oversell, duplicate deduction, inconsistent order states, and repeated
+payment callback effects.
+
+Inventory ledger records are required business evidence. They must explain each
+inventory freeze, deduction, and release so the system can support
+troubleshooting, audit, reconciliation, and data recovery.
 
 ## Core Concepts
 

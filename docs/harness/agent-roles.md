@@ -42,6 +42,11 @@ requirements-analysis-agent
   -> mr-agent
 ```
 
+Apply `docs/harness/superpower-skill-integration.md` across this flow. Role
+agents define responsibility boundaries; Superpower skills define how to
+execute high-risk steps such as brainstorming, implementation planning, TDD,
+verification, code review, and branch completion.
+
 Bugfix flow:
 
 ```text

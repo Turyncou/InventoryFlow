@@ -1,5 +1,18 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/codex-session-start-hook.ps1",
+            "timeout": 30,
+            "statusMessage": "Preparing InventoryFlow startup scan instruction"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [

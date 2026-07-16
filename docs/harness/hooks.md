@@ -4,9 +4,17 @@ InventoryFlow uses hooks to connect autonomous Git work with verification and sa
 
 ## Layers
 
-- `.codex/hooks.json` defines Codex lifecycle hooks for this project. The `Stop` hook runs `harness/hooks/codex-stop-hook.ps1`, which preserves stdout for Codex's optional Stop hook JSON response and sends check logs to stderr.
+- `.codex/hooks.json` defines Codex lifecycle hooks for this project. The
+  project-level `SessionStart` hook runs
+  `harness/hooks/codex-session-start-hook.ps1` on startup and resume to install
+  a first-turn model scanning instruction. The hook does not scan the project
+  itself. The `Stop` hook runs
+  `harness/hooks/codex-stop-hook.ps1`, which preserves stdout for Codex's
+  optional Stop hook JSON response and sends check logs to stderr.
 - `.githooks/` contains Git hooks that enforce branch, commit-message, and pre-push policy.
 - `harness/hooks/inventoryflow-checks.ps1` is the shared implementation used by both layers.
+- `harness/startup/start-codex-with-context.ps1` is the manual fallback startup
+  wrapper when Codex hooks are disabled or untrusted.
 
 Run this once after cloning or after hooks are added:
 
@@ -15,6 +23,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/install-git-ho
 ```
 
 This sets `core.hooksPath` to `.githooks` for the local repository.
+
+For normal Codex startup in this trusted repository, start Codex from the
+project folder with the usual `codex` command. The project-level
+`SessionStart` hook tells the model to run the startup scan on the first user
+turn before answering or editing. The scan refreshes
+`.codex/cache/startup-context.md`, which is local and ignored by Git; durable
+project tool knowledge belongs in `docs/standards/project-tool-inventory.md`.
+
+If Codex reports that the project hook needs review, use the built-in `/hooks`
+UI in this repository to trust it. This project hook is not installed globally
+and does not affect Codex sessions started outside InventoryFlow.
 
 ## Codex Permission Policy
 
@@ -35,7 +54,11 @@ visible to the user for approval.
 
 Codex treats non-empty Stop hook stdout as structured hook JSON. Normal logs on stdout can produce `hook returned invalid stop hook JSON output`. For that reason, project Stop hooks must either emit no stdout or emit a deliberately validated Stop hook JSON response. Human-readable diagnostics, command output, and test logs must go to stderr.
 
-All InventoryFlow hooks should produce visible status output. Git hooks write normal progress to stdout. Codex hooks must keep stdout reserved for hook protocol JSON, so their raw progress and diagnostics go to stderr.
+All InventoryFlow hooks should produce visible status output. Git hooks write
+normal progress to stdout. Codex hooks must keep stdout reserved for hook
+protocol JSON when the event expects JSON, so their raw progress and diagnostics
+go to stderr. The SessionStart hook returns valid JSON with the first-turn scan
+instruction on stdout; it does not run collector commands itself.
 
 The Stop hook must not turn successful checks into a non-zero continuation cycle. When Stop checks pass, `harness/hooks/codex-stop-hook.ps1` exits `0` and emits valid Codex hook JSON on stdout with a `systemMessage` that tells the agent to report a Hook Summary in the final response. Ordinary stdout/stderr from successful hooks is not guaranteed to be shown directly in the Codex CLI transcript. When Stop checks fail, the hook blocks completion so the failed check can be reported and fixed.
 
@@ -53,7 +76,9 @@ The shared check script logs start, per-check status, failures, and success. `ha
 - Java syntax/style: runs `harness/hooks/java-syntax-style-agent.ps1` for changed Java files. The authoritative standard is the vendored Alibaba Java Development Manual skill set under `.agents/skills/common/java-*`; the script automates the subset that can be checked deterministically.
 - CI constraints: runs `harness/hooks/ci-constraints-agent.ps1` for changed GitHub Actions workflow files. It checks workflow name/trigger/permissions declarations, blocks `permissions: write-all`, `pull_request_target`, direct pushes to `main`/`master`, Codex approval bypass flags, and obvious inline secrets.
 - Security: allows `sandbox_mode = "danger-full-access"` only with `approval_policy = "on-request"`, blocks dangerous sandbox bypass flags, and scans changed files for common secret patterns.
-- Branch policy: blocks commits on `master` or `main`; repository changes must be committed from `work/*` or `bugfix/*`.
+- Branch policy: blocks commits on `master` or `main`; repository changes must
+  be committed from `work/*` or `bugfix/*`; feature, work, and bugfix branch
+  names must carry the owning `TurInv-###` task number.
 - Push policy: allows agent pushes only from `work/*`, `bugfix/*`, `feature/*`, or `release/*`; direct pushes to `master` or `main` remain forbidden.
 - Commit message: requires `TurInv-[任务号] "本次改动说明"` plus `原因:`, `改动:`, and `影响:` lines.
 - Functional: runs the Java syntax/style compile check, then `app\mvnw.cmd test` when `app/` exists; skips with a clear message while the Java app is absent.

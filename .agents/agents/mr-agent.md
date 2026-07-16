@@ -49,6 +49,7 @@ Produce:
 
 - target branch and source branch;
 - MR type;
+- owning `TurInv-###` task number;
 - MR title and description;
 - changed-file walkthrough and recommended review order;
 - findings ordered by severity;
@@ -66,6 +67,10 @@ Produce:
 - Development MRs must be `work/* -> feature/*` or `bugfix/* -> feature/*`.
 - Feature completion MRs must be `feature/* -> release/*`.
 - Each feature should have one owning `feature/*` branch.
+- Each feature owns one `TurInv-###` task number.
+- Work and bugfix branches must reuse the owning feature task number.
+- At most two work branches may implement one feature; the second work branch
+  must use the `-extra` suffix.
 - Only the user decides whether `release/*` merges to `main` or `master`.
 - Do not hide failed checks in the MR description.
 - Do not approve code that is correct but unnecessarily hard to maintain when a
@@ -74,3 +79,7 @@ Produce:
   the feature's release impact and cross-feature risk.
 - Do not prepare an MR until a self-learning review exists. The review may say
   no reusable learning was found, but it must say so explicitly.
+- Do not prepare or recommend merging an MR simply because a user-agent
+  conversation is ending. MR timing is based on feature readiness: completed
+  scope, verification, acceptance evidence, self-learning review, and explicit
+  remaining risks.

@@ -31,6 +31,7 @@ Common skills are reusable across projects. They can be replaced by upstream/com
 | `common/episode-reporting` | Record meaningful agent runs as episodes. |
 | `common/rag-context-curation` | Use RAG/MCP context without blindly trusting it. |
 | `common/evolving-harness` | Improve harness docs, skills, rules, and routing from episode evidence. |
+| `common/start-requirement-development` | Start a requirement by selecting/reusing release, feature, and work branches. |
 
 ## InventoryFlow Skills
 
