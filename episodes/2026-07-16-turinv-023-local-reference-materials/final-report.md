@@ -12,7 +12,8 @@ TurInv-021 discovery material.
 ## Files Changed
 
 Local reference policy, requirements-engineering summary, agent and requirement
-updates, navigation updates, and episode evidence.
+updates, navigation updates, and episode evidence. The policy intentionally
+leaves approved RAG/MCP runtime sources as an exception.
 
 ## Verification
 
