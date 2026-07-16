@@ -254,6 +254,8 @@ Read:
 - `docs/plans/development-progress.md`
 - `docs/harness/requirement-development-command.md` for
   `@start-requirement`
+- `.agents/skills/common/explore-and-start-development/SKILL.md`
+- `.agents/skills/common/continue-project-work/SKILL.md`
 
 Expected output:
 

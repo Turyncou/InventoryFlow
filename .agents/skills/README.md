@@ -32,6 +32,8 @@ Common skills are reusable across projects. They can be replaced by upstream/com
 | `common/rag-context-curation` | Use RAG/MCP context without blindly trusting it. |
 | `common/evolving-harness` | Improve harness docs, skills, rules, and routing from episode evidence. |
 | `common/start-requirement-development` | Start a requirement by selecting/reusing release, feature, and work branches. |
+| `common/explore-and-start-development` | Explore a project goal, select a positive-value requirement, and begin its implementation flow. |
+| `common/continue-project-work` | Resume unfinished work from progress, requirement, test, acceptance, or MR evidence. |
 
 ## InventoryFlow Skills
 

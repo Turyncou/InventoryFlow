@@ -40,6 +40,8 @@ understand the project's current capability shape before choosing work.
 | Harness | Requirement-start skill and branch automation | implemented | `docs/harness/requirement-development-command.md`; release `0.1.0` |
 | Harness | Hooks, branch/MR gates, and visible verification summaries | implemented | `docs/harness/hooks.md`; TurInv-020 |
 | Harness | Goal-oriented requirements exploration | implemented | `.agents/agents/goal-oriented-requirements-exploration-agent.md`; TurInv-021 |
+| Harness | Goal-driven research and automatic development entry | implemented | `.agents/skills/common/explore-and-start-development/SKILL.md`; TurInv-025 |
+| Harness | Resume unfinished project work entry | implemented | `.agents/skills/common/continue-project-work/SKILL.md`; TurInv-025 |
 | Harness | InventoryFlow self-learning workflow | implemented | `docs/harness/self-learning.md`; `.agents/agents/harness-learning-agent.md` |
 | Scope | Current project commercial revenue and ROI analysis | rejected | Experimental project boundary; not a product requirement |
 
