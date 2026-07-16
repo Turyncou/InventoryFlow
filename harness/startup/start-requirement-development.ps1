@@ -42,7 +42,9 @@ function Get-Slug {
 function Get-TaskPrefixFromText {
     param([string]$Value)
 
-    if ($Value -match "(?i)(frontend|front-end|ui|ux|browser|page|screen|component|react|vue|angular|playwright|storybook|页面|前端|界面|组件|浏览器|可视化|操作台)") {
+    # Keep the regex source ASCII-safe so Windows PowerShell can parse it under
+    # legacy code pages while still matching Chinese frontend terms.
+    if ($Value -match "(?i)(frontend|front-end|ui|ux|browser|page|screen|component|react|vue|angular|playwright|storybook|\u9875\u9762|\u524d\u7aef|\u754c\u9762|\u7ec4\u4ef6|\u6d4f\u89c8\u5668|\u53ef\u89c6\u5316|\u64cd\u4f5c\u53f0)") {
         return "TurFro"
     }
     return "TurInv"

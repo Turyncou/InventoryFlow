@@ -43,14 +43,15 @@ branches:
 | `TurInv-025` | `development-control-skills` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-026` | `project-readme-guide` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-027` | `project-goal-explore-command` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-028` | `requirement-command-unicode` | in progress |
 
 ## Current Active Feature
 
-- Task number: none
-- Feature branch: none
+- Task number: `TurInv-028`
+- Feature branch: release bugfix branch `bugfix/TurInv-028-requirement-command-unicode`
 - Active work branch: none
-- Scope: roadmap discovery and the next user-selected requirement.
-- Status: `release/0.1.0` is the current baseline; no active feature is selected.
+- Scope: fix Windows PowerShell frontend requirement detection.
+- Status: bugfix verification before release merge.
 
 ## Current Work Summary
 
