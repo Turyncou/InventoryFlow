@@ -19,6 +19,7 @@ that owns the work.
 
 | Agent | Purpose |
 | --- | --- |
+| `goal-oriented-requirements-exploration-agent.md` | Research project goals, market problems, capability gaps, and positive-value requirements before normal requirement analysis. |
 | `requirements-analysis-agent.md` | Convert user intent into requirements and acceptance criteria. |
 | `implementation-agent.md` | Implement Java full-stack changes under project and Alibaba Java standards. |
 | `frontend-development-agent.md` | Implement frontend features with `frontend-design`, browser tests, API integration, and UI acceptance evidence. |
@@ -35,7 +36,7 @@ that owns the work.
 Default flow:
 
 ```text
-requirements -> implementation/frontend development -> testing -> functional acceptance -> UI acceptance -> self-learning -> MR
+goal-oriented exploration (when scope is unclear or roadmap-level) -> requirements -> implementation/frontend development -> testing -> functional acceptance -> UI acceptance -> self-learning -> MR
 bug report -> bugfix -> testing -> functional acceptance -> self-learning -> MR
 ```
 
