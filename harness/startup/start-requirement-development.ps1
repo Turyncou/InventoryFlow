@@ -323,40 +323,40 @@ $Requirement
 
 ## Branches
 
-- Feature branch: `$featureBranch`
-- Work branch: `$workBranch`
-- Current branch after command: `$currentBranch`
-- Initial branch: `$initialBranch`
+- Feature branch: $featureBranch
+- Work branch: $workBranch
+- Current branch after command: $currentBranch
+- Initial branch: $initialBranch
 
 ## Resolution
 
-- Resolution reason: `$resolutionReason`
-- Feature hint: `$FeatureName`
-- Supplied feature branch: `$FeatureBranch`
-- Reused feature branch: `$resolvedExistingFeature`
-- Release branch: `$resolvedReleaseBranch`
-- Extra work branch: `$ExtraWork`
+- Resolution reason: $resolutionReason
+- Feature hint: $FeatureName
+- Supplied feature branch: $FeatureBranch
+- Reused feature branch: $resolvedExistingFeature
+- Release branch: $resolvedReleaseBranch
+- Extra work branch: $ExtraWork
 
 ## Startup Context
 
-- Local snapshot: `.codex/cache/startup-context.md`
-- Stable tool inventory: `docs/standards/project-tool-inventory.md`
+- Local snapshot: .codex/cache/startup-context.md
+- Stable tool inventory: docs/standards/project-tool-inventory.md
 
 ## Required Reading
 
-- `AGENTS.md`
-- `docs/harness/context-map.md`
-- `docs/domain/domain-rules.md`
-- `docs/domain/invariants.md`
-- `docs/domain/state-machine.md`
-- `docs/engineering/technical-guidelines.md`
-- `docs/engineering/verification.md`
+- AGENTS.md
+- docs/harness/context-map.md
+- docs/domain/domain-rules.md
+- docs/domain/invariants.md
+- docs/domain/state-machine.md
+- docs/engineering/technical-guidelines.md
+- docs/engineering/verification.md
 
 ## Next Steps
 
 - Clarify acceptance criteria and non-goals.
 - Choose the responsible role agent.
-- Write or update feature design under `docs/design/`.
+- Write or update feature design under docs/design/.
 - Implement on the work branch only.
 - Run verification before MR.
 - Run self-learning review after feature completion.
