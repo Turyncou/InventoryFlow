@@ -28,6 +28,12 @@ The project focuses on problems that commonly appear in production systems:
 InventoryFlow must keep inventory changes and order states accurate and
 reliable across the full order lifecycle.
 
+The system direction is high-concurrency and high-availability oriented. Design
+choices should avoid single-process assumptions, hidden global state, and
+non-idempotent side effects. Business operations that touch inventory, order
+state, payment callbacks, or ledger records must be safe under concurrent
+requests and repeated external notifications.
+
 Every inventory freeze, deduction, and release must be traceable through a
 complete inventory ledger. The ledger is a first-class business capability: it
 supports troubleshooting, business audit, reconciliation, and data recovery.

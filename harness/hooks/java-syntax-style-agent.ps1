@@ -51,6 +51,9 @@ function Test-JavaStyle {
     foreach ($file in $Files) {
         $lines = @(Get-Content -LiteralPath $file)
         $text = ($lines -join "`n")
+        $typeNames = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+        [regex]::Matches($text, '\b(class|interface|enum|record)\s+([A-Za-z_$][A-Za-z0-9_$]*)') |
+            ForEach-Object { $typeNames.Add($_.Groups[2].Value) | Out-Null }
 
         for ($i = 0; $i -lt $lines.Count; $i++) {
             $lineNo = $i + 1
@@ -81,6 +84,9 @@ function Test-JavaStyle {
             }
             if ($line -match '^\s*(public|protected|private)?\s*[\w<>\[\], ?]+\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*\([^;]*\)\s*(throws\s+[\w., ]+)?\s*\{') {
                 $method = $Matches[2]
+                if ($typeNames.Contains($method)) {
+                    continue
+                }
                 if ($method -notin @("if", "for", "while", "switch", "catch") -and $method -cnotmatch $lowerCamel) {
                     Add-Finding $findings $file $lineNo "Method names must use lowerCamelCase: $method"
                 }
@@ -94,9 +100,7 @@ function Test-JavaStyle {
             }
         }
 
-        $typeMatches = [regex]::Matches($text, '\b(class|interface|enum)\s+([A-Za-z_$][A-Za-z0-9_$]*)')
-        foreach ($match in $typeMatches) {
-            $typeName = $match.Groups[2].Value
+        foreach ($typeName in $typeNames) {
             if ($typeName -cnotmatch $upperCamel) {
                 Add-Finding $findings $file 1 "Type names must use UpperCamelCase: $typeName"
             }

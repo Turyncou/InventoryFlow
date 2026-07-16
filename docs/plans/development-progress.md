@@ -11,69 +11,68 @@ not replace episodes, design documents, or Git history.
 Every new session must read this file after `AGENTS.md` and before planning or
 editing.
 
+## Release Baseline
+
+- Current release branch: `release/0.1.0`
+- Release includes the minimum runnable Spring Boot framework, startup context
+  workflow, requirement-start skill, MR/branch gates, requirement-start script
+  fixes through `TurInv-012`, and product/inventory foundation through
+  `TurInv-015`, and order stock reservation through `TurInv-016`.
+
+## Active Feature Set
+
+The user confirmed splitting the project foundation into separate feature
+branches:
+
+| Task | Feature | Status |
+| --- | --- | --- |
+| `TurInv-015` | `product-inventory-foundation` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-016` | `order-stock-reservation` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-017` | `payment-idempotent-deduction` | implementation in progress on work branch |
+| `TurInv-018` | `order-cancellation-ledger` | planned, waits for TurInv-016 base |
+
 ## Current Active Feature
 
-- Task number: `TurInv-012`
-- Feature branch: `feature/startup-context-inventory`
-- Active work branch: `work/TurInv-012-requirement-dev-command-extra`
-- Feature scope: startup context, project tool inventory, requirement
-  development start command, and cross-session continuity.
-- Status: in progress.
+- Task number: `TurInv-017`
+- Feature branch: `feature/TurInv-017-payment-idempotent-deduction`
+- Active work branch: `work/TurInv-017-payment-idempotent-deduction`
+- Scope: payment confirmation, idempotent payment identifier handling,
+  `CREATED -> PAID`, frozen stock deduction, and `DEDUCT` ledger event.
+- Status: implemented locally; full verification, commit, push, and MR flow are next.
 
 ## Current Work Summary
 
-- Project business direction has been stabilized:
-  `docs/stable/project-direction.md` defines InventoryFlow as a realistic
-  inventory and order consistency system focused on inventory, order, payment,
-  cancellation, and ledger traceability.
-- Startup context scanning is initiated by the model on the first user turn
-  after project startup or resume. The project-level Codex `SessionStart` hook
-  only installs that first-turn scan instruction.
-- Requirement development start command exists.
-- Requirement development is now exposed as the repository-level project skill
-  `$start-requirement-development`; `@start-requirement` remains only as a
-  compatibility conversation shortcut, and native `/` commands remain Codex
-  owned.
-- Requirement development now expects the user to provide only the requirement
-  description. The model scans existing release, feature, work, and requirement
-  plan context to decide whether to reuse an unfinished feature or create a new
-  feature from the current/latest release.
-- Superpower skill usage is being integrated into each feature-development
-  stage through `docs/harness/superpower-skill-integration.md`.
-- Task-number ownership and MR timing rules have been corrected:
-  - one feature owns one `TurInv-###`;
-  - work and bugfix branches reuse the feature task number;
-  - a second work branch uses `-extra`;
-  - MR is opened only when the feature slice is complete, verified, accepted,
-    and self-learning evidence exists.
-- Cross-session progress tracking is being added in this work branch.
-- The prior misunderstanding around startup scanning was corrected: the hook
-  must not scan for the model or inject captured scan output; the model must
-  actively run the scan before handling the first user request.
+- `PaymentService` is implemented on top of the TurInv-016 order and frozen
+  inventory model.
+- Payment confirmation uses a stable payment identifier as the idempotency key.
+- Repeated callbacks must not repeat order state changes, frozen stock
+  deduction, or ledger writes.
+- Concurrent repeated callbacks with the same payment id are covered by a
+  service-level concurrency test.
+- The system direction is high-concurrency and high-availability oriented; do
+  not use multi-feature parallel development when features depend on shared
+  inventory, order, payment, ledger, schema, or API contracts.
 
 ## Open Items
 
-- Keep this file updated at the end of meaningful development sessions.
-- Do not open or merge an MR only because the conversation ends.
-- When this feature is complete, run verification, update self-learning, then
-  prepare MR evidence for `work/* -> feature/*`.
+- Finish TurInv-017 full hooks, commit, push, and MR flow.
+- After TurInv-017 enters `release/0.1.0`, update TurInv-018 from the latest
+  release/feature base.
+- Use multi-agent parallel development inside a feature when slices are
+  independent; use serial feature development when feature dependencies exist.
 
 ## Latest Verification Snapshot
 
-- Branch policy accepted `work/TurInv-012-requirement-dev-command-extra`.
-- Syntax, security, and functional harness checks passed for the prior
-  TurInv-012 correction.
-- Java compile remains skipped until an `app/` Maven or Gradle project exists.
+- `app\mvnw.cmd -Dtest=OrderServiceTests test`: 3 tests passed.
+- `app\mvnw.cmd -Dtest=OrderControllerTests test`: 2 tests passed.
+- `app\mvnw.cmd test`: 14 tests passed.
+- `app\mvnw.cmd -Dtest=PaymentServiceTests test`: 4 tests passed.
+- `app\mvnw.cmd -Dtest=PaymentControllerTests test`: 1 test passed.
 
 ## Handoff Notes
 
-- Prefer continuing on the current active work branch unless the user starts a
-  separate feature.
-- Project conversation commands are defined in `docs/harness/user-commands.md`.
-  `$start-requirement-development` is the preferred skill entry for starting
-  requirement development. `@start-requirement` remains a compatibility
-  shortcut. Official Codex slash commands such as `/status` are not project
-  commands.
-- Use `docs/harness/requirement-development-command.md` for requirement start
-  command behavior.
-- Use `docs/harness/git-branching-policy.md` for task-number and branch rules.
+- Continue on `work/TurInv-017-payment-idempotent-deduction` until TurInv-017
+  is merged.
+- Do not start TurInv-018 implementation from a stale release branch; update it
+  after TurInv-017 is merged.
+- Use `docs/harness/git-branching-policy.md` for branch and task-number rules.

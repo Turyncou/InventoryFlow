@@ -171,6 +171,9 @@ function Invoke-JavaSyntaxStyleAgent {
     if ($Compile) { $args += "-Compile" }
     Write-Check "Running Java syntax/style agent."
     powershell @args
+    if ($LASTEXITCODE -ne 0) {
+        throw "Java syntax/style agent failed with exit code $LASTEXITCODE."
+    }
 }
 
 function Invoke-CiConstraintsAgent {
@@ -183,6 +186,9 @@ function Invoke-CiConstraintsAgent {
     if ($Staged) { $args += "-Staged" }
     Write-Check "Running CI constraints agent."
     powershell @args
+    if ($LASTEXITCODE -ne 0) {
+        throw "CI constraints agent failed with exit code $LASTEXITCODE."
+    }
 }
 
 function Invoke-FunctionalChecks {
@@ -192,6 +198,9 @@ function Invoke-FunctionalChecks {
         try {
             Write-Check "Running .\mvnw.cmd test"
             .\mvnw.cmd test
+            if ($LASTEXITCODE -ne 0) {
+                throw "Maven tests failed with exit code $LASTEXITCODE."
+            }
         } finally {
             Pop-Location
         }
@@ -202,6 +211,9 @@ function Invoke-FunctionalChecks {
         try {
             Write-Check "Running mvn test"
             mvn test
+            if ($LASTEXITCODE -ne 0) {
+                throw "Maven tests failed with exit code $LASTEXITCODE."
+            }
         } finally {
             Pop-Location
         }
