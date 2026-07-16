@@ -3,8 +3,15 @@
 ## Rule
 
 Agents, skills, plans, and project standards must use repository-local
-reference material during normal execution. Do not write an external URL as
-the only way to reuse a method or claim.
+reference material or an approved project RAG/MCP knowledge source during
+normal execution. Do not write an external URL as the only way to reuse a
+method or claim.
+
+Approved RAG/MCP sources are an explicit exception: they are project-integrated
+knowledge services, so agents may retrieve from them at runtime. They do not
+need to be copied into the repository. The retrieval query and useful chunk or
+document identifiers must be recorded in the episode context when the result
+affects a decision.
 
 External research is allowed during discovery. Before the result is used by a
 project agent, either:
@@ -20,13 +27,18 @@ enough; runtime agents must not be sent to browse the source.
 
 ## Agent Contract
 
-When an agent needs external knowledge:
+When an agent needs ordinary external knowledge:
 
 - search and assess authoritative material during research;
 - reconcile it with InventoryFlow authority files and invariants;
 - summarize only the reusable method and project-specific interpretation;
 - reference the local Markdown path from the agent or skill;
 - record the research decision in the episode context.
+
+When an agent uses the approved RAG/MCP service, retrieve the narrowest useful
+context, reconcile it with project authority files, and record the query and
+selected material in the episode. Do not create a duplicate local copy merely
+because the material came from RAG/MCP.
 
 Do not add a naked URL, “read this page”, or “follow the linked guide” to an
 agent, skill, requirement, or standard. Existing historical URLs should be
