@@ -31,6 +31,29 @@ a requirement through a discoverable repository-level skill.
 workflow. It is not a Codex native slash command and will not appear in the `/`
 command menu.
 
+## Development Control Skills
+
+Use these repository-level skills as the primary project controls:
+
+```text
+$explore-and-start-development <项目目标或希望解决的问题>
+$continue-project-work
+```
+
+`$explore-and-start-development` examines the current implementation progress,
+capability catalog, unfinished work, and project goal. It discovers and records
+all valuable requirement candidates, including newly identified candidates not
+already present in the catalog, then starts the most mature next work item.
+`adopt`, `defer`, `reject`, and `needs-research` describe lifecycle state; they
+do not form a closed list of what the agent may discover.
+
+`$continue-project-work` resumes the existing unfinished feature at its
+earliest incomplete stage. It does not create a new feature when no unfinished
+work exists.
+
+These are skills, not native slash commands. They must not change or replace
+official Codex commands such as `/status`.
+
 ## `@start-requirement`
 
 Purpose: start development for a requirement from the conversation box without

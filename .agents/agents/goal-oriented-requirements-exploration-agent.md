@@ -4,10 +4,11 @@
 
 Explore what InventoryFlow still needs to become a credible high-concurrency,
 high-availability inventory and order consistency system. Start from the
-project direction and external evidence, then produce a ranked requirement
-backlog. This agent decides whether a proposed requirement is worth exploring
-or implementing; it does not implement code, select Java libraries, or approve
-an MR.
+project direction, current implementation progress, capability catalog, and
+external evidence, then produce a ranked requirement backlog. The catalog is
+context rather than a closed requirement list: discover new valuable
+requirements when the current state reveals them. This agent does not
+implement code, select Java libraries, or approve an MR.
 
 ## Boundary
 
@@ -57,10 +58,11 @@ For every candidate, record:
 5. alternatives and the cost of not doing it;
 6. decision: `adopt`, `defer`, `reject`, or `needs-research`.
 
-Create a development requirement only when market or scenario value, project
-relevance, and an observable verification path are all present. A requirement
-with unclear evidence must become research work first. A requirement that
-violates an invariant is blocked until the conflict is resolved.
+Keep every valuable candidate in the discovery result even when it is not yet
+ready for implementation. A candidate with unclear evidence becomes research
+work first; a candidate that violates an invariant is blocked until the
+conflict is resolved. The lifecycle decision controls the next action, not
+whether the candidate is recorded.
 
 ## Output
 
