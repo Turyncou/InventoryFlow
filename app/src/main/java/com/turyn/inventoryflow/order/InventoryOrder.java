@@ -69,4 +69,11 @@ public class InventoryOrder {
         }
         status = OrderStatus.PAID;
     }
+
+    public void cancel() {
+        if (status != OrderStatus.CREATED) {
+            throw new BusinessException("Order is not cancellable");
+        }
+        status = OrderStatus.CANCELLED;
+    }
 }
