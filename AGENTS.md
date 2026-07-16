@@ -46,6 +46,7 @@ InventoryFlow/
 | --- | --- |
 | Understand the project business direction | `docs/stable/project-direction.md` |
 | Get the project overview quickly | `README.md`, `docs/guide/index.html` |
+| Know the goal used by roadmap exploration | `docs/stable/project-direction.md`, `.agents/skills/common/explore-and-start-development/SKILL.md` |
 | Navigate implemented capabilities and all requirement statuses | `docs/stable/project-capability-catalog.md` |
 | Read local external-method summaries | `docs/standards/local-reference-materials.md`, `docs/references/` |
 | Understand the harness concept for this repo | `docs/harness/overview.md` |
@@ -92,6 +93,7 @@ InventoryFlow/
 | Requirement development command changes | `docs/harness/requirement-development-command.md`, `docs/harness/git-branching-policy.md`, `docs/harness/context-map.md` |
 | RAG/MCP retrieval decisions | `docs/harness/rag-mcp-usage.md`, then the relevant domain or engineering document |
 | Documentation structure changes | `docs/README.md`, `docs/harness/context-map.md`, `docs/harness/harness-evolution.md` |
+| Release documentation synchronization | `README.md`, `docs/guide/index.html`, `docs/harness/git-branching-policy.md` |
 
 ## Authority Order
 

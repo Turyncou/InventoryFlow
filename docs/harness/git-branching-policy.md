@@ -100,6 +100,16 @@ completed feature branches locally and remotely. Before deleting any branch,
 verify its tip is contained in the target branch or document why it is obsolete
 or patch-equivalent to an already merged branch.
 
+## Release Documentation Synchronization
+
+Every release MR must verify that the root `README.md` and
+`docs/guide/index.html` still describe the released capabilities, current
+release baseline, project goal entry point, development commands, and branch
+workflow. Update both files in the same release cycle when the product,
+harness, command surface, or release status changes. Documentation-only
+updates follow the same work -> feature -> release flow and must not be
+silently left on a short-lived branch.
+
 ## Master Protection
 
 Only the user may decide whether `release/*` is merged into `master`.

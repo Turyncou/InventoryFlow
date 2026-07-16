@@ -36,14 +36,16 @@ command menu.
 Use these repository-level skills as the primary project controls:
 
 ```text
-$explore-and-start-development <项目目标或希望解决的问题>
+$explore-and-start-development
 $continue-project-work
 ```
 
-`$explore-and-start-development` examines the current implementation progress,
-capability catalog, unfinished work, and project goal. It discovers and records
-all valuable requirement candidates, including newly identified candidates not
-already present in the catalog, then starts the most mature next work item.
+`$explore-and-start-development` is intentionally parameterless. It reads the
+authoritative project goal from `docs/stable/project-direction.md`, examines
+the current implementation progress, capability catalog, and unfinished work,
+discovers and records all valuable requirement candidates, including newly
+identified candidates not already present in the catalog, then starts the most
+mature next work item.
 `adopt`, `defer`, `reject`, and `needs-research` describe lifecycle state; they
 do not form a closed list of what the agent may discover.
 
@@ -53,6 +55,15 @@ work exists.
 
 These are skills, not native slash commands. They must not change or replace
 official Codex commands such as `/status`.
+
+## Project Goal Updates
+
+The durable goal is maintained in `docs/stable/project-direction.md`. The user
+may edit that file directly. The user may also say in the conversation that
+the project direction should be changed; the agent must identify the intended
+stable-layer edits, apply them through a normal work branch, and report the
+result before exploration uses the new goal. A normal feature request does not
+implicitly change the project direction.
 
 ## `@start-requirement`
 

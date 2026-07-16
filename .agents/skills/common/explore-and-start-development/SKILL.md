@@ -1,27 +1,32 @@
 ---
 name: explore-and-start-development
-description: Use when the user wants InventoryFlow to research what should be built next from a goal, product direction, or broad outcome and then begin the highest-value implementation.
+description: Use without arguments when InventoryFlow should research and start the next valuable requirement from the persisted project direction.
 ---
 
 # Explore And Start Development
 
 Use this as the project-level entry for goal-driven roadmap discovery followed
 by implementation. It is a Codex repository skill, not a native slash command.
+The skill takes no argument. The project goal is read from
+`docs/stable/project-direction.md`, which is the single durable source of
+truth for the direction used by exploration.
 
 ## Required Reads
 
 Read `AGENTS.md`, `docs/plans/development-progress.md`,
 `docs/stable/project-capability-catalog.md`,
+`docs/stable/project-direction.md`,
 `.agents/agents/goal-oriented-requirements-exploration-agent.md`,
 `.agents/skills/common/start-requirement-development/SKILL.md`, and
 `docs/harness/superpower-skill-integration.md`.
 
 ## Workflow
 
-1. Refresh startup context and inspect the current release, active branches,
-   capability catalog, unfinished requirement plans, and current code/tests.
-2. Run the goal-oriented requirements exploration agent with the user's goal
-   and the current project capability catalog. It must inspect what is already
+1. Refresh startup context and read the persisted project direction. Inspect
+   the current release, active branches, capability catalog, unfinished
+   requirement plans, and current code/tests.
+2. Run the goal-oriented requirements exploration agent with the persisted
+   project direction and the current project capability catalog. It must inspect what is already
    implemented, what remains incomplete, and what new valuable capabilities
    follow from that state. It may create new requirement candidates; the
    existing catalog is context, not a closed list.
@@ -43,6 +48,19 @@ Read `AGENTS.md`, `docs/plans/development-progress.md`,
 6. Update the capability catalog when the candidate becomes in-progress and
    again when it is deferred, rejected, or implemented.
 
+## Goal Updates
+
+The user may update the goal in either of two ways:
+
+- edit `docs/stable/project-direction.md` directly and then invoke this skill;
+- state clearly in the conversation that the InventoryFlow project direction
+  should change. The agent must propose the exact durable-document change,
+  apply it on the normal work branch after confirmation, and keep the business
+  scope, reliability goals, and scope boundary coherent.
+
+Do not treat a one-off requirement as a project-goal update. A goal change is a
+durable stable-layer change and must be recorded in the normal release flow.
+
 ## Guardrails
 
 - Do not silently discard a candidate marked `defer` or `needs-research`; keep
@@ -56,5 +74,6 @@ Read `AGENTS.md`, `docs/plans/development-progress.md`,
 
 ## Output
 
-Report the research decision, selected requirement, task number, branches,
-plan file, current stage, and the next verification gate.
+Report the loaded project direction, research decision, selected requirement,
+task number, branches, plan file, current stage, and the next verification
+gate.

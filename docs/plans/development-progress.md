@@ -42,14 +42,15 @@ branches:
 | `TurInv-024` | `rag-mcp-runtime-source` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-025` | `development-control-skills` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-026` | `project-readme-guide` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-027` | `project-goal-explore-command` | in progress |
 
 ## Current Active Feature
 
-- Task number: none
-- Feature branch: none
-- Active work branch: none
-- Scope: roadmap discovery and the next user-selected requirement.
-- Status: `release/0.1.0` is the current baseline; no active feature is selected.
+- Task number: `TurInv-027`
+- Feature branch: `feature/TurInv-027-project-goal-explore-command`
+- Active work branch: `work/TurInv-027-project-goal-explore-command`
+- Scope: persist project goal and make exploration parameterless; synchronize release documentation.
+- Status: harness and contributor-entry updates in progress.
 
 ## Current Work Summary
 
