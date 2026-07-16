@@ -70,7 +70,9 @@ Expected output:
 ## Goal-Oriented Requirements Exploration
 
 Use when the user asks what the project should build next, whether the target
-is complete, or which capabilities and extreme cases are still missing.
+is complete, or which capabilities and extreme cases are still missing. The
+exploration skill reads the durable goal from `docs/stable/project-direction.md`
+and takes no goal argument.
 
 Read:
 

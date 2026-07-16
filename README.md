@@ -37,12 +37,12 @@ episodes/               重要工作过程与自学习记录
 在 Codex 对话中使用项目级技能：
 
 ```text
-$explore-and-start-development <项目目标或希望解决的问题>
+$explore-and-start-development
 $start-requirement-development <已明确的需求>
 $continue-project-work
 ```
 
-探索入口会结合项目目标、已实现能力和需求价值选择下一项工作；继续入口会从上次未完成阶段恢复。官方 `/status` 命令保持不变。
+探索入口会自动读取 [`docs/stable/project-direction.md`](docs/stable/project-direction.md)，结合项目目标、已实现能力和需求价值选择下一项工作；继续入口会从上次未完成阶段恢复。项目目标可直接编辑该文件，也可以在对话中明确要求调整。官方 `/status` 命令保持不变。
 
 ## 分支与验证
 
@@ -60,4 +60,4 @@ app\mvnw.cmd test
 git config core.hooksPath .githooks
 ```
 
-更多分支、审查、文档层次和 harness 规则从 [`AGENTS.md`](AGENTS.md) 开始。可视化阅读入口为 [`docs/guide/index.html`](docs/guide/index.html)。
+每次发布前同步检查 README 与 [`docs/guide/index.html`](docs/guide/index.html)，确保能力、目标、命令和 release 基线一致。更多分支、审查、文档层次和 harness 规则从 [`AGENTS.md`](AGENTS.md) 开始。
