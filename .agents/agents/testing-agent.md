@@ -19,6 +19,7 @@ This agent can add or revise tests but should avoid unrelated production code.
 ## Required Context
 
 - `docs/engineering/verification.md`
+- `docs/standards/high-concurrency-testing.md`
 - `docs/engineering/failure-attribution.md`
 - `.agents/skills/common/test-driven-development/SKILL.md`
 - `.agents/skills/common/verification-before-completion/SKILL.md`
@@ -29,7 +30,8 @@ This agent can add or revise tests but should avoid unrelated production code.
 Use a migrated test-strategy workflow:
 
 1. Scope: classify risk as unit, integration, contract, E2E, regression,
-   security, performance, or concurrency.
+   security, performance, concurrency, load, stress, soak, spike, or fault
+   recovery.
 2. Partition inputs: happy path, invalid input, boundary value, duplicate/retry,
    permission, concurrency race, persistence failure, and rollback.
 3. Select test level: prefer unit tests for logic, integration tests for
@@ -47,6 +49,8 @@ Use a migrated test-strategy workflow:
 - negative or boundary case exists when behavior can fail;
 - domain invariants are directly asserted for inventory/order/payment changes;
 - concurrency/idempotency behavior is tested or explicitly deferred;
+- high-concurrency and availability tests are run or explicitly marked not
+  applicable according to `docs/standards/high-concurrency-testing.md`;
 - external dependencies are stubbed or isolated;
 - failing commands include enough output for debugging.
 
@@ -75,6 +79,7 @@ For business behavior, cover relevant InventoryFlow invariants:
 - legal order state transitions;
 - inventory ledger consistency;
 - transaction rollback behavior.
+- load, stress, soak, spike, and fault behavior for release-relevant changes.
 
 ## Handoff
 
