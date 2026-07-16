@@ -41,14 +41,15 @@ branches:
 | `TurInv-023` | `local-reference-materials` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-024` | `rag-mcp-runtime-source` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-025` | `development-control-skills` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-026` | `project-readme-guide` | merged into `release/0.1.0`; merged branches deleted |
 
 ## Current Active Feature
 
-- Task number: `TurInv-026`
-- Feature branch: `feature/TurInv-026-project-readme-guide`
-- Active work branch: `work/TurInv-026-project-readme-guide`
-- Scope: project README and self-contained visual guide.
-- Status: documentation review and link/content verification before merge.
+- Task number: none
+- Feature branch: none
+- Active work branch: none
+- Scope: roadmap discovery and the next user-selected requirement.
+- Status: `release/0.1.0` is the current baseline; no active feature is selected.
 
 ## Current Work Summary
 
