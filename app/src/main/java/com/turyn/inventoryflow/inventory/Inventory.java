@@ -64,4 +64,14 @@ public class Inventory {
         availableQuantity -= quantity;
         frozenQuantity += quantity;
     }
+
+    public void deductFrozen(long quantity) {
+        if (quantity <= 0) {
+            throw new BusinessException("Deduct quantity must be positive");
+        }
+        if (frozenQuantity < quantity) {
+            throw new BusinessException("Insufficient frozen inventory");
+        }
+        frozenQuantity -= quantity;
+    }
 }

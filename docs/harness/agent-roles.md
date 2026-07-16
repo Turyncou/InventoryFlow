@@ -42,6 +42,13 @@ requirements-analysis-agent
   -> mr-agent
 ```
 
+Parallel role-agent work is allowed only when dependency analysis shows the
+features are independent. Features that share inventory, order state, payment,
+ledger, database schema, or API contracts must be developed serially from the
+latest `release/*` baseline. Within one feature, role agents may work in
+parallel on independent implementation, testing, documentation, and review
+slices, then converge through the same owning `work/*` branch.
+
 Apply `docs/harness/superpower-skill-integration.md` across this flow. Role
 agents define responsibility boundaries; Superpower skills define how to
 execute high-risk steps such as brainstorming, implementation planning, TDD,

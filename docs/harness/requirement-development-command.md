@@ -90,6 +90,19 @@ create a new feature from the current or latest release branch.
 Use `-NoBranch` when only drafting a requirement analysis and not starting
 implementation yet.
 
+## Parallel Development Policy
+
+The model may split one requirement into multiple feature branches only when the
+features have no dependency, shared state mutation, or cross-feature contract
+change. If one feature depends on another feature's data model, API, state
+machine, ledger event, or verification result, develop them serially from the
+latest release baseline.
+
+Inside a single feature, agents may work in parallel on independent slices such
+as service code, API tests, documentation, and review notes, but they must
+merge through the owning `work/*` branch and use the same `TurInv-###` task
+number.
+
 ## Output Files
 
 Generated requirement starts are stored under:
