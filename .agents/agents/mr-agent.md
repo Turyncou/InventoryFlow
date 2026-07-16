@@ -51,7 +51,7 @@ Produce:
 
 - target branch and source branch;
 - MR type;
-- owning `TurInv-###` task number;
+- owning `TurInv-###` or `TurFro-###` task number;
 - MR title and description;
 - changed-file walkthrough and recommended review order;
 - findings ordered by severity;
@@ -74,7 +74,7 @@ Produce:
 - Release bugfix MRs must be `bugfix/* -> release/*`.
 - Feature completion MRs must be `feature/* -> release/*`.
 - Each feature should have one owning `feature/*` branch.
-- Each feature owns one `TurInv-###` task number.
+- Each feature owns one `TurInv-###` or `TurFro-###` task number.
 - Work and bugfix branches must reuse the owning feature task number.
 - At most two work branches may implement one feature; the second work branch
   must use the `-extra` suffix.

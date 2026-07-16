@@ -28,7 +28,9 @@ without conflicting with official `/` commands.
 - Reuses a supplied or similar existing `feature/*` branch when available.
 - Otherwise selects the current or latest `release/*` branch and creates a new
   `feature/<task-id>-<feature-name>`.
-- Allocates the next `TurInv-###` task number only when a new feature needs one.
+- Allocates the next task number only when a new feature needs one. Backend,
+  domain, harness, and shared work use `TurInv-###`; frontend UI work uses
+  `TurFro-###`.
 - Creates or switches to the matching `work/<task-id>-<feature-name>`.
 - Writes a requirement start file under `docs/plans/requirements/`.
 
@@ -46,7 +48,11 @@ feature readiness, not conversation boundaries.
 - `-ReleaseBranch`: optional release branch override. When omitted, the command
   uses the current `release/*`, then the latest existing `release/*`, then
   creates `release/next` from `main` or `master` if no release branch exists.
-- `-TaskId`: optional explicit task number, for example `TurInv-013`.
+- `-TaskId`: optional explicit task number, for example `TurInv-013` or
+  `TurFro-001`.
+- `-TaskPrefix`: optional task prefix override: `auto`, `TurInv`, or `TurFro`.
+  The default `auto` infers `TurFro` for frontend/UI/browser requirements and
+  `TurInv` otherwise.
 - `-ExtraWork`: create or switch to the second allowed work branch using the
   `-extra` suffix.
 - `-NoBranch`: only generate startup context and requirement plan; do not switch
@@ -64,9 +70,9 @@ The task number belongs to the feature. The generated feature branch and work
 branch both use the same task number:
 
 ```text
-feature/TurInv-###-<feature-name>
-work/TurInv-###-<feature-name>
-work/TurInv-###-<feature-name>-extra
+feature/<task-prefix>-###-<feature-name>
+work/<task-prefix>-###-<feature-name>
+work/<task-prefix>-###-<feature-name>-extra
 ```
 
 Use `-ExtraWork` only when a second work branch is genuinely needed. Do not
@@ -100,7 +106,7 @@ latest release baseline.
 
 Inside a single feature, agents may work in parallel on independent slices such
 as service code, API tests, documentation, and review notes, but they must
-merge through the owning `work/*` branch and use the same `TurInv-###` task
+merge through the owning `work/*` branch and use the same task prefix and
 number.
 
 ## Output Files

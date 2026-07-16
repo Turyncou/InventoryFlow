@@ -101,16 +101,16 @@ For now, use one of these patterns:
 - Security: allows `sandbox_mode = "danger-full-access"` only with `approval_policy = "on-request"`, blocks dangerous sandbox bypass flags, and scans changed files for common secret patterns.
 - Branch policy: blocks commits on `master` or `main`; repository changes must
   be committed from `work/*` or `bugfix/*`; feature, work, and bugfix branch
-  names must carry the owning `TurInv-###` task number.
+  names must carry the owning `TurInv-###` or `TurFro-###` task number.
 - Push policy: allows agent pushes only from `work/*`, `bugfix/*`, `feature/*`, or `release/*`; direct pushes to `master` or `main` remain forbidden.
-- Commit message: requires `TurInv-[任务号] <type> "本次改动说明"` plus `原因:`, `改动:`, and `影响:` lines. Allowed types are `feat`, `fix`, `test`, `docs`, `ci`, `build`, `refactor`, `style`, `perf`, and `chore`.
+- Commit message: requires `<TurInv|TurFro>-[任务号] <type> "本次改动说明"` plus `原因:`, `改动:`, and `影响:` lines. Use `TurFro` for frontend features. Allowed types are `feat`, `fix`, `test`, `docs`, `ci`, `build`, `refactor`, `style`, `perf`, and `chore`.
 - Functional: runs the Java syntax/style compile check, then `app\mvnw.cmd test` when `app/` exists; skips with a clear message while the Java app is absent.
 
 ## Workflow Placement
 
 1. Create or switch to a `work/*` branch for feature implementation, or a `bugfix/*` branch for feature bug fixes.
 2. Make changes and run targeted checks locally.
-3. Commit with the required `TurInv-*` message format.
+3. Commit with the required `<TurInv|TurFro>-*` message format.
 4. Push the `work/*` or `bugfix/*` branch and open an MR into the matching `feature/*` branch.
 5. Use review skills or a review agent before promotion to `feature/*` and then `release/*`.
 

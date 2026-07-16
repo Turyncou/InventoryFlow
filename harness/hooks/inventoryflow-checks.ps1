@@ -40,6 +40,7 @@ function Get-ChangedFiles {
 
 function Assert-BranchPolicy {
     param([switch]$ForPush)
+    $taskPattern = "(TurInv|TurFro)-\d+"
     $branch = (git branch --show-current).Trim()
     if (-not $branch) {
         throw "Detached HEAD is not allowed for autonomous work."
@@ -57,21 +58,21 @@ function Assert-BranchPolicy {
         throw "Repository changes must be committed from work/* or bugfix/* branches. Current: $branch"
     }
     if ($branch -match "^feature/") {
-        if ($branch -notmatch "^feature/TurInv-\d+-[a-z0-9][a-z0-9-]*$") {
-            throw "Feature branches must be named feature/TurInv-###-<feature-name>. Current: $branch"
+        if ($branch -notmatch "^feature/$taskPattern-[a-z0-9][a-z0-9-]*$") {
+            throw "Feature branches must be named feature/<TurInv|TurFro>-###-<feature-name>. Current: $branch"
         }
     }
     if ($branch -match "^work/") {
-        if ($branch -notmatch "^work/TurInv-\d+-[a-z0-9][a-z0-9-]*(-extra)?$") {
-            throw "Work branches must be named work/TurInv-###-<feature-name> or work/TurInv-###-<feature-name>-extra. Current: $branch"
+        if ($branch -notmatch "^work/$taskPattern-[a-z0-9][a-z0-9-]*(-extra)?$") {
+            throw "Work branches must be named work/<TurInv|TurFro>-###-<feature-name> or work/<TurInv|TurFro>-###-<feature-name>-extra. Current: $branch"
         }
         if ($branch -match "-v\d+$") {
             throw "Do not use version suffixes for parallel work branches. Use the -extra suffix for the second work branch."
         }
     }
     if ($branch -match "^bugfix/") {
-        if ($branch -notmatch "^bugfix/TurInv-\d+-[a-z0-9][a-z0-9-]*$") {
-            throw "Bugfix branches must reuse the owning feature task number: bugfix/TurInv-###-<feature-name>-<bug-name>. Current: $branch"
+        if ($branch -notmatch "^bugfix/$taskPattern-[a-z0-9][a-z0-9-]*$") {
+            throw "Bugfix branches must reuse the owning feature task number: bugfix/<TurInv|TurFro>-###-<feature-name>-<bug-name>. Current: $branch"
         }
     }
     if ($branch -match "^(work|bugfix)/") {
@@ -93,8 +94,8 @@ function Assert-CommitMessage {
     $message = Get-Content -Raw -Encoding UTF8 -LiteralPath $Path
     $lines = @($message -split "\r?\n")
     $allowedTypes = "feat|fix|test|docs|ci|build|refactor|style|perf|chore"
-    if ($lines.Count -lt 1 -or $lines[0] -notmatch "^TurInv-\d+\s+($allowedTypes)\s+`".+`"$") {
-        throw 'Commit subject must match: TurInv-[task-number] <type> "change summary"'
+    if ($lines.Count -lt 1 -or $lines[0] -notmatch "^(TurInv|TurFro)-\d+\s+($allowedTypes)\s+`".+`"$") {
+        throw 'Commit subject must match: <TurInv|TurFro>-[task-number] <type> "change summary"'
     }
     $reasonLabel = "$([char]0x539f)$([char]0x56e0):"
     $changeLabel = "$([char]0x6539)$([char]0x52a8):"

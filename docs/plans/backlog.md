@@ -12,3 +12,7 @@ Record accepted but unscheduled work here after requirements are analyzed.
   flows.
 - Add production-equivalent database verification for lock/isolation behavior;
   H2-only tests are not enough for production-grade concurrency claims.
+- Create the actual frontend application package for InventoryFlow operator
+  workflows.
+- Add frontend verification tooling: build/typecheck, Playwright browser tests,
+  axe accessibility checks, and screenshot or visual-regression evidence.

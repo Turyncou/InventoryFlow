@@ -6,7 +6,7 @@ Do not treat `AGENTS.md` as the full project rulebook. If you need details, foll
 
 ## Project Identity
 
-InventoryFlow is a Java backend inventory and order consistency system for
+InventoryFlow is a Java full-stack inventory and order consistency system for
 realistic business scenarios. It manages product inventory, order creation,
 payment confirmation, order cancellation, and inventory ledger tracking.
 
@@ -22,6 +22,7 @@ The harness is not a generic platform detached from the project. It is the opera
 InventoryFlow/
   AGENTS.md                    # Agent navigation map
   app/                         # Java Spring Boot application
+  frontend/                    # Future browser UI package when introduced
   docs/
     README.md                  # Documentation layer policy
     stable/                    # Stable architecture, module boundaries, data flow
@@ -49,6 +50,7 @@ InventoryFlow/
 | Resume development progress | `docs/plans/development-progress.md`, then `docs/plans/current-iteration.md` |
 | Check current iteration or backlog | `docs/plans/current-iteration.md`, `docs/plans/backlog.md` |
 | Understand role-agent workflow | `docs/harness/agent-roles.md`, `.agents/agents/README.md` |
+| Implement frontend behavior | `.agents/agents/frontend-development-agent.md`, `.agents/agents/ui-acceptance-agent.md`, `docs/engineering/verification.md` |
 | Apply Superpower skills in workflow | `docs/harness/superpower-skill-integration.md` |
 | Run feature-completion self-learning | `docs/harness/self-learning.md`, `.agents/agents/harness-learning-agent.md` |
 | Decide which context files to read for a task | `docs/harness/context-map.md` |
@@ -79,6 +81,7 @@ InventoryFlow/
 | --- | --- |
 | Requirements or product behavior | `docs/stable/project-direction.md`, `docs/domain/domain-rules.md`, `docs/domain/invariants.md`, `docs/harness/context-map.md` |
 | Java implementation | `docs/stable/project-direction.md`, `docs/domain/invariants.md`, `docs/domain/state-machine.md`, `docs/engineering/technical-guidelines.md`, `docs/engineering/verification.md` |
+| Frontend implementation | `.agents/agents/frontend-development-agent.md`, `.agents/agents/ui-acceptance-agent.md`, `docs/stable/project-direction.md`, `docs/domain/domain-rules.md`, `docs/engineering/verification.md` |
 | Test failure or wrong behavior | `docs/engineering/failure-attribution.md`, `docs/domain/invariants.md`, `docs/engineering/verification.md` |
 | Harness workflow or prompt changes | `docs/harness/overview.md`, `docs/harness/context-map.md`, `docs/harness/episode-format.md` |
 | Startup context or project tool inventory changes | `docs/harness/startup-context.md`, `docs/standards/project-tool-inventory.md`, `docs/harness/context-map.md` |

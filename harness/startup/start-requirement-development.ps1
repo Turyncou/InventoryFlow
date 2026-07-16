@@ -4,6 +4,8 @@ param(
     [string]$FeatureBranch = "",
     [string]$ReleaseBranch = "",
     [string]$TaskId = "",
+    [ValidateSet("auto", "TurInv", "TurFro")]
+    [string]$TaskPrefix = "auto",
     [switch]$ExtraWork,
     [switch]$NoBranch,
     [switch]$AllowDirty
@@ -37,18 +39,39 @@ function Get-Slug {
     return $slug
 }
 
+function Get-TaskPrefixFromText {
+    param([string]$Value)
+
+    if ($Value -match "(?i)(frontend|front-end|ui|ux|browser|page|screen|component|react|vue|angular|playwright|storybook|页面|前端|界面|组件|浏览器|可视化|操作台)") {
+        return "TurFro"
+    }
+    return "TurInv"
+}
+
+function Get-TaskPrefix {
+    if (-not [string]::IsNullOrWhiteSpace($TaskId) -and $TaskId -match "^(TurInv|TurFro)-\d+$") {
+        return $Matches[1]
+    }
+    if ($TaskPrefix -ne "auto") {
+        return $TaskPrefix
+    }
+    return Get-TaskPrefixFromText "$Requirement $FeatureName"
+}
+
 function Get-NextTaskId {
+    param([string]$Prefix)
+
     $subjects = & git log --all --pretty=format:%s 2>$null
     $max = 0
     foreach ($subject in $subjects) {
-        if ($subject -match "TurInv-(\d+)") {
+        if ($subject -match "$Prefix-(\d+)") {
             $value = [int]$Matches[1]
             if ($value -gt $max) {
                 $max = $value
             }
         }
     }
-    return "TurInv-{0:D3}" -f ($max + 1)
+    return "$Prefix-{0:D3}" -f ($max + 1)
 }
 
 function Test-BranchExists {
@@ -104,14 +127,14 @@ function Get-FeatureSlugFromBranch {
     param([string]$Branch)
 
     $name = (Remove-OriginPrefix $Branch) -replace "^feature/", ""
-    return ($name -replace "^TurInv-\d+-", "")
+    return ($name -replace "^(TurInv|TurFro)-\d+-", "")
 }
 
 function Get-TaskIdFromBranch {
     param([string]$Branch)
 
-    if ($Branch -match "TurInv-(\d+)") {
-        return "TurInv-$($Matches[1])"
+    if ($Branch -match "(TurInv|TurFro)-(\d+)") {
+        return "$($Matches[1])-$($Matches[2])"
     }
     return ""
 }
@@ -231,6 +254,7 @@ $initialBranch = (& git branch --show-current).Trim()
 $resolvedExistingFeature = ""
 $resolvedReleaseBranch = $ReleaseBranch
 $resolutionReason = ""
+$resolvedTaskPrefix = Get-TaskPrefix
 
 if (-not [string]::IsNullOrWhiteSpace($FeatureBranch)) {
     $resolvedExistingFeature = Remove-OriginPrefix $FeatureBranch
@@ -257,12 +281,12 @@ if (-not [string]::IsNullOrWhiteSpace($resolvedExistingFeature)) {
         $TaskId = Find-TaskIdForFeatureSlug $slug
     }
     if ([string]::IsNullOrWhiteSpace($TaskId)) {
-        $TaskId = Get-NextTaskId
+        $TaskId = Get-NextTaskId $resolvedTaskPrefix
     }
 }
 else {
     if ([string]::IsNullOrWhiteSpace($TaskId)) {
-        $TaskId = Get-NextTaskId
+        $TaskId = Get-NextTaskId $resolvedTaskPrefix
     }
     if ([string]::IsNullOrWhiteSpace($FeatureName)) {
         $FeatureName = $Requirement
@@ -311,6 +335,13 @@ if (-not (Test-Path -LiteralPath $planDirectory)) {
 $planPath = Join-Path $planDirectory "$TaskId-$slug.md"
 $now = Get-Date -Format o
 $currentBranch = (& git branch --show-current).Trim()
+$frontendRequiredReading = ""
+if ($TaskId -match "^TurFro-") {
+    $frontendRequiredReading = @"
+- .agents/agents/frontend-development-agent.md
+- .agents/agents/ui-acceptance-agent.md
+"@
+}
 
 $content = @"
 # Requirement Development Start
@@ -336,6 +367,7 @@ $Requirement
 - Reused feature branch: $resolvedExistingFeature
 - Release branch: $resolvedReleaseBranch
 - Extra work branch: $ExtraWork
+- Task prefix: $resolvedTaskPrefix
 
 ## Startup Context
 
@@ -351,6 +383,7 @@ $Requirement
 - docs/domain/state-machine.md
 - docs/engineering/technical-guidelines.md
 - docs/engineering/verification.md
+$frontendRequiredReading
 
 ## Next Steps
 
