@@ -4,6 +4,11 @@
   tree warnings.
 - `Select-String` confirmed the MR policy and MR agent definition include the
   mandatory standards and CI gate language.
+- `git merge-base --is-ancestor work/TurInv-013-minimum-runnable-framework
+  release/0.1.0`: passed before cleanup.
+- `git merge-base --is-ancestor origin/work/TurInv-013-minimum-runnable-framework
+  origin/release/0.1.0`: passed before cleanup.
+- Deleted merged TurInv-013 development branch locally and remotely.
 
 No Java tests were run because this task only changes harness documentation and
 agent review policy.

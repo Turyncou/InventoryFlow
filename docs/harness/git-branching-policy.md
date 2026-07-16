@@ -89,6 +89,13 @@ Use the project MR review skill or review agent before merging. The MR must pass
 
 After the feature is complete, run another code review and functional verification before opening a release MR from `feature/*` into the matching `release/*` branch.
 
+After a feature branch has fully implemented its feature and has been merged
+into the matching `release/*` branch, delete its merged `work/*` and `bugfix/*`
+branches locally and remotely to prevent branch growth. Before deleting a
+development branch, verify that its tip is already contained in the owning
+`feature/*` branch or the target `release/*` branch. Do not delete branches with
+unmerged commits.
+
 ## Master Protection
 
 Only the user may decide whether `release/*` is merged into `master`.
@@ -106,6 +113,8 @@ Agents must not:
   approval.
 - Merge `release/*` into `master`.
 - Bypass MR review by force-pushing or direct-merging protected branches.
+- Keep merged `work/*` or `bugfix/*` branches after their feature has been
+  released unless the user explicitly asks to preserve one for investigation.
 
 ## Commit Task Numbers
 

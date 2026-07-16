@@ -60,6 +60,7 @@ Produce:
 - maintainability/readability assessment for development MRs;
 - release impact assessment for release MRs;
 - known risks;
+- branch cleanup recommendation for completed features;
 - review focus areas;
 - merge recommendation.
 
@@ -74,6 +75,9 @@ Produce:
 - At most two work branches may implement one feature; the second work branch
   must use the `-extra` suffix.
 - Only the user decides whether `release/*` merges to `main` or `master`.
+- After a feature is merged to `release/*`, verify merged `work/*` and
+  `bugfix/*` branches are contained in `feature/*` or `release/*`, then
+  recommend deleting them locally and remotely.
 - Do not hide failed checks in the MR description.
 - Do not approve an MR with Java, build, CI, hook, or verification changes when
   standards and CI gate evidence is missing. Missing evidence is a blocker for

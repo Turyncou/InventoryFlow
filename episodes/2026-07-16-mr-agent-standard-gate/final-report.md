@@ -12,6 +12,7 @@ harness context map.
 ## Files Changed
 
 - `docs/harness/mr-review-policy.md`
+- `docs/harness/git-branching-policy.md`
 - `.agents/agents/mr-agent.md`
 - `episodes/2026-07-16-mr-agent-standard-gate/*`
 
@@ -20,6 +21,8 @@ harness context map.
 - `git diff --check`: passed.
 - Text scan confirmed the mandatory standards and CI gate appears in both the
   MR policy and MR agent definition.
+- Verified TurInv-013 `work/*` was contained in `release/0.1.0` and
+  `origin/release/0.1.0`, then deleted the local and remote work branch.
 
 ## Failure Attribution
 
