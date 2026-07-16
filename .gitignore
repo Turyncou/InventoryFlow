@@ -25,7 +25,7 @@ replay_pid*
 
 # IDE and local agent/runtime state
 .idea/
-.codex/
+.codex/cache/
 
 # Build output
 target/

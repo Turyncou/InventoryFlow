@@ -7,6 +7,7 @@ $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $mavenVersion = "3.9.11"
+$mavenSha512 = "03e2d65d4483a3396980629f260e25cac0d8b6f7f2791e4dc20bc83f9514db8d0f05b0479e699a5f34679250c49c8e52e961262ded468a20de0be254d8207076"
 $cacheRoot = Join-Path $repoRoot ".mvn-cache"
 $mavenHome = Join-Path $cacheRoot "apache-maven-$mavenVersion"
 $mavenBin = Join-Path $mavenHome "bin\mvn.cmd"
@@ -31,6 +32,12 @@ if (-not (Test-Path $mavenBin)) {
     if (-not (Test-Path $zipPath)) {
         Write-Host "[InventoryFlow Maven] Downloading Apache Maven $mavenVersion"
         Invoke-WebRequest -Uri $url -OutFile $zipPath
+    }
+
+    $actualSha512 = (Get-FileHash -Path $zipPath -Algorithm SHA512).Hash.ToLowerInvariant()
+    if ($actualSha512 -ne $mavenSha512) {
+        Remove-Item -Path $zipPath -Force
+        throw "Apache Maven $mavenVersion archive checksum mismatch. Deleted $zipPath."
     }
 
     Write-Host "[InventoryFlow Maven] Extracting Apache Maven $mavenVersion"
