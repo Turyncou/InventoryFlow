@@ -74,4 +74,15 @@ public class Inventory {
         }
         frozenQuantity -= quantity;
     }
+
+    public void releaseFrozen(long quantity) {
+        if (quantity <= 0) {
+            throw new BusinessException("Release quantity must be positive");
+        }
+        if (frozenQuantity < quantity) {
+            throw new BusinessException("Insufficient frozen inventory");
+        }
+        frozenQuantity -= quantity;
+        availableQuantity += quantity;
+    }
 }
