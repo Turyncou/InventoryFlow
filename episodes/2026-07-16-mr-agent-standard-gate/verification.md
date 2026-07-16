@@ -9,6 +9,10 @@
 - `git merge-base --is-ancestor origin/work/TurInv-013-minimum-runnable-framework
   origin/release/0.1.0`: passed before cleanup.
 - Deleted merged TurInv-013 development branch locally and remotely.
+- Commit-message hook accepted a valid typed subject:
+  `TurInv-014 docs "完善分支与提交规范"`.
+- Commit-message hook rejected an untyped subject:
+  `TurInv-014 "缺少类型"`.
 
 No Java tests were run because this task only changes harness documentation and
 agent review policy.

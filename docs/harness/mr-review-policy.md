@@ -66,20 +66,40 @@ Required checks:
 - security, error handling, logging, and data access risks;
 - no unrelated refactor or branch-policy bypass.
 
-### Feature Bugfix MR: `bugfix/* -> feature/*`
+The MR must not be approved unless the source `work/*` branch implements a
+complete, reviewable feature slice with tests and acceptance evidence for that
+slice. After approval and merge, the merged `work/*` branch must be deleted
+locally and remotely.
 
-Use this for fixing bugs found before the feature is released. The review
-focuses on root cause and regression safety.
+### Test MR: `test/* -> feature/*`
+
+Use this for feature-stage test automation, functional acceptance, or UI
+acceptance work. The review focuses on whether the test branch proves the
+feature is ready for release.
+
+Required checks:
+
+- tests or acceptance checks map to the feature acceptance criteria;
+- negative, regression, and edge cases are meaningful for the changed behavior;
+- UI acceptance includes evidence only when UI behavior changed;
+- no production behavior is changed unless explicitly part of the test harness;
+- branch cleanup is planned after merge.
+
+### Release Bugfix MR: `bugfix/* -> release/*`
+
+Use this for fixing bugs found after the feature has entered release. The
+review focuses on root cause and regression safety.
 
 Required checks:
 
 - bugfix branch uses the same `TurInv-###` task number as the target feature
   branch;
 - bug is reproduced or clearly attributed;
-- fix is minimal and inside the feature boundary;
+- fix is minimal and inside the release boundary;
 - regression test or explicit verification evidence exists;
 - no new feature scope is introduced;
-- affected acceptance criteria are rechecked.
+- affected acceptance criteria are rechecked;
+- the merged `bugfix/*` branch is deleted locally and remotely after merge.
 
 ### Release MR: `feature/* -> release/*`
 
@@ -91,6 +111,8 @@ Required checks:
 - feature scope is complete and matches the owning `feature/*` branch;
 - feature branch task number represents exactly this feature;
 - all development and bugfix MRs for the feature have passed review;
+- feature-stage test, functional acceptance, and UI acceptance when applicable
+  have passed after the final `work/* -> feature/*` merge;
 - mandatory standards and CI gate evidence from the development MRs is present
   and still applies to the release diff;
 - functional acceptance, UI acceptance when applicable, and self-learning

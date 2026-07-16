@@ -37,7 +37,9 @@ the MR type-specific review policy.
 Classify the MR before reviewing:
 
 - `work/* -> feature/*`: development MR; review the feature code and tests.
-- `bugfix/* -> feature/*`: feature bugfix MR; review root cause, regression
+- `test/* -> feature/*`: feature test or acceptance MR; review whether the
+  evidence proves the feature is ready for release.
+- `bugfix/* -> release/*`: release bugfix MR; review root cause, regression
   safety, and scope control.
 - `feature/* -> release/*`: release MR; review the feature's impact on the
   release version.
@@ -67,7 +69,9 @@ Produce:
 ## Guardrails
 
 - Never target `main` or `master` directly from a development branch.
-- Development MRs must be `work/* -> feature/*` or `bugfix/* -> feature/*`.
+- Development MRs must be `work/* -> feature/*`.
+- Test and acceptance MRs must be `test/* -> feature/*`.
+- Release bugfix MRs must be `bugfix/* -> release/*`.
 - Feature completion MRs must be `feature/* -> release/*`.
 - Each feature should have one owning `feature/*` branch.
 - Each feature owns one `TurInv-###` task number.
@@ -75,9 +79,9 @@ Produce:
 - At most two work branches may implement one feature; the second work branch
   must use the `-extra` suffix.
 - Only the user decides whether `release/*` merges to `main` or `master`.
-- After a feature is merged to `release/*`, verify merged `work/*` and
-  `bugfix/*` branches are contained in `feature/*` or `release/*`, then
-  recommend deleting them locally and remotely.
+- After a development, test, bugfix, or feature branch is merged to its target,
+  verify the branch tip is contained in the target and recommend deleting the
+  merged branch locally and remotely.
 - Do not hide failed checks in the MR description.
 - Do not approve an MR with Java, build, CI, hook, or verification changes when
   standards and CI gate evidence is missing. Missing evidence is a blocker for
