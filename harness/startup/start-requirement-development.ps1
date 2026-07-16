@@ -335,6 +335,12 @@ if (-not (Test-Path -LiteralPath $planDirectory)) {
 $planPath = Join-Path $planDirectory "$TaskId-$slug.md"
 $now = Get-Date -Format o
 $currentBranch = (& git branch --show-current).Trim()
+$featureBranchDisplay = $FeatureBranch
+if ([string]::IsNullOrWhiteSpace($featureBranchDisplay)) { $featureBranchDisplay = "(none)" }
+$resolvedExistingFeatureDisplay = $resolvedExistingFeature
+if ([string]::IsNullOrWhiteSpace($resolvedExistingFeatureDisplay)) { $resolvedExistingFeatureDisplay = "(none)" }
+$resolvedReleaseBranchDisplay = $resolvedReleaseBranch
+if ([string]::IsNullOrWhiteSpace($resolvedReleaseBranchDisplay)) { $resolvedReleaseBranchDisplay = "(none)" }
 $frontendRequiredReading = ""
 if ($TaskId -match "^TurFro-") {
     $frontendRequiredReading = @"
@@ -363,9 +369,9 @@ $Requirement
 
 - Resolution reason: $resolutionReason
 - Feature hint: $FeatureName
-- Supplied feature branch: $FeatureBranch
-- Reused feature branch: $resolvedExistingFeature
-- Release branch: $resolvedReleaseBranch
+- Supplied feature branch: $featureBranchDisplay
+- Reused feature branch: $resolvedExistingFeatureDisplay
+- Release branch: $resolvedReleaseBranchDisplay
 - Extra work branch: $ExtraWork
 - Task prefix: $resolvedTaskPrefix
 
