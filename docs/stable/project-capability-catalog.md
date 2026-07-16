@@ -44,6 +44,7 @@ understand the project's current capability shape before choosing work.
 | Harness | Resume unfinished project work entry | implemented | `.agents/skills/common/continue-project-work/SKILL.md`; TurInv-025 |
 | Harness | InventoryFlow self-learning workflow | implemented | `docs/harness/self-learning.md`; `.agents/agents/harness-learning-agent.md` |
 | Scope | Current project commercial revenue and ROI analysis | rejected | Experimental project boundary; not a product requirement |
+| Documentation | Project README and visual guide | implemented | `README.md`; `docs/guide/index.html`; TurInv-026 |
 
 ## Maintenance Contract
 

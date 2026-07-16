@@ -1,0 +1,63 @@
+# InventoryFlow
+
+InventoryFlow 是一个面向真实业务场景的库存订单一致性系统，用于管理商品库存、订单创建、支付确认、订单取消和库存流水追踪。
+
+项目重点验证高并发、高可用场景下的业务正确性：防止库存超卖、重复扣减、订单状态不一致和支付回调重复生效，并通过完整的库存流水支持排障、审计和恢复。
+
+## 当前能力
+
+- 商品与库存基础管理
+- 创建订单时原子冻结库存
+- 支付确认幂等扣减库存
+- 取消订单并释放库存
+- 库存流水可追溯
+- 高并发、高可用测试与验证规范
+- 项目级 Codex harness：启动上下文、角色 agent、技能、hooks、MR 和自学习流程
+
+完整的功能导航保存在 [`docs/stable/project-capability-catalog.md`](docs/stable/project-capability-catalog.md)，当前交接状态见 [`docs/plans/development-progress.md`](docs/plans/development-progress.md)。
+
+## 仓库结构
+
+```text
+app/                    Spring Boot Java 应用与测试
+docs/stable/            架构、边界、数据流和功能导航
+docs/standards/         Java、测试、CI、审查与工作规范
+docs/design/            功能设计、进度、验收和发布记录
+docs/plans/             当前迭代、待办和需求分析
+docs/guide/             可视化项目引导页
+.agents/agents/         需求、开发、测试、验收和 MR 角色
+.agents/skills/         项目级技能与领域技能
+.codex/                 项目级配置、规则和 hooks
+.githooks/              Git 提交与推送门禁
+episodes/               重要工作过程与自学习记录
+```
+
+## 开发入口
+
+在 Codex 对话中使用项目级技能：
+
+```text
+$explore-and-start-development <项目目标或希望解决的问题>
+$start-requirement-development <已明确的需求>
+$continue-project-work
+```
+
+探索入口会结合项目目标、已实现能力和需求价值选择下一项工作；继续入口会从上次未完成阶段恢复。官方 `/status` 命令保持不变。
+
+## 分支与验证
+
+功能流程为 `release/* -> feature/<任务号> -> work/<任务号>`。开发、测试和验收完成后，work 合入 feature，feature 再合入 release；已合入分支应删除。禁止 agent 向 `main` 或 `master` 推送。
+
+在 `app/` 中运行 Maven 测试：
+
+```powershell
+app\mvnw.cmd test
+```
+
+提交前启用项目 hooks：
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+更多分支、审查、文档层次和 harness 规则从 [`AGENTS.md`](AGENTS.md) 开始。可视化阅读入口为 [`docs/guide/index.html`](docs/guide/index.html)。
