@@ -44,10 +44,11 @@ InventoryFlow/
 | Need | Read |
 | --- | --- |
 | Understand the project business direction | `docs/stable/project-direction.md` |
+| Navigate implemented capabilities and all requirement statuses | `docs/stable/project-capability-catalog.md` |
 | Understand the harness concept for this repo | `docs/harness/overview.md` |
 | Understand documentation layers | `docs/README.md` |
 | Check stable architecture and boundaries | `docs/stable/project-direction.md`, `docs/stable/system-architecture.md`, `docs/stable/module-boundaries.md`, `docs/stable/data-flow.md` |
-| Resume development progress | `docs/plans/development-progress.md`, then `docs/plans/current-iteration.md` |
+| Resume development progress | `docs/plans/development-progress.md`, then `docs/stable/project-capability-catalog.md`, then `docs/plans/current-iteration.md` |
 | Check current iteration or backlog | `docs/plans/current-iteration.md`, `docs/plans/backlog.md` |
 | Understand role-agent workflow | `docs/harness/agent-roles.md`, `.agents/agents/README.md` |
 | Implement frontend behavior | `.agents/agents/frontend-development-agent.md`, `.agents/agents/ui-acceptance-agent.md`, `docs/engineering/verification.md` |
