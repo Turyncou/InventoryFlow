@@ -9,7 +9,8 @@
 
 ## Active Feature Branch
 
-- `feature/TurInv-025-development-control-skills`
+- No active feature branch; select the next adopted requirement from
+  `docs/stable/project-capability-catalog.md`.
 
 ## Notes
 

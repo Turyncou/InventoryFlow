@@ -40,16 +40,15 @@ branches:
 | `TurInv-022` | `project-capability-catalog` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-023` | `local-reference-materials` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-024` | `rag-mcp-runtime-source` | merged into `release/0.1.0`; merged branches deleted |
-| `TurInv-025` | `development-control-skills` | project-level explore and continue entries in progress |
+| `TurInv-025` | `development-control-skills` | merged into `release/0.1.0`; merged branches deleted |
 
 ## Current Active Feature
 
-- Task number: `TurInv-025`
-- Feature branch: `feature/TurInv-025-development-control-skills`
-- Active work branch: `work/TurInv-025-development-control-skills`
-- Scope: project-level skills for goal-driven exploration/start and unfinished
-  work continuation.
-- Status: development-control skills in progress.
+- Task number: none
+- Feature branch: none
+- Active work branch: none
+- Scope: roadmap discovery and the next user-selected requirement.
+- Status: `release/0.1.0` is the current baseline; no active feature is selected.
 
 ## Current Work Summary
 
@@ -86,5 +85,6 @@ branches:
 
 ## Handoff Notes
 
-- Finish TurInv-025 development-control skill verification, commit, push, and MR flow.
+- Select the next adopted item from `docs/stable/project-capability-catalog.md`
+  before starting a new feature branch.
 - Use `docs/harness/git-branching-policy.md` for branch and task-number rules.
