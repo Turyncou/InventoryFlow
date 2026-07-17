@@ -34,8 +34,9 @@ understand the project's current capability shape before choosing work.
 | Reliability | Timeout, retry, degradation, health, and recovery contracts | candidate | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-04) |
 | Operations | Inventory and ledger reconciliation/repair | needs-research | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-03) |
 | Security | Authorization, sensitive-data, and audit verification | candidate | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-06) |
-| Frontend | Frontend role and UI acceptance workflow | in-progress | `docs/plans/current-iteration.md`; `TurFro-001` |
-| Frontend | Operator UI and browser acceptance suite | needs-research | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-05) |
+| Frontend | Frontend role and UI acceptance workflow | implemented | `.agents/agents/frontend-development-agent.md`; TurFro-001 |
+| Frontend | React/Vite operator inventory console foundation | in-progress | `docs/design/TurFro-002-inventory-operations-console.md`; `frontend/` |
+| Frontend | Browser acceptance automation with Playwright and axe | candidate | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-05) |
 | Harness | Startup context and project tool inventory | implemented | `docs/harness/startup-context.md`; release `0.1.0` |
 | Harness | Requirement-start skill and branch automation | implemented | `docs/harness/requirement-development-command.md`; release `0.1.0` |
 | Harness | Hooks, branch/MR gates, and visible verification summaries | implemented | `docs/harness/hooks.md`; TurInv-020 |

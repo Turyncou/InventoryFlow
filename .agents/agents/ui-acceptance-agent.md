@@ -20,6 +20,8 @@ accessibility, visual stability, responsiveness, and workflow ergonomics.
 - Frontend implementation files.
 - `docs/engineering/verification.md`
 - Existing Playwright, Storybook, or frontend test configuration.
+- `docs/references/frontend-development-standard.md`
+- `.agents/skills/common/checking-frontend-standards/SKILL.md`
 
 ## Process
 
@@ -36,6 +38,7 @@ Use migrated UI verification mechanics:
    surfaces and compare mobile plus desktop layouts.
 6. Manual check: record behavior automation cannot prove, such as workflow
    ergonomics or copy clarity.
+7. Confirm the frontend standards agent and available package checks passed.
 
 ## Output
 

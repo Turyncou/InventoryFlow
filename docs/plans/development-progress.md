@@ -43,15 +43,16 @@ branches:
 | `TurInv-025` | `development-control-skills` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-026` | `project-readme-guide` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-027` | `project-goal-explore-command` | merged into `release/0.1.0`; merged branches deleted |
-| `TurInv-028` | `requirement-command-unicode` | in progress |
+| `TurInv-028` | `requirement-command-unicode` | merged into `release/0.1.0`; merged branches deleted |
+| `TurFro-002` | `inventory-operations-console` | in progress |
 
 ## Current Active Feature
 
-- Task number: `TurInv-028`
-- Feature branch: release bugfix branch `bugfix/TurInv-028-requirement-command-unicode`
-- Active work branch: none
-- Scope: fix Windows PowerShell frontend requirement detection.
-- Status: bugfix verification before release merge.
+- Task number: `TurFro-002`
+- Feature branch: `feature/TurFro-002-inventory-operations-console`
+- Active work branch: `work/TurFro-002-inventory-operations-console`
+- Scope: React + TypeScript + Vite frontend foundation and inventory operations console.
+- Status: implementation and UI acceptance in progress.
 
 ## Current Work Summary
 
@@ -68,8 +69,8 @@ branches:
 
 - Add concrete load/stress tooling such as k6, JMeter, Gatling, or wrk when a
   future requirement asks for executable high-concurrency tests.
-- Add the actual frontend application package and UI test runner when the first
-  browser-facing feature is implemented.
+- Add Playwright and axe browser acceptance tooling when the frontend reaches
+  the shared test-harness setup stage.
 - Use multi-agent parallel development inside a feature when slices are
   independent; use serial feature development when feature dependencies exist.
 
