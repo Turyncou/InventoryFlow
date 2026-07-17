@@ -50,6 +50,7 @@ InventoryFlow/
 | Navigate implemented capabilities and all requirement statuses | `docs/stable/project-capability-catalog.md` |
 | Read local external-method summaries | `docs/standards/local-reference-materials.md`, `docs/references/` |
 | Verify production database locking | `docs/references/testcontainers-production-db-reference.md`, `docs/design/TurInv-031-production-db-lock-isolation-verification.md` |
+| Run server load and stress baselines | `docs/design/TurInv-032-server-api-load-stress-testing.md`, `harness/testing/run-server-load-test.ps1` |
 | Understand the harness concept for this repo | `docs/harness/overview.md` |
 | Understand documentation layers | `docs/README.md` |
 | Check stable architecture and boundaries | `docs/stable/project-direction.md`, `docs/stable/system-architecture.md`, `docs/stable/module-boundaries.md`, `docs/stable/data-flow.md` |
