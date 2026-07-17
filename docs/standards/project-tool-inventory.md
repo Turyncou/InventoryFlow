@@ -66,6 +66,10 @@ yet. When a frontend package is added, update this inventory with:
 
 ## Maintenance Rule
 
+The `grafana/k6` Docker image provides the repository-owned smoke, load, and
+stress API workload runner under `harness/testing/`; no host k6 installation is
+required.
+
 Update this file when a durable project tool, script, agent, skill, or command
 changes. Do not record per-machine paths, timestamps, temporary logs, or
 one-off command output here.

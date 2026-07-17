@@ -22,8 +22,8 @@ editing.
   through `TurInv-018`, high-concurrency testing standards through
   `TurInv-019`, Stop Hook summary repair through `TurInv-020`, and the
   React/Vite frontend foundation through `TurFro-002`, and PowerShell argument
-  safety capability through `TurInv-029`, and capability-pool review through
-  `TurInv-030`.
+  safety capability through `TurInv-029`, capability-pool review through
+  `TurInv-030`, and production database verification through `TurInv-031`.
 
 ## Active Feature Set
 
@@ -50,17 +50,16 @@ branches:
 | `TurFro-002` | `inventory-operations-console` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-029` | `powershell-command-safety` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-030` | `capability-pool-review` | merged into `release/0.1.0`; merged branches deleted |
-| `TurInv-031` | `production-db-lock-isolation-verification` | in progress |
+| `TurInv-031` | `production-db-lock-isolation-verification` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-032` | `server-api-load-stress-testing` | in progress |
 
 ## Current Active Feature
 
-- Task number: `TurInv-031`
-- Feature branch: `feature/TurInv-031-production-db-lock-isolation-verification`
-- Active work branch: `work/TurInv-031-production-db-lock-isolation-verification`
-- Scope: PostgreSQL Testcontainers verification of locking and concurrent order
-  reservation.
-- Status: implementation, database integration verification, functional
-  acceptance, and self-learning complete; development MR review ready.
+- Task number: `TurInv-032`
+- Feature branch: `feature/TurInv-032-server-api-load-stress-testing`
+- Active work branch: `work/TurInv-032-server-api-load-stress-testing`
+- Scope: k6 smoke, load, and stress workloads for existing server APIs.
+- Status: requirement analysis and implementation in progress.
 
 ## Current Work Summary
 
