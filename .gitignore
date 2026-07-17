@@ -32,3 +32,5 @@ app/target/
 
 # Local Maven runner cache
 .mvn-cache/
+frontend/node_modules/
+frontend/dist/

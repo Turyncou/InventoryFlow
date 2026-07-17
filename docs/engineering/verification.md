@@ -61,6 +61,11 @@ Frontend features use `TurFro-###` task numbers and must run through
 `.agents/agents/frontend-development-agent.md` plus
 `.agents/agents/ui-acceptance-agent.md`.
 
+Every frontend change must also run
+`harness/hooks/frontend-standards-agent.ps1`, which applies the summarized
+standard from `docs/references/frontend-development-standard.md` and runs
+available `npm` lint, typecheck, test, and build scripts.
+
 When a change affects browser UI, frontend routes, components, API clients,
 styles, accessibility, or visual behavior, include the applicable checks:
 

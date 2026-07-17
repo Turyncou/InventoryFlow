@@ -22,7 +22,7 @@ The harness is not a generic platform detached from the project. It is the opera
 InventoryFlow/
   AGENTS.md                    # Agent navigation map
   app/                         # Java Spring Boot application
-  frontend/                    # Future browser UI package when introduced
+  frontend/                    # React + TypeScript + Vite browser application
   docs/
     README.md                  # Documentation layer policy
     guide/                     # Local README companion and visual project guide

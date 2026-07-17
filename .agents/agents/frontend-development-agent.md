@@ -9,6 +9,10 @@ quality, and responsive layout for frontend work.
 Use `TurFro-###` task numbers for frontend features. Backend or shared business
 logic features continue to use `TurInv-###`.
 
+Every frontend change must apply `.agents/skills/common/checking-frontend-standards`
+and the summarized standard in `docs/references/frontend-development-standard.md`.
+The source material is maintained at `D:\Ivy\GQ\lyf\Project\2f3cf-main`.
+
 ## Reuse
 
 - InventoryFlow `frontend-design` skill for production-grade UI direction,
@@ -49,6 +53,8 @@ logic features continue to use `TurInv-###`.
    Playwright for user flows, and accessibility checks for changed surfaces.
 6. Capture UI acceptance evidence before MR: routes, viewports, screenshots or
    snapshots, accessibility result, and known visual risks.
+7. Run the frontend standards agent and all available package checks before
+   handing off to testing or MR review.
 
 ## Frontend Checklist
 

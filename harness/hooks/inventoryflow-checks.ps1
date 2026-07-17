@@ -110,7 +110,11 @@ function Assert-CommitMessage {
 
 function Test-JsonFiles {
     param([string[]]$Files)
-    $jsonFiles = @($Files | Where-Object { $_ -like "*.json" })
+    $jsonFiles = @($Files | Where-Object { $_ -like "*.json" -and $_ -notmatch "(^|[\\/])package-lock\.json$" })
+    $lockFiles = @($Files | Where-Object { $_ -match "(^|[\\/])package-lock\.json$" })
+    if ($lockFiles.Count -gt 0) {
+        Write-Check "JSON check delegated to npm: package-lock.json skipped for Windows PowerShell compatibility."
+    }
     if ($jsonFiles.Count -eq 0) {
         Write-Check "JSON check skipped: no changed JSON files."
         return
@@ -192,6 +196,17 @@ function Invoke-CiConstraintsAgent {
     }
 }
 
+function Invoke-FrontendStandardsAgent {
+    param([switch]$Staged)
+    $script = "harness/hooks/frontend-standards-agent.ps1"
+    if (-not (Test-Path -LiteralPath $script)) { throw "Frontend standards agent script is missing: $script" }
+    $args = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $script)
+    if ($Staged) { $args += "-Staged" }
+    Write-Check "Running frontend standards agent."
+    powershell @args
+    if ($LASTEXITCODE -ne 0) { throw "Frontend standards agent failed with exit code $LASTEXITCODE." }
+}
+
 function Invoke-FunctionalChecks {
     Invoke-JavaSyntaxStyleAgent -Compile
     if (Test-Path -LiteralPath "app/mvnw.cmd") {
@@ -240,6 +255,7 @@ try {
             Test-CodexPolicy
             Invoke-JavaSyntaxStyleAgent -Staged
             Invoke-CiConstraintsAgent -Staged
+            Invoke-FrontendStandardsAgent -Staged
             Test-SecurityPatterns $files
         }
         "pre-push" {
@@ -252,6 +268,7 @@ try {
             Test-CodexPolicy
             Invoke-JavaSyntaxStyleAgent
             Invoke-CiConstraintsAgent
+            Invoke-FrontendStandardsAgent
         }
         "security" {
             $files = Get-ChangedFiles
@@ -267,6 +284,7 @@ try {
             Test-CodexPolicy
             Invoke-JavaSyntaxStyleAgent
             Invoke-CiConstraintsAgent
+            Invoke-FrontendStandardsAgent
             Test-SecurityPatterns $files
             Invoke-FunctionalChecks
         }
