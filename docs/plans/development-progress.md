@@ -22,7 +22,8 @@ editing.
   through `TurInv-018`, high-concurrency testing standards through
   `TurInv-019`, Stop Hook summary repair through `TurInv-020`, and the
   React/Vite frontend foundation through `TurFro-002`, and PowerShell argument
-  safety capability through `TurInv-029`.
+  safety capability through `TurInv-029`, and capability-pool review through
+  `TurInv-030`.
 
 ## Active Feature Set
 
@@ -48,6 +49,7 @@ branches:
 | `TurInv-028` | `requirement-command-unicode` | merged into `release/0.1.0`; merged branches deleted |
 | `TurFro-002` | `inventory-operations-console` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-029` | `powershell-command-safety` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-030` | `capability-pool-review` | merged into `release/0.1.0`; merged branches deleted |
 
 ## Current Active Feature
 
