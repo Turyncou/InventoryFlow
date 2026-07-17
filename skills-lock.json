@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "skills": {
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "d08d49ed03b1ed829623a1ae28faf590ba1ba1c0a964e11c9fe47a5cb917c7fc"
+    },
+    "karpathy-guidelines": {
+      "source": "multica-ai/andrej-karpathy-skills",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/karpathy-guidelines/SKILL.md",
+      "computedHash": "23074d2abc25ca7580d031accab287db638b3d451b330d3053bb9933e2fbcf6f"
+    },
+    "ui-ux-pro-max": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/ui-ux-pro-max/SKILL.md",
+      "computedHash": "0c38d223068dbe95c2b75f24ddf47d9ebd71a8f3b486535633cf5654738cd1f0"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/vercel-react-best-practices/SKILL.md",
+      "computedHash": "bbc6ba6a8255ebbeeb713d1af61d6f734b1074a05cd01ff9ad5ab50f5cd1ef7c"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/web-design-guidelines/SKILL.md",
+      "computedHash": "3d33513fa0e967c8ddc80564195263c050dfe331ce34e7fb7b3eeb4e6e160a1d"
+    }
+  }
+}
