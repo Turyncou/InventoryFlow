@@ -27,7 +27,7 @@ Generated: 2026-07-17T10:26:15.2014403+08:00
   database; it is not silently reported as a passing H2 test.
 - Existing Maven tests remain green.
 - The production-equivalent gate runs explicitly with
-  `.\mvnw.cmd -Pproduction-db -Dtest=PostgreSqlOrderConcurrencyTests test`.
+  `powershell -File harness/testing/run-production-db-test.ps1`.
 - If Docker API discovery is unavailable, the same gate may use only the
   repository-owned container created by
   `harness/testing/start-inventoryflow-postgres.ps1`, through the printed

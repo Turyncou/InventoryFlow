@@ -82,9 +82,9 @@ or explicit deferred setup item. Do not mark a `TurFro` feature ready for MR
 without UI acceptance evidence unless the change is documentation-only or
 non-visual tooling.
 
-For production-equivalent database verification, run the explicit Maven
-profile `.\mvnw.cmd -Pproduction-db -Dtest=PostgreSqlOrderConcurrencyTests
-test`. The default `.\mvnw.cmd test` intentionally excludes the
+For production-equivalent database verification, run
+`powershell -File harness/testing/run-production-db-test.ps1`. The default
+`.\mvnw.cmd test` intentionally excludes the
 `production-db` tag so local unit verification does not silently substitute for
 the real database gate.
 
