@@ -110,7 +110,11 @@ function Assert-CommitMessage {
 
 function Test-JsonFiles {
     param([string[]]$Files)
-    $jsonFiles = @($Files | Where-Object { $_ -like "*.json" })
+    $jsonFiles = @($Files | Where-Object { $_ -like "*.json" -and $_ -notmatch "(^|[\\/])package-lock\.json$" })
+    $lockFiles = @($Files | Where-Object { $_ -match "(^|[\\/])package-lock\.json$" })
+    if ($lockFiles.Count -gt 0) {
+        Write-Check "JSON check delegated to npm: package-lock.json skipped for Windows PowerShell compatibility."
+    }
     if ($jsonFiles.Count -eq 0) {
         Write-Check "JSON check skipped: no changed JSON files."
         return
