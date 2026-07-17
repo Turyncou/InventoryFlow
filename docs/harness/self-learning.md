@@ -12,7 +12,27 @@ MR preparation:
 implementation -> verification -> acceptance -> self-learning review -> MR
 ```
 
-If no reusable learning is found, record that decision explicitly.
+The review has two mandatory parts: extract learning from the completed work,
+then audit the existing capability pool for duplication, contradiction, stale
+guidance, and opportunities to merge or narrow capabilities. If no reusable
+learning is found, record that decision explicitly.
+
+## Capability Pool Review
+
+After every feature implementation, inspect `docs/harness/capability-pool.md`
+and the owning `.agents/skills/`, `.agents/agents/`, `docs/`, and hook files.
+For each affected capability, choose exactly one lifecycle result:
+
+- `keep`: evidence still supports the current capability and scope.
+- `merge`: combine overlapping capabilities and retain one authoritative owner.
+- `refine`: make wording, routing, examples, or checks more precise.
+- `retire`: remove or archive capability that is stale, harmful, duplicated, or
+  no longer useful to InventoryFlow.
+- `signal`: record an unresolved question when evidence is insufficient.
+
+The review must record why the result was chosen, what references changed, and
+how the resulting pool is smaller or more coherent. Never add a new skill when
+an existing capability can be refined or merged.
 
 ## Additional Triggers
 
@@ -86,6 +106,16 @@ Use this structure in the relevant episode or self-learning note:
 ## Decision
 ```
 
+For feature reviews, also include:
+
+```md
+## Capability Pool Audit
+
+| Capability | Owner | Result | Evidence / follow-up |
+| --- | --- | --- | --- |
+| example | path | keep/merge/refine/retire/signal | reason |
+```
+
 ## Persistence Choices
 
 Choose the smallest durable surface:
@@ -125,4 +155,6 @@ The MR agent must confirm that a self-learning review exists for the task. If
 the task includes a user correction, the review must include failure
 attribution, capability extraction, persistence decision, and replay check. A
 review that says "no reusable learning" is acceptable only when no user
-correction occurred and the decision is supported by evidence.
+correction occurred and the decision is supported by evidence. For every
+feature MR, the review must also contain a capability pool audit and a
+`keep`, `merge`, `refine`, `retire`, or `signal` result for affected entries.

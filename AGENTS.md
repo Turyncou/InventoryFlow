@@ -58,6 +58,7 @@ InventoryFlow/
 | Implement frontend behavior | `.agents/agents/frontend-development-agent.md`, `.agents/agents/ui-acceptance-agent.md`, `docs/engineering/verification.md` |
 | Apply Superpower skills in workflow | `docs/harness/superpower-skill-integration.md` |
 | Run feature-completion self-learning | `docs/harness/self-learning.md`, `.agents/agents/harness-learning-agent.md` |
+| Audit the durable harness capability pool | `docs/harness/capability-pool.md`, `docs/harness/self-learning.md` |
 | Decide which context files to read for a task | `docs/harness/context-map.md` |
 | Create/update an episode record | `docs/harness/episode-format.md` |
 | Understand the business domain | `docs/domain/domain-rules.md` |

@@ -345,6 +345,7 @@ Use after every feature implementation and whenever a learning trigger appears.
 Read:
 
 - `docs/harness/self-learning.md`
+- `docs/harness/capability-pool.md`
 - `docs/harness/learning-signals.md`
 - `docs/harness/user-model.md`
 - `.agents/agents/harness-learning-agent.md`
@@ -356,3 +357,7 @@ Expected output:
 - Self-learning review.
 - Decision: `solidify`, `signal`, `episode-only`, or `none`.
 - Updated learning signal, user model, docs, skill, role agent, or hook only when justified.
+
+The self-learning review must audit the capability pool after every completed
+feature and choose `keep`, `merge`, `refine`, `retire`, or `signal` for affected
+capabilities.

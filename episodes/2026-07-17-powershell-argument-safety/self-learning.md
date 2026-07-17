@@ -53,3 +53,11 @@ protections and forbids `Invoke-Expression` for untrusted text.
 ## Decision
 
 `solidify`.
+
+## Capability Pool Audit
+
+| Capability | Owner | Result | Evidence / follow-up |
+| --- | --- | --- | --- |
+| PowerShell argument safety | `.agents/skills/common/using-powershell-safely` | keep | Repeated quoting failure has a clear reusable owner. |
+| Self-learning workflow | `docs/harness/self-learning.md`, `.agents/agents/harness-learning-agent.md` | refine | Add mandatory capability-pool review after every feature. |
+| Capability pool registry | `docs/harness/capability-pool.md` | refine | Add one-owner and merge/retire lifecycle rules. |
