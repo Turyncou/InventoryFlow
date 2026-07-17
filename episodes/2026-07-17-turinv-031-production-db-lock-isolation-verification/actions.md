@@ -11,3 +11,7 @@
   fallback; this is rejected as invalid evidence for this feature.
 - Added `harness/testing/start-inventoryflow-postgres.ps1` and restricted the
   fallback connection to its fixed URL and credentials.
+- Added `harness/testing/run-production-db-test.ps1` so the project-owned
+  container is started and used by the production gate in one command.
+- After the Docker mirror configuration was corrected, created the owned
+  container and passed the production PostgreSQL concurrency gate.

@@ -36,11 +36,14 @@ The implementation follows the local summary in
 
 ## Commands
 
-- Fast suite: `.\mvnw.cmd test` excludes the environment-dependent tag.
+- Fast suite: `\.\mvnw.cmd test` excludes the environment-dependent tag.
 - Production database gate:
-  `.\mvnw.cmd -Pproduction-db -Dtest=PostgreSqlOrderConcurrencyTests test`.
+  `powershell -File harness/testing/run-production-db-test.ps1`.
 
-If Testcontainers cannot access the local Docker API, first run
-`powershell -File harness/testing/start-inventoryflow-postgres.ps1`, then run
-the gate with the environment variables printed by that script. Without those
-variables the gate fails rather than falling back to H2 or another project.
+The runner starts the repository-owned container and exports its fixed
+connection settings before invoking Maven. This avoids Docker Desktop's
+Windows named-pipe auto-discovery mismatch while preserving Testcontainers as
+the default path when no explicit project container is configured.
+
+If Testcontainers cannot access the local Docker API, the runner uses the
+project-owned container rather than H2 or another project.

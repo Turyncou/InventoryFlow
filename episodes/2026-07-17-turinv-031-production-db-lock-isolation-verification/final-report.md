@@ -30,7 +30,6 @@ added.
 
 ## Remaining Risks
 
-The earlier successful run used another project's PostgreSQL container through
-explicit environment variables and is not accepted as feature evidence. A
-clean run must use Testcontainers or the repository-owned
-`inventoryflow-postgres-test` container only.
+The earlier successful run used another project's PostgreSQL container and was
+rejected. The corrected run created and used the repository-owned
+`inventoryflow-postgres-test` container and passed the production gate.

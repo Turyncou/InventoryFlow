@@ -45,21 +45,17 @@ class PostgreSqlOrderConcurrencyTests {
         String jdbcUrl;
         String username;
         String password;
-        try {
+        jdbcUrl = System.getenv("INVENTORYFLOW_POSTGRES_URL");
+        username = System.getenv("INVENTORYFLOW_POSTGRES_USER");
+        password = System.getenv("INVENTORYFLOW_POSTGRES_PASSWORD");
+        if (!(PROJECT_DATABASE_URL.equals(jdbcUrl)
+                && PROJECT_DATABASE_USERNAME.equals(username)
+                && password != null && !password.isBlank())) {
             POSTGRES.start();
             started = true;
             jdbcUrl = POSTGRES.getJdbcUrl();
             username = POSTGRES.getUsername();
             password = POSTGRES.getPassword();
-        } catch (IllegalStateException containerFailure) {
-            jdbcUrl = System.getenv("INVENTORYFLOW_POSTGRES_URL");
-            username = System.getenv("INVENTORYFLOW_POSTGRES_USER");
-            password = System.getenv("INVENTORYFLOW_POSTGRES_PASSWORD");
-            if (!PROJECT_DATABASE_URL.equals(jdbcUrl)
-                    || !PROJECT_DATABASE_USERNAME.equals(username)
-                    || password == null || password.isBlank()) {
-                throw containerFailure;
-            }
         }
         CONTAINER_STARTED = started;
         JDBC_URL = jdbcUrl;
