@@ -27,6 +27,24 @@ No open signals yet.
 
 ## Accepted Signals
 
+## 2026-07-17 powershell-argument-boundaries
+
+- Signal: PowerShell quoting and nested Git commit arguments caused repeated
+  malformed commit attempts.
+- Evidence: The TurFro-002 commit command failed once on escaped subject
+  quoting, then succeeded after switching to literal single-quoted arguments;
+  the user explicitly requested this pattern be learned.
+- Frequency: repeated in one feature flow and directly user-corrected.
+- Impact: wasted turns and risked malformed commit messages or unintended
+  command arguments.
+- Suspected capability gap: no project skill for PowerShell argument-boundary
+  design and post-command state verification.
+- Candidate persistence: `.agents/skills/common/using-powershell-safely`,
+  `docs/harness/context-map.md`, `docs/harness/user-model.md`.
+- Generality: applies to all InventoryFlow shell, Git, hook, and file commands.
+- Status: accepted
+- Owner: harness-learning-agent
+
 ## 2026-07-15 official-command-boundary
 
 - Signal: User clarified that `/status` is an official Codex command and must

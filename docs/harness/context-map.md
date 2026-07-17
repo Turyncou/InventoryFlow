@@ -190,6 +190,24 @@ Expected output:
 - Updated harness document or script.
 - No Java business code changes unless explicitly required.
 
+## PowerShell Command Execution
+
+Use when a task requires PowerShell commands, especially Git commits, paths,
+JSON, nested shells, or commands with Chinese text and quotation marks.
+
+Read:
+
+- `.agents/skills/common/using-powershell-safely/SKILL.md`
+- `docs/harness/hooks.md` when the command changes a hook or gate
+- `docs/harness/git-branching-policy.md` when the command changes Git state
+
+Expected output:
+
+- Argument boundaries are explicit and not assembled through unsafe string
+  evaluation.
+- Commit messages are checked literally before mutation.
+- The command exit code and resulting repository state are verified.
+
 ## Startup Context
 
 Use when changing automatic startup context collection, local environment
