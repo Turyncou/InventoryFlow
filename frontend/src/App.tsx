@@ -1,55 +1,89 @@
-import { useMemo, useState, type FormEvent } from "react";
-import { createInventoryFlowApi, InventoryFlowApiError } from "./api/inventoryflow";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { createInventoryFlowApi, InventoryFlowApiError, type ProductInventorySnapshot } from "./api/inventoryflow";
 import type { InventoryItem, LedgerEntry, OrderItem } from "./types";
 
-const initialInventory: InventoryItem[] = [
-  { sku: "SKU-AX42", name: "工业级扫码枪", available: 128, frozen: 14, threshold: 40, status: "healthy", updatedAt: "刚刚" },
-  { sku: "SKU-KM18", name: "仓储标签打印纸", available: 32, frozen: 8, threshold: 50, status: "watch", updatedAt: "2 分钟前" },
-  { sku: "SKU-RB09", name: "防静电周转箱", available: 7, frozen: 3, threshold: 20, status: "critical", updatedAt: "5 分钟前" }
+const initialInventory: InventoryItem[] = [];
+const initialOrders: OrderItem[] = [];
+const initialLedger: LedgerEntry[] = [];
+const demoProducts = [
+  { sku: "SKU-AX42", name: "工业级扫码枪", initialQuantity: 128, threshold: 40 },
+  { sku: "SKU-KM18", name: "仓储标签打印纸", initialQuantity: 64, threshold: 50 },
+  { sku: "SKU-RB09", name: "防静电周转箱", initialQuantity: 24, threshold: 20 }
 ];
-
-const initialOrders: OrderItem[] = [
-  { id: 10428, sku: "SKU-AX42", quantity: 6, status: "PENDING_PAYMENT", createdAt: "09:42:18" },
-  { id: 10427, sku: "SKU-KM18", quantity: 3, status: "PAID", createdAt: "09:39:44" },
-  { id: 10426, sku: "SKU-RB09", quantity: 2, status: "CANCELLED", createdAt: "09:31:07" }
-];
-
-const initialLedger: LedgerEntry[] = [
-  { label: "冻结库存", detail: "订单 #10428 · SKU-AX42 · 6 件", time: "09:42:18", tone: "teal" },
-  { label: "支付扣减", detail: "订单 #10427 · payment_8fd2", time: "09:39:46", tone: "amber" },
-  { label: "释放库存", detail: "订单 #10426 · SKU-RB09 · 2 件", time: "09:31:09", tone: "coral" }
-];
-
-const api = createInventoryFlowApi();
 
 function statusLabel(status: OrderItem["status"]) {
-  return { PENDING_PAYMENT: "待支付", PAID: "已支付", CANCELLED: "已取消" }[status];
+  return { CREATED: "待支付", PAID: "已支付", CANCELLED: "已取消" }[status];
+}
+
+function toInventoryItem(snapshot: ProductInventorySnapshot, threshold: number): InventoryItem {
+  const status = snapshot.availableQuantity <= Math.floor(threshold / 2)
+    ? "critical"
+    : snapshot.availableQuantity < threshold ? "watch" : "healthy";
+  return {
+    sku: snapshot.sku,
+    name: snapshot.name,
+    available: snapshot.availableQuantity,
+    frozen: snapshot.frozenQuantity,
+    threshold,
+    status,
+    updatedAt: "刚刚"
+  };
 }
 
 export function App() {
+  const api = useMemo(() => createInventoryFlowApi(), []);
   const [inventory, setInventory] = useState(initialInventory);
   const [orders, setOrders] = useState(initialOrders);
   const [ledger, setLedger] = useState(initialLedger);
-  const [notice, setNotice] = useState({ tone: "info", text: "当前为演示数据。连接后端后可直接执行真实库存操作。" });
+  const [notice, setNotice] = useState({ tone: "info", text: "正在加载真实库存数据…" });
   const [busy, setBusy] = useState(false);
-  const [sku, setSku] = useState(initialInventory[0].sku);
+  const [sku, setSku] = useState(demoProducts[0].sku);
   const [quantity, setQuantity] = useState(1);
-  const [selectedOrder, setSelectedOrder] = useState(initialOrders[0].id);
-  const [paymentId, setPaymentId] = useState("payment_demo_10428");
+  const [selectedOrder, setSelectedOrder] = useState<number | null>(null);
+  const [paymentId, setPaymentId] = useState("");
+
+  useEffect(() => {
+    let disposed = false;
+    async function initializeInventory() {
+      try {
+        const snapshots = await Promise.all(demoProducts.map(async (product) => {
+          try {
+            return await api.createProduct(product.sku, product.name, product.initialQuantity);
+          } catch (error) {
+            if (error instanceof InventoryFlowApiError && error.status === 400) {
+              return api.getInventory(product.sku);
+            }
+            throw error;
+          }
+        }));
+        if (!disposed) {
+          setInventory(snapshots.map((snapshot, index) => toInventoryItem(snapshot, demoProducts[index].threshold)));
+          setSku(demoProducts[0].sku);
+          setNotice({ tone: "success", text: "已连接后端，库存数据已就绪。" });
+        }
+      } catch {
+        if (!disposed) {
+          setNotice({ tone: "error", text: "无法初始化联调商品，请确认 Spring Boot 已启动。" });
+        }
+      }
+    }
+    void initializeInventory();
+    return () => { disposed = true; };
+  }, []);
 
   const metrics = useMemo(() => ({
     available: inventory.reduce((sum, item) => sum + item.available, 0),
     frozen: inventory.reduce((sum, item) => sum + item.frozen, 0),
-    pending: orders.filter((order) => order.status === "PENDING_PAYMENT").length,
+    pending: orders.filter((order) => order.status === "CREATED").length,
     events: ledger.length
   }), [inventory, orders, ledger]);
 
-  async function runAction(action: () => Promise<unknown>, success: string, after?: () => void) {
+  async function runAction(action: () => Promise<unknown>, success: string, after?: (result: unknown) => void) {
     setBusy(true);
     setNotice({ tone: "info", text: "正在向 InventoryFlow 服务发送请求…" });
     try {
-      await action();
-      after?.();
+      const result = await action();
+      after?.(result);
       setNotice({ tone: "success", text: success });
     } catch (error) {
       const message = error instanceof InventoryFlowApiError ? error.message : "操作失败，请稍后重试。";
@@ -59,38 +93,64 @@ export function App() {
     }
   }
 
+  async function reloadInventoryItem(targetSku: string) {
+    try {
+      const snapshot = await api.getInventory(targetSku);
+      setInventory((current) => current.map((item) => item.sku === snapshot.sku ? toInventoryItem(snapshot, item.threshold) : item));
+    } catch {
+      setNotice({ tone: "error", text: "库存已更新，但刷新库存视图失败。" });
+    }
+  }
+
   function addDemoOrder(event: FormEvent) {
     event.preventDefault();
     if (quantity < 1) {
       setNotice({ tone: "error", text: "数量必须大于 0。" });
       return;
     }
-    const id = Math.max(...orders.map((order) => order.id)) + 1;
-    runAction(() => api.createOrder(sku, quantity), "订单请求已发送；若后端未连接，仍保留演示界面。", () => {
-      setOrders((current) => [{ id, sku, quantity, status: "PENDING_PAYMENT", createdAt: "刚刚" }, ...current]);
-      setSelectedOrder(id);
-      setLedger((current) => [{ label: "冻结库存", detail: `订单 #${id} · ${sku} · ${quantity} 件`, time: "刚刚", tone: "teal" }, ...current]);
+    runAction(() => api.createOrder(sku, quantity), "订单已创建并冻结库存。", (result) => {
+      const created = result as { id: number; sku: string; quantity: number; status: OrderItem["status"] };
+      setOrders((current) => [{ id: created.id, sku: created.sku, quantity: created.quantity, status: created.status, createdAt: "刚刚" }, ...current]);
+      setSelectedOrder(created.id);
+      setPaymentId(`payment_${created.id}`);
+      setLedger((current) => [{ label: "冻结库存", detail: `订单 #${created.id} · ${created.sku} · ${created.quantity} 件`, time: "刚刚", tone: "teal" }, ...current]);
+      void reloadInventoryItem(created.sku);
     });
   }
 
   function confirmPayment(event: FormEvent) {
     event.preventDefault();
-    runAction(() => api.confirmPayment(selectedOrder, paymentId), "支付确认请求已发送。", () => {
-      setOrders((current) => current.map((order) => order.id === selectedOrder ? { ...order, status: "PAID" } : order));
+    if (selectedOrder === null || !paymentId.trim()) {
+      setNotice({ tone: "error", text: "请选择订单并填写支付流水号。" });
+      return;
+    }
+    runAction(() => api.confirmPayment(selectedOrder, paymentId), "支付已确认并完成库存扣减。", (result) => {
+      const paid = result as { id: number; status: OrderItem["status"] };
+      setOrders((current) => current.map((order) => order.id === paid.id ? { ...order, status: paid.status } : order));
       setLedger((current) => [{ label: "支付扣减", detail: `订单 #${selectedOrder} · ${paymentId}`, time: "刚刚", tone: "amber" }, ...current]);
+      const selected = orders.find((order) => order.id === paid.id);
+      if (selected) void reloadInventoryItem(selected.sku);
     });
   }
 
   function cancelOrder() {
-    runAction(() => api.cancelOrder(selectedOrder), "取消请求已发送。", () => {
-      setOrders((current) => current.map((order) => order.id === selectedOrder ? { ...order, status: "CANCELLED" } : order));
+    if (selectedOrder === null) {
+      setNotice({ tone: "error", text: "请先选择一个订单。" });
+      return;
+    }
+    runAction(() => api.cancelOrder(selectedOrder), "订单已取消并释放库存。", (result) => {
+      const cancelled = result as { id: number; status: OrderItem["status"] };
+      setOrders((current) => current.map((order) => order.id === cancelled.id ? { ...order, status: cancelled.status } : order));
       setLedger((current) => [{ label: "释放库存", detail: `订单 #${selectedOrder}`, time: "刚刚", tone: "coral" }, ...current]);
+      const selected = orders.find((order) => order.id === cancelled.id);
+      if (selected) void reloadInventoryItem(selected.sku);
     });
   }
 
   function refreshInventory() {
-    runAction(() => api.getInventory(sku), "库存刷新请求已发送。", () => {
-      setInventory((current) => current.map((item) => item.sku === sku ? { ...item, updatedAt: "刚刚" } : item));
+    runAction(() => api.getInventory(sku), "库存刷新请求已发送。", (result) => {
+      const snapshot = result as ProductInventorySnapshot;
+      setInventory((current) => current.map((item) => item.sku === snapshot.sku ? toInventoryItem(snapshot, item.threshold) : item));
     });
   }
 
@@ -130,7 +190,7 @@ export function App() {
 
           <section id="ledger" className="panel ledger-panel"><div className="panel-heading"><div><p className="section-kicker">AUDIT TRAIL</p><h2>最近流水</h2></div><span className="tiny-label">不可变记录</span></div><div className="timeline">{ledger.map((entry, index) => <div className="timeline-item" key={`${entry.label}-${entry.time}-${index}`}><span className={`timeline-dot ${entry.tone}`} /><div><strong>{entry.label}</strong><p>{entry.detail}</p></div><time>{entry.time}</time></div>)}</div></section>
 
-          <aside className="panel action-panel"><div className="panel-heading"><div><p className="section-kicker">OPERATOR ACTIONS</p><h2>操作台</h2></div><span className="lock-label">业务校验开启</span></div><form onSubmit={addDemoOrder}><label htmlFor="sku">创建订单</label><select id="sku" value={sku} onChange={(event) => setSku(event.target.value)}><option value="SKU-AX42">SKU-AX42 · 工业级扫码枪</option><option value="SKU-KM18">SKU-KM18 · 仓储标签打印纸</option><option value="SKU-RB09">SKU-RB09 · 防静电周转箱</option></select><div className="inline-fields"><label htmlFor="quantity">数量<input id="quantity" type="number" min="1" value={quantity} onChange={(event) => setQuantity(Number(event.target.value))} /></label><button className="primary-button" type="submit" disabled={busy}>冻结库存</button></div></form><div className="action-divider" /><form onSubmit={confirmPayment}><label htmlFor="payment-id">确认支付 · 订单 #{selectedOrder}</label><input id="payment-id" value={paymentId} onChange={(event) => setPaymentId(event.target.value)} /><button className="secondary-button" type="submit" disabled={busy}>确认并扣减</button></form><button className="danger-button" type="button" onClick={cancelOrder} disabled={busy}>取消订单并释放库存</button></aside>
+          <aside className="panel action-panel"><div className="panel-heading"><div><p className="section-kicker">OPERATOR ACTIONS</p><h2>操作台</h2></div><span className="lock-label">业务校验开启</span></div><form onSubmit={addDemoOrder}><label htmlFor="sku">创建订单</label><select id="sku" value={sku} onChange={(event) => setSku(event.target.value)} disabled={busy || inventory.length === 0}>{inventory.map((item) => <option value={item.sku} key={item.sku}>{item.sku} · {item.name}</option>)}</select><div className="inline-fields"><label htmlFor="quantity">数量<input id="quantity" type="number" min="1" value={quantity} onChange={(event) => setQuantity(Number(event.target.value))} /></label><button className="primary-button" type="submit" disabled={busy || inventory.length === 0}>冻结库存</button></div></form><div className="action-divider" /><form onSubmit={confirmPayment}><label htmlFor="payment-id">确认支付 · 订单 #{selectedOrder ?? "—"}</label><input id="payment-id" value={paymentId} onChange={(event) => setPaymentId(event.target.value)} disabled={busy || selectedOrder === null} /><button className="secondary-button" type="submit" disabled={busy || selectedOrder === null}>确认并扣减</button></form><button className="danger-button" type="button" onClick={cancelOrder} disabled={busy || selectedOrder === null}>取消订单并释放库存</button></aside>
         </div>
       </main>
     </div>
