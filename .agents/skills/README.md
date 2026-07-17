@@ -34,6 +34,7 @@ Common skills are reusable across projects. They can be replaced by upstream/com
 | `common/start-requirement-development` | Start a requirement by selecting/reusing release, feature, and work branches. |
 | `common/explore-and-start-development` | Read the persisted project direction, select a positive-value requirement, and begin its implementation flow without arguments. |
 | `common/continue-project-work` | Resume unfinished work from progress, requirement, test, acceptance, or MR evidence. |
+| `common/using-powershell-safely` | Preserve argument boundaries and verify PowerShell commands, especially Git messages and nested quoting. |
 
 ## InventoryFlow Skills
 

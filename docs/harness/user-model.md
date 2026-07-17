@@ -40,3 +40,13 @@ Do not store secrets, private personal data, or unsupported personality claims.
 - Counterexample: If the user explicitly authorizes an emergency stacked work branch, record it as an exception.
 - Last reviewed: 2026-07-15
 - Status: active
+
+### Preference: powershell-argument-discipline
+
+- Observation: The user expects repeated PowerShell quoting and argument-boundary mistakes to become reusable framework capability.
+- Evidence: Commit commands failed multiple times when nested PowerShell, Git, and required double-quote syntax were composed in one string.
+- Boundary: Use this preference for PowerShell command construction and verification; it does not override repository hooks or approval rules.
+- Confidence: high
+- Counterexample: A command with no quoting or path ambiguity may use the simplest readable form.
+- Last reviewed: 2026-07-17
+- Status: active
