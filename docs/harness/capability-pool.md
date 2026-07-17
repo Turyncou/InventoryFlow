@@ -27,6 +27,7 @@ episode. Prefer refining or merging over adding a new skill.
 | Java syntax and style | `.agents/skills/common/checking-java-syntax-style` | Java compile and Alibaba checks | keep |
 | Frontend standards | `.agents/skills/common/checking-frontend-standards` | browser source and package checks | keep |
 | Production database verification | `docs/design/TurInv-031-production-db-lock-isolation-verification.md`, `app/src/test/java/com/turyn/inventoryflow/order/PostgreSqlOrderConcurrencyTests.java` | PostgreSQL lock and isolation evidence | keep |
+| Server API load/stress baseline | `harness/testing/run-server-load-test.ps1`, `harness/testing/k6/server-load-test.js` | Conservative local smoke, load, and stress proof for core APIs | keep |
 | Inventory invariants | `.agents/skills/inventoryflow/guarding-inventory-invariants` | stock, order, payment, ledger safety | keep |
 | Inventory concurrency | `.agents/skills/inventoryflow/controlling-inventory-concurrency` | concurrent reservation behavior | keep |
 

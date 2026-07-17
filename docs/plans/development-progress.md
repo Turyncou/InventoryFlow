@@ -22,8 +22,9 @@ editing.
   through `TurInv-018`, high-concurrency testing standards through
   `TurInv-019`, Stop Hook summary repair through `TurInv-020`, and the
   React/Vite frontend foundation through `TurFro-002`, and PowerShell argument
-  safety capability through `TurInv-029`, and capability-pool review through
-  `TurInv-030`.
+  safety capability through `TurInv-029`, capability-pool review through
+  `TurInv-030`, production database verification through `TurInv-031`, and
+  conservative server API load/stress baselines through `TurInv-032`.
 
 ## Active Feature Set
 
@@ -50,17 +51,16 @@ branches:
 | `TurFro-002` | `inventory-operations-console` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-029` | `powershell-command-safety` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-030` | `capability-pool-review` | merged into `release/0.1.0`; merged branches deleted |
-| `TurInv-031` | `production-db-lock-isolation-verification` | in progress |
+| `TurInv-031` | `production-db-lock-isolation-verification` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-032` | `server-api-load-stress-testing` | merged into `release/0.1.0`; merged branches deleted |
 
 ## Current Active Feature
 
-- Task number: `TurInv-031`
-- Feature branch: `feature/TurInv-031-production-db-lock-isolation-verification`
-- Active work branch: `work/TurInv-031-production-db-lock-isolation-verification`
-- Scope: PostgreSQL Testcontainers verification of locking and concurrent order
-  reservation.
-- Status: implementation, database integration verification, functional
-  acceptance, and self-learning complete; development MR review ready.
+- Task number: none
+- Feature branch: none
+- Active work branch: none
+- Scope: TurInv-032 released; next requirement not started.
+- Status: release baseline is ready for the next feature.
 
 ## Current Work Summary
 
@@ -75,8 +75,8 @@ branches:
 
 ## Open Items
 
-- Add concrete load/stress tooling such as k6, JMeter, Gatling, or wrk when a
-  future requirement asks for executable high-concurrency tests.
+- Extend load/stress tooling with soak, spike, or fault profiles only when a
+  future requirement supplies a bounded local objective and acceptance criteria.
 - Add Playwright and axe browser acceptance tooling when the frontend reaches
   the shared test-harness setup stage.
 - Use multi-agent parallel development inside a feature when slices are
@@ -94,6 +94,9 @@ branches:
 - `app\mvnw.cmd test`: 23 tests passed on `release/0.1.0` after TurInv-018.
 - `harness\hooks\codex-stop-hook.ps1`: Stop Hook summary reports
   `Functional check passed` after Maven tests pass.
+- `harness\testing\run-server-load-test.ps1 -Profile smoke|load|stress`:
+  all three local k6 profiles passed with 0% HTTP and workflow errors.
+- `app\mvnw.cmd test`: 23 tests passed after TurInv-032.
 
 ## Handoff Notes
 

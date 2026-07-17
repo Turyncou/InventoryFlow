@@ -66,6 +66,7 @@
         <section id="commands"><div class="eyebrow">05 / First move</div><h2>开始或恢复一次工作</h2><p>在项目根目录启动 Codex 后，先读 <code>AGENTS.md</code>、进度文档、能力清单和持久化项目目标。然后选择一个项目级 skill：</p><div class="command"><pre id="command-text">$explore-and-start-development
 $start-requirement-development &lt;已明确的需求&gt;
 $continue-project-work</pre><button class="copy" type="button" data-copy="command-text" aria-label="复制项目工作入口">复制命令</button></div><p>提交信息遵循 <code>TurInv-任务号 type "说明"</code>，并包含“原因 / 改动 / 影响”三行正文。agent 可以推送 work、feature 和 release，但不能向 <code>main</code> 或 <code>master</code> 推送。</p><p>数据库锁验证使用项目专用容器命令 <code>harness/testing/run-production-db-test.ps1</code>，不复用其他项目的数据库。</p></section>
+        <section><div class="eyebrow">06 / Local proof</div><h2>用小而真实的基线验证服务端</h2><p><code>harness/testing/run-server-load-test.ps1</code> 通过项目自带的 k6 Docker runner 覆盖库存读取、订单创建、支付重复回调和订单取消。smoke、load、stress 档位面向笔记本的成功性证明，不用于推断生产容量。</p></section>
         <footer>本页为仓库内自包含引导，不依赖外部资源。详细规则从根目录 <code>AGENTS.md</code> 开始。</footer>
       </main>
     </div>
