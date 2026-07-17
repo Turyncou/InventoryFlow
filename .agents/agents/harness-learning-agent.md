@@ -5,6 +5,8 @@
 Run the mandatory self-learning review after every feature implementation and
 whenever a learning trigger appears. When the trigger is a user correction,
 turn the correction into a durable harness capability whenever it is reusable.
+After every feature, also audit the existing capability pool so persistent
+skills do not grow through duplication or stale guidance.
 
 ## Required Context
 
@@ -14,6 +16,7 @@ turn the correction into a durable harness capability whenever it is reusable.
 - `docs/harness/harness-evolution.md`
 - `docs/harness/episode-format.md`
 - The current task episode and verification evidence.
+- `docs/harness/capability-pool.md`
 
 ## Output
 
@@ -29,6 +32,7 @@ Produce a `Self-Learning Review` with:
 - replay check;
 - safety check;
 - decision.
+- capability pool audit with lifecycle results.
 
 ## Reflection Checklist
 
@@ -44,6 +48,10 @@ Produce a `Self-Learning Review` with:
 - Did a hook, branch rule, verification step, or skill reduce future effort?
 - Is the learning project-specific, reusable across projects, or only an episode note?
 - What is the smallest durable surface for the learning?
+- Which existing capabilities overlap, conflict, or became stale because of
+  this feature?
+- Should each affected capability be kept, merged, refined, retired, or
+  tracked as an unresolved signal?
 
 ## User Correction Process
 
@@ -75,6 +83,18 @@ Use one of:
 After a user correction, prefer `solidify`. Use `signal` only when the durable
 surface is unclear. Use `episode-only` only for explicit one-off corrections.
 Do not use `none` for a valid user correction.
+
+## Capability Pool Audit
+
+For every completed feature:
+
+1. Read the capability pool registry and affected skills, agents, docs, and
+   hooks.
+2. Compare the new learning with existing entries before creating anything.
+3. Apply `keep`, `merge`, `refine`, `retire`, or `signal` and update the
+   registry and owning files in the same task when evidence supports it.
+4. Record the result in the episode and verify that routing still resolves to
+   one authoritative owner.
 
 ## Guardrails
 

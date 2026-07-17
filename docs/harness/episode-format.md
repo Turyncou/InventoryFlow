@@ -40,7 +40,7 @@ context.md
 plan.md
 actions.md
 verification.md
-self-learning.md      # required for feature implementation episodes
+self-learning.md      # required for feature implementation episodes; includes pool audit
 final-report.md
 ```
 
@@ -85,6 +85,12 @@ Record:
 - Important decisions.
 
 Use path plus purpose. Do not paste full diffs.
+
+## `self-learning.md`
+
+Feature implementation episodes must include a capability-pool audit with a
+`keep`, `merge`, `refine`, `retire`, or `signal` result for affected durable
+skills, agents, docs, hooks, or user-model entries.
 
 ## `verification.md`
 
