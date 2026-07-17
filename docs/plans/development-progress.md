@@ -24,7 +24,9 @@ editing.
   React/Vite frontend foundation through `TurFro-002`, and PowerShell argument
   safety capability through `TurInv-029`, capability-pool review through
   `TurInv-030`, production database verification through `TurInv-031`, and
-  conservative server API load/stress baselines through `TurInv-032`.
+  conservative server API load/stress baselines through `TurInv-032`, and the
+  commercial-grade operator console with Playwright/axe browser acceptance
+  through `TurFro-004`.
 
 ## Active Feature Set
 
@@ -53,15 +55,12 @@ branches:
 | `TurInv-030` | `capability-pool-review` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-031` | `production-db-lock-isolation-verification` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-032` | `server-api-load-stress-testing` | merged into `release/0.1.0`; merged branches deleted |
+| `TurFro-004` | `commercial-grade-operations-console` | merged into `release/0.1.0`; merged branches deleted |
 
 ## Current Active Feature
 
-- Task number: `TurFro-004`
-- Feature branch: `feature/TurFro-004-commercial-grade-operations-console`
-- Active work branch: `work/TurFro-004-commercial-grade-operations-console`
-- Scope: commercial-grade dynamic operations console.
-- Status: implementation, automated checks, and browser acceptance pass; ready
-  for the feature acceptance and MR workflow.
+- No active feature. The next adopted requirement is R-021-04: timeout, retry,
+  degradation, health, and recovery contracts.
 
 ## Current Work Summary
 
@@ -73,9 +72,9 @@ branches:
   testing, and production-equivalent database verification when required.
 - Frontend work now has a dedicated `TurFro-###` task prefix and must use the
   frontend development and UI acceptance agents when browser UI changes.
-- TurFro-004 now uses a real-time operations-console layout with linked
-  inventory/order actions, filters, collapsible audit history, and responsive
-  navigation. Playwright desktop/mobile flows and axe accessibility scans pass.
+- TurFro-004 is released with a real-time operations-console layout, linked
+  inventory/order actions, filters, collapsible audit history, responsive
+  navigation, and passing Playwright desktop/mobile plus axe scans.
 
 ## Open Items
 
@@ -105,6 +104,6 @@ branches:
 
 ## Handoff Notes
 
-- Select the next adopted item from `docs/stable/project-capability-catalog.md`
-  before starting a new feature branch.
+- Select R-021-04 from `docs/stable/project-capability-catalog.md` before
+  starting the next feature branch.
 - Use `docs/harness/git-branching-policy.md` for branch and task-number rules.
