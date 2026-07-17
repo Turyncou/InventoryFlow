@@ -54,6 +54,14 @@ $continue-project-work
 app\mvnw.cmd test
 ```
 
+服务端 API 的本地负载基线使用项目自带的 k6 Docker runner。先启动 Spring Boot，再按需执行 smoke、load 或 stress；这些档位只证明本机可重复成功，不代表生产容量：
+
+```powershell
+powershell -File harness/testing/run-server-load-test.ps1 -Profile smoke
+powershell -File harness/testing/run-server-load-test.ps1 -Profile load
+powershell -File harness/testing/run-server-load-test.ps1 -Profile stress
+```
+
 生产等价数据库锁验证使用项目专用 PostgreSQL 容器：
 
 ```powershell
