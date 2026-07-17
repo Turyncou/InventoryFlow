@@ -50,15 +50,16 @@ branches:
 | `TurFro-002` | `inventory-operations-console` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-029` | `powershell-command-safety` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-030` | `capability-pool-review` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-031` | `production-db-lock-isolation-verification` | in progress |
 
 ## Current Active Feature
 
-- Task number: none
-- Feature branch: none
-- Active work branch: none
-- Scope: release baseline is current; next work must be selected from the
-  capability catalog or current iteration.
-- Status: TurFro-002 released; Playwright/axe browser harness remains open.
+- Task number: `TurInv-031`
+- Feature branch: `feature/TurInv-031-production-db-lock-isolation-verification`
+- Active work branch: `work/TurInv-031-production-db-lock-isolation-verification`
+- Scope: PostgreSQL Testcontainers verification of locking and concurrent order
+  reservation.
+- Status: implementation and database integration verification in progress.
 
 ## Current Work Summary
 
