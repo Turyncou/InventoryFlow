@@ -10,7 +10,7 @@ export interface InventoryItem {
   updatedAt: string;
 }
 
-export type OrderStatus = "PENDING_PAYMENT" | "PAID" | "CANCELLED";
+export type OrderStatus = "CREATED" | "PAID" | "CANCELLED";
 
 export interface OrderItem {
   id: number;
