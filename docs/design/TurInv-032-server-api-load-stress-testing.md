@@ -16,7 +16,7 @@ it does not add runtime dependencies or change business behavior.
 Every profile creates a unique high-capacity inventory fixture, uses explicit
 HTTP status checks, and applies thresholds for failed requests, check success,
 workflow errors, and p95 latency. The target defaults to
-`http://host.docker.internal:8080`; production targets must be supplied
+`http://host.docker.internal:18080`; production targets must be supplied
 explicitly and are out of scope for local runs.
 
 The profiles are intentionally conservative for a developer laptop. `load`
