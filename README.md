@@ -54,6 +54,12 @@ $continue-project-work
 app\mvnw.cmd test
 ```
 
+生产等价数据库锁验证使用项目专用 PostgreSQL 容器：
+
+```powershell
+powershell -File harness/testing/run-production-db-test.ps1
+```
+
 提交前启用项目 hooks：
 
 ```powershell
