@@ -58,7 +58,9 @@ InventoryFlow/
 | Check current iteration or backlog | `docs/plans/current-iteration.md`, `docs/plans/backlog.md` |
 | Understand role-agent workflow | `docs/harness/agent-roles.md`, `.agents/agents/README.md` |
 | Implement frontend behavior | `.agents/agents/frontend-development-agent.md`, `.agents/agents/ui-acceptance-agent.md`, `docs/engineering/verification.md` |
+| Route frontend design, polish, performance, and accessibility skills | `docs/harness/frontend-skill-routing.md`, `docs/standards/frontend-web-guidelines.md` |
 | Apply Superpower skills in workflow | `docs/harness/superpower-skill-integration.md` |
+| Apply cross-cutting coding-agent guardrails | `.agents/skills/karpathy-guidelines/SKILL.md` |
 | Run feature-completion self-learning | `docs/harness/self-learning.md`, `.agents/agents/harness-learning-agent.md` |
 | Audit the durable harness capability pool | `docs/harness/capability-pool.md`, `docs/harness/self-learning.md` |
 | Decide which context files to read for a task | `docs/harness/context-map.md` |

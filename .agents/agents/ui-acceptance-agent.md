@@ -40,6 +40,11 @@ Use migrated UI verification mechanics:
    ergonomics or copy clarity.
 7. Confirm the frontend standards agent and available package checks passed.
 
+For Vite applications using `playwright.config.ts` with `vite preview`, run
+the frontend build immediately before browser tests so the preview serves the
+current source. Keep Vitest discovery scoped to `src/` and Playwright discovery
+scoped to `e2e/`; never let one runner load the other runner's test files.
+
 ## Output
 
 Produce:

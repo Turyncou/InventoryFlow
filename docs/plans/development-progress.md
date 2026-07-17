@@ -24,7 +24,9 @@ editing.
   React/Vite frontend foundation through `TurFro-002`, and PowerShell argument
   safety capability through `TurInv-029`, capability-pool review through
   `TurInv-030`, production database verification through `TurInv-031`, and
-  conservative server API load/stress baselines through `TurInv-032`.
+  conservative server API load/stress baselines through `TurInv-032`, and the
+  commercial-grade operator console with Playwright/axe browser acceptance
+  through `TurFro-004`.
 
 ## Active Feature Set
 
@@ -53,14 +55,12 @@ branches:
 | `TurInv-030` | `capability-pool-review` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-031` | `production-db-lock-isolation-verification` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-032` | `server-api-load-stress-testing` | merged into `release/0.1.0`; merged branches deleted |
+| `TurFro-004` | `commercial-grade-operations-console` | merged into `release/0.1.0`; merged branches deleted |
 
 ## Current Active Feature
 
-- Task number: none
-- Feature branch: none
-- Active work branch: none
-- Scope: TurInv-032 released; next requirement not started.
-- Status: release baseline is ready for the next feature.
+- No active feature. The next adopted requirement is R-021-04: timeout, retry,
+  degradation, health, and recovery contracts.
 
 ## Current Work Summary
 
@@ -72,13 +72,17 @@ branches:
   testing, and production-equivalent database verification when required.
 - Frontend work now has a dedicated `TurFro-###` task prefix and must use the
   frontend development and UI acceptance agents when browser UI changes.
+- TurFro-004 is released with a real-time operations-console layout, linked
+  inventory/order actions, filters, collapsible audit history, responsive
+  navigation, and passing Playwright desktop/mobile plus axe scans.
 
 ## Open Items
 
 - Extend load/stress tooling with soak, spike, or fault profiles only when a
   future requirement supplies a bounded local objective and acceptance criteria.
-- Add Playwright and axe browser acceptance tooling when the frontend reaches
-  the shared test-harness setup stage.
+- Keep Playwright and axe browser acceptance evidence current for frontend
+  changes; generated reports stay local under `frontend/playwright-report/` and
+  `frontend/test-results/`.
 - Use multi-agent parallel development inside a feature when slices are
   independent; use serial feature development when feature dependencies exist.
 
@@ -100,6 +104,6 @@ branches:
 
 ## Handoff Notes
 
-- Select the next adopted item from `docs/stable/project-capability-catalog.md`
-  before starting a new feature branch.
+- Select R-021-04 from `docs/stable/project-capability-catalog.md` before
+  starting the next feature branch.
 - Use `docs/harness/git-branching-policy.md` for branch and task-number rules.
