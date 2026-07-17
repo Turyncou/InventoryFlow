@@ -10,6 +10,20 @@ export class InventoryFlowApiError extends Error {
   }
 }
 
+export interface ProductInventorySnapshot {
+  sku: string;
+  name: string;
+  availableQuantity: number;
+  frozenQuantity: number;
+}
+
+export interface OrderSnapshot {
+  id: number;
+  sku: string;
+  quantity: number;
+  status: "CREATED" | "PAID" | "CANCELLED";
+}
+
 export function createInventoryFlowApi(options: ApiClientOptions = {}) {
   const baseUrl = options.baseUrl ?? "";
   const fetcher = options.fetcher ?? window.fetch.bind(window);
@@ -33,15 +47,19 @@ export function createInventoryFlowApi(options: ApiClientOptions = {}) {
   }
 
   return {
-    getInventory: (sku: string) => request<unknown>(`/api/products/${encodeURIComponent(sku)}/inventory`),
-    createOrder: (sku: string, quantity: number) => request<unknown>("/api/orders", {
+    createProduct: (sku: string, name: string, initialQuantity: number) => request<ProductInventorySnapshot>("/api/products", {
+      method: "POST",
+      body: JSON.stringify({ sku, name, initialQuantity })
+    }),
+    getInventory: (sku: string) => request<ProductInventorySnapshot>(`/api/products/${encodeURIComponent(sku)}/inventory`),
+    createOrder: (sku: string, quantity: number) => request<OrderSnapshot>("/api/orders", {
       method: "POST",
       body: JSON.stringify({ sku, quantity })
     }),
-    confirmPayment: (orderId: number, paymentId: string) => request<unknown>("/api/payments/confirm", {
+    confirmPayment: (orderId: number, paymentId: string) => request<OrderSnapshot>("/api/payments/confirm", {
       method: "POST",
       body: JSON.stringify({ orderId, paymentId })
     }),
-    cancelOrder: (orderId: number) => request<unknown>(`/api/orders/${orderId}/cancel`, { method: "POST" })
+    cancelOrder: (orderId: number) => request<OrderSnapshot>(`/api/orders/${orderId}/cancel`, { method: "POST" })
   };
 }
