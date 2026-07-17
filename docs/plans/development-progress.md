@@ -20,7 +20,8 @@ editing.
   `TurInv-015`, order stock reservation through `TurInv-016`, and payment
   idempotent deduction through `TurInv-017`, and order cancellation ledger
   through `TurInv-018`, high-concurrency testing standards through
-  `TurInv-019`, and Stop Hook summary repair through `TurInv-020`.
+  `TurInv-019`, Stop Hook summary repair through `TurInv-020`, and the
+  React/Vite frontend foundation through `TurFro-002`.
 
 ## Active Feature Set
 
@@ -44,15 +45,16 @@ branches:
 | `TurInv-026` | `project-readme-guide` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-027` | `project-goal-explore-command` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-028` | `requirement-command-unicode` | merged into `release/0.1.0`; merged branches deleted |
-| `TurFro-002` | `inventory-operations-console` | in progress |
+| `TurFro-002` | `inventory-operations-console` | merged into `release/0.1.0`; merged branches deleted |
 
 ## Current Active Feature
 
-- Task number: `TurFro-002`
-- Feature branch: `feature/TurFro-002-inventory-operations-console`
-- Active work branch: `work/TurFro-002-inventory-operations-console`
-- Scope: React + TypeScript + Vite frontend foundation and inventory operations console.
-- Status: implementation and UI acceptance in progress.
+- Task number: none
+- Feature branch: none
+- Active work branch: none
+- Scope: release baseline is current; next work must be selected from the
+  capability catalog or current iteration.
+- Status: TurFro-002 released; Playwright/axe browser harness remains open.
 
 ## Current Work Summary
 
