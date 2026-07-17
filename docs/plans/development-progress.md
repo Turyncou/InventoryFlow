@@ -59,7 +59,8 @@ branches:
 - Active work branch: `work/TurInv-031-production-db-lock-isolation-verification`
 - Scope: PostgreSQL Testcontainers verification of locking and concurrent order
   reservation.
-- Status: implementation and database integration verification in progress.
+- Status: implementation, database integration verification, functional
+  acceptance, and self-learning complete; development MR review ready.
 
 ## Current Work Summary
 
