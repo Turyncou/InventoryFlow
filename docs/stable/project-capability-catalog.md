@@ -29,7 +29,7 @@ understand the project's current capability shape before choosing work.
 | Business | Order cancellation and inventory release | implemented | `docs/plans/requirements/TurInv-018-order-cancellation-ledger.md`; release `0.1.0` |
 | Business | Inventory ledger traceability | implemented | `docs/domain/invariants.md`; covered by TurInv-015..018 tests |
 | Reliability | High-concurrency and availability test standard | implemented | `docs/standards/high-concurrency-testing.md`; TurInv-019 |
-| Reliability | Production-equivalent database lock/isolation verification | candidate | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-01) |
+| Reliability | Production-equivalent database lock/isolation verification | in-progress | `docs/plans/requirements/TurInv-031-production-db-lock-isolation-verification.md`; R-021-01 |
 | Reliability | Load, stress, soak, spike, and fault testing tooling | candidate | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-02) |
 | Reliability | Timeout, retry, degradation, health, and recovery contracts | candidate | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-04) |
 | Operations | Inventory and ledger reconciliation/repair | needs-research | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-03) |

@@ -65,7 +65,7 @@
         <section id="repository"><div class="eyebrow">04 / Map</div><h2>从这些入口读取项目</h2><div class="cards"><article class="card"><h3>稳定层</h3><p><code>docs/stable/</code> 架构、模块边界、数据流与全局能力清单。</p></article><article class="card"><h3>规范层</h3><p><code>docs/standards/</code> Java、测试、CI、审查、分支和 harness 规则。</p></article><article class="card"><h3>设计层</h3><p><code>docs/design/</code> 功能设计、开发进度、验收结果与发布状态。</p></article><article class="card"><h3>计划层</h3><p><code>docs/plans/</code> 当前迭代、待办和需求探索结果。</p></article></div></section>
         <section id="commands"><div class="eyebrow">05 / First move</div><h2>开始或恢复一次工作</h2><p>在项目根目录启动 Codex 后，先读 <code>AGENTS.md</code>、进度文档、能力清单和持久化项目目标。然后选择一个项目级 skill：</p><div class="command"><pre id="command-text">$explore-and-start-development
 $start-requirement-development &lt;已明确的需求&gt;
-$continue-project-work</pre><button class="copy" type="button" data-copy="command-text" aria-label="复制项目工作入口">复制命令</button></div><p>提交信息遵循 <code>TurInv-任务号 type "说明"</code>，并包含“原因 / 改动 / 影响”三行正文。agent 可以推送 work、feature 和 release，但不能向 <code>main</code> 或 <code>master</code> 推送。</p></section>
+$continue-project-work</pre><button class="copy" type="button" data-copy="command-text" aria-label="复制项目工作入口">复制命令</button></div><p>提交信息遵循 <code>TurInv-任务号 type "说明"</code>，并包含“原因 / 改动 / 影响”三行正文。agent 可以推送 work、feature 和 release，但不能向 <code>main</code> 或 <code>master</code> 推送。</p><p>数据库锁验证使用项目专用容器命令 <code>harness/testing/run-production-db-test.ps1</code>，不复用其他项目的数据库。</p></section>
         <footer>本页为仓库内自包含引导，不依赖外部资源。详细规则从根目录 <code>AGENTS.md</code> 开始。</footer>
       </main>
     </div>
