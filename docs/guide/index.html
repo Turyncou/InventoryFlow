@@ -67,7 +67,7 @@
 $start-requirement-development &lt;已明确的需求&gt;
 $continue-project-work</pre><button class="copy" type="button" data-copy="command-text" aria-label="复制项目工作入口">复制命令</button></div><p>提交信息遵循 <code>TurInv-任务号 type "说明"</code>，并包含“原因 / 改动 / 影响”三行正文。agent 可以推送 work、feature 和 release，但不能向 <code>main</code> 或 <code>master</code> 推送。</p><p>数据库锁验证使用项目专用容器命令 <code>harness/testing/run-production-db-test.ps1</code>，不复用其他项目的数据库。</p></section>
         <section><div class="eyebrow">06 / Local proof</div><h2>用小而真实的基线验证服务端</h2><p><code>harness/testing/run-server-load-test.ps1</code> 通过项目自带的 k6 Docker runner 覆盖库存读取、订单创建、支付重复回调和订单取消。smoke、load、stress 档位面向笔记本的成功性证明，不用于推断生产容量。</p></section>
-        <section id="runtime"><div class="eyebrow">07 / Runtime</div><h2>两个终端，启动完整本地链路</h2><div class="cards"><article class="card"><h3>服务端 / 8080</h3><p>在 <code>app/</code> 执行 <code>.\mvnw.cmd spring-boot:run</code>，健康检查为 <code>/actuator/health</code>。</p></article><article class="card"><h3>前端 / 5173</h3><p>在 <code>frontend/</code> 执行 <code>npm install</code> 和 <code>npm run dev</code>；Vite 将 <code>/api</code> 代理到服务端。</p></article></div></section>
+        <section id="runtime"><div class="eyebrow">07 / Runtime</div><h2>两个终端，启动完整本地链路</h2><div class="cards"><article class="card"><h3>服务端 / 18080</h3><p>IDEA 中将 <code>SERVER_PORT</code> 设为 <code>18080</code> 后运行 Spring Boot，健康检查为 <code>/actuator/health</code>。</p></article><article class="card"><h3>前端 / 5173</h3><p>在 <code>frontend/</code> 执行 <code>npm install</code> 和 <code>npm run dev</code>；Vite 默认将 <code>/api</code> 代理到 18080。</p></article></div></section>
         <footer>本页为仓库内自包含引导，不依赖外部资源。详细规则从根目录 <code>AGENTS.md</code> 开始。</footer>
       </main>
     </div>

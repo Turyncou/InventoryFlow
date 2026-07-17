@@ -82,8 +82,13 @@ npm run dev
 ```
 
 前端默认地址为 `http://localhost:5173`。Vite 会把前端的 `/api` 请求代理到
-`http://localhost:8080`；如果服务端使用了其他端口，需要同步修改
-`frontend/vite.config.ts` 的 proxy 地址。
+`http://localhost:18080`。如需临时切换后端地址，可在启动前设置
+`INVENTORYFLOW_API_TARGET`，无需修改源码：
+
+```powershell
+$env:INVENTORYFLOW_API_TARGET = "http://localhost:8080"
+npm run dev
+```
 
 ### 停止服务
 
