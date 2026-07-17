@@ -44,6 +44,51 @@ $continue-project-work
 
 探索入口会自动读取 [`docs/stable/project-direction.md`](docs/stable/project-direction.md)，结合项目目标、已实现能力和需求价值选择下一项工作；继续入口会从上次未完成阶段恢复。项目目标可直接编辑该文件，也可以在对话中明确要求调整。官方 `/status` 命令保持不变。
 
+## 本地启动
+
+### 前置条件
+
+- Java 17 或更高版本，并使用仓库内的 Maven Wrapper。
+- Node.js 和 npm，用于运行 React/Vite 前端。
+- Docker 仅在执行生产等价数据库测试或 k6 压测时需要。
+
+### 启动服务端
+
+在项目根目录打开一个终端：
+
+```powershell
+cd app
+.\mvnw.cmd spring-boot:run
+```
+
+服务端默认监听 `http://localhost:8080`，健康检查地址为
+`http://localhost:8080/actuator/health`。需要更换端口时，在 PowerShell 中设置
+`$env:SERVER_PORT` 后再启动：
+
+```powershell
+cd app
+$env:SERVER_PORT = "18080"
+.\mvnw.cmd spring-boot:run
+```
+
+### 启动前端
+
+保持服务端运行，在另一个终端执行：
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+前端默认地址为 `http://localhost:5173`。Vite 会把前端的 `/api` 请求代理到
+`http://localhost:8080`；如果服务端使用了其他端口，需要同步修改
+`frontend/vite.config.ts` 的 proxy 地址。
+
+### 停止服务
+
+在运行服务的终端按 `Ctrl+C`。前端和服务端应分别在独立终端运行。
+
 ## 分支与验证
 
 功能流程为 `release/* -> feature/<任务号> -> work/<任务号>`。开发、测试和验收完成后，work 合入 feature，feature 再合入 release；已合入分支应删除。禁止 agent 向 `main` 或 `master` 推送。
@@ -52,6 +97,14 @@ $continue-project-work
 
 ```powershell
 app\mvnw.cmd test
+```
+
+在 `frontend/` 中运行前端检查：
+
+```powershell
+npm run typecheck
+npm test
+npm run build
 ```
 
 服务端 API 的本地负载基线使用项目自带的 k6 Docker runner。先启动 Spring Boot，再按需执行 smoke、load 或 stress；这些档位只证明本机可重复成功，不代表生产容量：
