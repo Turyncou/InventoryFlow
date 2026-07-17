@@ -79,3 +79,22 @@ The methods are summarized in the local reference
 `docs/references/requirements-engineering-reference.md`. External source
 details are maintained there so agents do not need network access during normal
 execution.
+
+## Latest Exploration: 2026-07-17
+
+The current release baseline now includes the inventory/order lifecycle,
+production-equivalent database locking evidence, conservative API load/stress
+baselines, and a browser-verified operator console. The active `TurFro-004`
+work branch is therefore a completion gate, not a reason to open another
+feature in parallel.
+
+| Rank | Candidate | Decision | Reason and next condition |
+| --- | --- | --- | --- |
+| 1 | R-021-04 timeout, retry, degradation, health, and recovery contracts | adopt after current feature release | Highest reliability leverage; define API contracts and failure injection before implementation. |
+| 2 | R-021-06 authorization, sensitive-data, and audit verification | needs-research | Important production boundary; first map actors, permissions, and data classification. |
+| 3 | R-021-03 inventory/ledger reconciliation and repair | needs-research | High audit value, but repair authority and drift evidence must be specified before code. |
+| 4 | R-021-05 operator UI and browser acceptance | in-progress | Implemented on `TurFro-004`; retain browser evidence and promote through feature/release review. |
+
+The next new feature after `TurFro-004` reaches `release/0.1.0` should be
+R-021-04, with bounded local failure scenarios and no claim of production
+availability until deployment-level evidence exists.

@@ -56,11 +56,12 @@ branches:
 
 ## Current Active Feature
 
-- Task number: none
-- Feature branch: none
-- Active work branch: none
-- Scope: TurInv-032 released; next requirement not started.
-- Status: release baseline is ready for the next feature.
+- Task number: `TurFro-004`
+- Feature branch: `feature/TurFro-004-commercial-grade-operations-console`
+- Active work branch: `work/TurFro-004-commercial-grade-operations-console`
+- Scope: commercial-grade dynamic operations console.
+- Status: implementation, automated checks, and browser acceptance pass; ready
+  for the feature acceptance and MR workflow.
 
 ## Current Work Summary
 
@@ -72,13 +73,17 @@ branches:
   testing, and production-equivalent database verification when required.
 - Frontend work now has a dedicated `TurFro-###` task prefix and must use the
   frontend development and UI acceptance agents when browser UI changes.
+- TurFro-004 now uses a real-time operations-console layout with linked
+  inventory/order actions, filters, collapsible audit history, and responsive
+  navigation. Playwright desktop/mobile flows and axe accessibility scans pass.
 
 ## Open Items
 
 - Extend load/stress tooling with soak, spike, or fault profiles only when a
   future requirement supplies a bounded local objective and acceptance criteria.
-- Add Playwright and axe browser acceptance tooling when the frontend reaches
-  the shared test-harness setup stage.
+- Keep Playwright and axe browser acceptance evidence current for frontend
+  changes; generated reports stay local under `frontend/playwright-report/` and
+  `frontend/test-results/`.
 - Use multi-agent parallel development inside a feature when slices are
   independent; use serial feature development when feature dependencies exist.
 
