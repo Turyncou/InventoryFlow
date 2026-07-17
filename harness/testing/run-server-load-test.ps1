@@ -1,7 +1,7 @@
 param(
     [ValidateSet('smoke', 'load', 'stress')]
     [string]$Profile = 'smoke',
-    [string]$BaseUrl = 'http://host.docker.internal:8080'
+    [string]$BaseUrl = 'http://host.docker.internal:18080'
 )
 
 $ErrorActionPreference = 'Stop'

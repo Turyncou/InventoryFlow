@@ -61,13 +61,13 @@ cd app
 .\mvnw.cmd spring-boot:run
 ```
 
-服务端默认监听 `http://localhost:8080`，健康检查地址为
-`http://localhost:8080/actuator/health`。需要更换端口时，在 PowerShell 中设置
+服务端默认监听 `http://localhost:18080`，健康检查地址为
+`http://localhost:18080/actuator/health`。需要更换端口时，在 PowerShell 中设置
 `$env:SERVER_PORT` 后再启动：
 
 ```powershell
 cd app
-$env:SERVER_PORT = "18080"
+$env:SERVER_PORT = "8080"
 .\mvnw.cmd spring-boot:run
 ```
 
