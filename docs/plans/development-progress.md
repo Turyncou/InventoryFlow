@@ -21,7 +21,8 @@ editing.
   idempotent deduction through `TurInv-017`, and order cancellation ledger
   through `TurInv-018`, high-concurrency testing standards through
   `TurInv-019`, Stop Hook summary repair through `TurInv-020`, and the
-  React/Vite frontend foundation through `TurFro-002`.
+  React/Vite frontend foundation through `TurFro-002`, and PowerShell argument
+  safety capability through `TurInv-029`.
 
 ## Active Feature Set
 
@@ -46,6 +47,7 @@ branches:
 | `TurInv-027` | `project-goal-explore-command` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-028` | `requirement-command-unicode` | merged into `release/0.1.0`; merged branches deleted |
 | `TurFro-002` | `inventory-operations-console` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-029` | `powershell-command-safety` | merged into `release/0.1.0`; merged branches deleted |
 
 ## Current Active Feature
 
