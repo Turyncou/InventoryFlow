@@ -36,8 +36,8 @@ understand the project's current capability shape before choosing work.
 | Security | Authorization, sensitive-data, and audit verification | candidate | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-06) |
 | Frontend | Frontend role and UI acceptance workflow | implemented | `.agents/agents/frontend-development-agent.md`; TurFro-001 |
 | Frontend | React/Vite operator inventory console foundation | implemented | `docs/design/TurFro-002-inventory-operations-console.md`; `frontend/`; release `0.1.0` |
-| Frontend | Commercial-grade dynamic operator console | in-progress | `docs/plans/requirements/TurFro-004-commercial-grade-operations-console.md`; `work/TurFro-004-commercial-grade-operations-console` |
-| Frontend | Browser acceptance automation with Playwright and axe | in-progress | `frontend/playwright.config.ts`, `frontend/e2e/`; 6 desktop/mobile tests pass |
+| Frontend | Commercial-grade dynamic operator console | implemented | `docs/plans/requirements/TurFro-004-commercial-grade-operations-console.md`; release `0.1.0` |
+| Frontend | Browser acceptance automation with Playwright and axe | implemented | `frontend/playwright.config.ts`, `frontend/e2e/`; 6 desktop/mobile tests pass; release `0.1.0` |
 | Harness | Startup context and project tool inventory | implemented | `docs/harness/startup-context.md`; release `0.1.0` |
 | Harness | Requirement-start skill and branch automation | implemented | `docs/harness/requirement-development-command.md`; release `0.1.0` |
 | Harness | Hooks, branch/MR gates, and visible verification summaries | implemented | `docs/harness/hooks.md`; TurInv-020 |

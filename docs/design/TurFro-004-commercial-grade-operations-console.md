@@ -33,5 +33,5 @@ source of truth.
   actions have automated coverage where the current test harness permits.
 - `npm run typecheck`, `npm test`, `npm run build`, frontend standards, and
   Impeccable detector checks pass.
-- Playwright and axe browser evidence remains a follow-up gate because the
-  repository does not yet include that runner.
+- Playwright desktop/mobile flows and axe WCAG checks pass.
+- Release status: merged into `release/0.1.0` after work and feature review.
