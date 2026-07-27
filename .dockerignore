@@ -1,0 +1,14 @@
+.git
+.codex
+.agents
+.superpowers
+.githooks
+.idea
+.mvn-cache
+episodes
+app/target
+frontend/node_modules
+frontend/dist
+frontend/playwright-report
+frontend/test-results
+*.log
