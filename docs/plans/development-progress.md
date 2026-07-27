@@ -27,7 +27,8 @@ editing.
   conservative server API load/stress baselines through `TurInv-032`, and the
   commercial-grade operator console with Playwright/axe browser acceptance
   through `TurFro-004`. TurInv-036 adds bounded timeout, retry, circuit,
-  recovery, and safe snapshot contracts.
+  recovery, and safe snapshot contracts. TurInv-037 adds the portable
+  PostgreSQL/Flyway Docker Compose production runtime baseline.
 
 ## Active Feature Set
 
@@ -58,15 +59,14 @@ branches:
 | `TurInv-032` | `server-api-load-stress-testing` | merged into `release/0.1.0`; merged branches deleted |
 | `TurFro-004` | `commercial-grade-operations-console` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-036` | `timeout-retry-recovery-contracts` | merged into `release/0.1.0`; merged branches pending cleanup |
-| `TurInv-037` | `production-portable-runtime` | feature acceptance passed; release MR pending |
+| `TurInv-037` | `production-portable-runtime` | merged into `release/0.1.0`; merged branches pending cleanup |
 
 ## Current Active Feature
 
-- Task number: none; TurInv-036 is released.
-- Feature branch: `feature/TurInv-036-timeout-retry-recovery-contracts` (merged)
+- Task number: none; TurInv-036 and TurInv-037 are released.
+- Feature branch: `feature/TurInv-037-production-portable-runtime` (merged)
 - Active work branch: none.
-- Scope: bounded external dependency timeout, retry, circuit, and recovery
-  contracts.
+- Scope: portable PostgreSQL/Flyway Docker Compose production runtime baseline.
 - Status: released to `release/0.1.0`; do not merge this release to `main` or
   `master` automatically.
 
@@ -88,8 +88,8 @@ branches:
 - TurInv-036 is isolated under `app/.../resilience/`; 12 focused tests and the
   full 35-test suite pass. It is not yet wired to a real provider.
 - TurInv-037 adds a PostgreSQL/Flyway production profile, Docker Compose
-  runtime, non-root containers, Nginx API proxy, and portable smoke test;
-  feature acceptance passed and release MR is pending.
+  runtime, non-root containers, Nginx API proxy, and portable smoke test; it is
+  released and its short branches are ready for cleanup.
 
 ## Open Items
 
