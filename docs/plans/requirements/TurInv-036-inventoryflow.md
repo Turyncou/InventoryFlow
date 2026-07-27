@@ -103,6 +103,11 @@ business flows.
   executor, three-state circuit, safe snapshot, and generic unavailable errors.
 - Added 12 focused tests and the full suite now reports 35 passing tests.
 - Java syntax/style and compile checks pass.
+- Functional acceptance passed: all five acceptance criteria are covered by
+  focused tests and the unchanged business suite; UI acceptance is not
+  applicable because no browser behavior changed.
+- Self-learning review completed; the Maven wrapper comma-selector failure was
+  persisted in the PowerShell safety skill and learning-signal registry.
 - The first focused command exposed a PowerShell comma-argument parsing issue;
   subsequent verification used quoted single-test selectors and the wrapper
   without comma-separated selectors. This task does not modify the wrapper.
