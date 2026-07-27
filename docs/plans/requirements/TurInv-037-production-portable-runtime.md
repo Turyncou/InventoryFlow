@@ -111,3 +111,17 @@ criteria are observable locally with Docker Compose.
   project Maven mirror.
 - Fixed two build/runtime issues found during verification: frontend Docker
   workdir for `npm ci`, and Alpine IPv6 `localhost` health-check resolution.
+
+## Functional Acceptance
+
+- Passed: clean Compose build produced both project images using the vendored
+  Maven mirror configuration.
+- Passed: PostgreSQL, backend, and frontend containers reached healthy state;
+  backend and frontend ran as the `inventoryflow` non-root user.
+- Passed: production smoke created inventory, created an order, confirmed
+  payment, and verified `/api/health` through the Nginx public port.
+- Passed: a product remained readable after restarting the PostgreSQL
+  container, proving the named volume is active.
+- Passed: existing Maven and frontend checks remained green.
+- Deferred by design: TLS, external secret management, backups, monitoring,
+  autoscaling, and capacity certification require the target deployment.
