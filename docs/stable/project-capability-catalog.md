@@ -31,7 +31,7 @@ understand the project's current capability shape before choosing work.
 | Reliability | High-concurrency and availability test standard | implemented | `docs/standards/high-concurrency-testing.md`; TurInv-019 |
 | Reliability | Production-equivalent database lock/isolation verification | implemented | `docs/plans/requirements/TurInv-031-production-db-lock-isolation-verification.md`; release `0.1.0` |
 | Reliability | Load, stress, soak, spike, and fault testing tooling | implemented | `docs/design/TurInv-032-server-api-load-stress-testing.md`; R-021-02; release/0.1.0 |
-| Reliability | Timeout, retry, degradation, health, and recovery contracts | candidate | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-04) |
+| Reliability | Timeout, retry, degradation, health, and recovery contracts | implemented | `docs/plans/requirements/TurInv-036-inventoryflow.md`; `docs/design/TurInv-036-timeout-retry-recovery-contracts.md`; release `0.1.0` |
 | Operations | Inventory and ledger reconciliation/repair | needs-research | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-03) |
 | Security | Authorization, sensitive-data, and audit verification | candidate | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-06) |
 | Frontend | Frontend role and UI acceptance workflow | implemented | `.agents/agents/frontend-development-agent.md`; TurFro-001 |

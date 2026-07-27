@@ -30,6 +30,11 @@ implementation, not as presentation details.
 5. After any command with nested quoting, inspect its exit code and verify the
    resulting state with `git status`, a file readback, or a focused test.
 
+6. Maven test selectors containing commas are unsafe through this repository's
+   PowerShell wrapper because the wrapper reparses `@args`. Prefer one
+   `-Dtest=ClassName` invocation per command, or invoke cached Maven directly
+   with Java 17+ when a combined selector is required.
+
 ## Git Message Preflight
 
 Before committing, verify the intended subject literally matches:

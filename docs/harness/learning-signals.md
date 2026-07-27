@@ -27,6 +27,21 @@ No open signals yet.
 
 ## Accepted Signals
 
+## 2026-07-27 maven-wrapper-comma-selector
+
+- Signal: A comma-separated Maven `-Dtest` selector is reparsed by the
+  project's PowerShell wrapper and fails before Maven starts.
+- Evidence: The TurInv-036 focused selector failed at the wrapper boundary;
+  direct cached Maven verification with Java 20 passed.
+- Frequency: reproduced during TurInv-036 focused verification.
+- Impact: can create false test failures and waste debugging turns.
+- Suspected capability gap: PowerShell guidance lacked wrapper argument
+  reparsing and the Java version required by cached dependencies.
+- Candidate persistence: `.agents/skills/common/using-powershell-safely/SKILL.md`.
+- Generality: applies to all comma-containing Maven selectors in InventoryFlow.
+- Status: accepted
+- Owner: harness-learning-agent
+
 ## 2026-07-17 powershell-argument-boundaries
 
 - Signal: PowerShell quoting and nested Git commit arguments caused repeated
