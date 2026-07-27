@@ -57,17 +57,17 @@ branches:
 | `TurInv-031` | `production-db-lock-isolation-verification` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-032` | `server-api-load-stress-testing` | merged into `release/0.1.0`; merged branches deleted |
 | `TurFro-004` | `commercial-grade-operations-console` | merged into `release/0.1.0`; merged branches deleted |
-| `TurInv-036` | `timeout-retry-recovery-contracts` | work MR merged to feature; feature acceptance and release MR in progress |
+| `TurInv-036` | `timeout-retry-recovery-contracts` | merged into `release/0.1.0`; merged branches pending cleanup |
 
 ## Current Active Feature
 
-- Task number: `TurInv-036`
-- Feature branch: `feature/TurInv-036-timeout-retry-recovery-contracts`
-- Active work branch: `work/TurInv-036-timeout-retry-recovery-contracts`
+- Task number: none; TurInv-036 is released.
+- Feature branch: `feature/TurInv-036-timeout-retry-recovery-contracts` (merged)
+- Active work branch: none.
 - Scope: bounded external dependency timeout, retry, circuit, and recovery
   contracts.
-- Status: implementation and work MR passed; feature acceptance and release MR
-  are pending.
+- Status: released to `release/0.1.0`; do not merge this release to `main` or
+  `master` automatically.
 
 ## Current Work Summary
 
