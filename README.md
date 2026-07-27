@@ -94,6 +94,28 @@ npm run dev
 
 在运行服务的终端按 `Ctrl+C`。前端和服务端应分别在独立终端运行。
 
+### 可移植生产运行
+
+仓库提供独立的 Docker Compose 生产基线，运行主机只需要 Docker
+Compose，不需要安装 Java、Maven 或 Node.js。首次运行：
+
+```powershell
+Copy-Item .env.production.example .env.production
+# 编辑 .env.production，替换数据库密码
+docker compose --env-file .env.production -f deploy/compose.production.yml up -d --build
+powershell -File harness/deployment/run-production-smoke.ps1
+```
+
+访问 `http://localhost:8080`。停止服务但保留数据库数据：
+
+```powershell
+docker compose --env-file .env.production -f deploy/compose.production.yml down
+```
+
+删除数据库数据必须显式执行 `down -v`。生产部署仍需由运维补充 TLS、
+反向代理策略、密钥管理、备份恢复、日志监控和容量配置；本 Compose 文件
+是可移植运行基线，不替代完整云环境上线方案。
+
 ## 分支与验证
 
 功能流程为 `release/* -> feature/<任务号> -> work/<任务号>`。开发、测试和验收完成后，work 合入 feature，feature 再合入 release；已合入分支应删除。禁止 agent 向 `main` 或 `master` 推送。
