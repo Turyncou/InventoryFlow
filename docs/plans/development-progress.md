@@ -56,11 +56,16 @@ branches:
 | `TurInv-031` | `production-db-lock-isolation-verification` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-032` | `server-api-load-stress-testing` | merged into `release/0.1.0`; merged branches deleted |
 | `TurFro-004` | `commercial-grade-operations-console` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-036` | `timeout-retry-recovery-contracts` | implementation in progress on `work/TurInv-036-timeout-retry-recovery-contracts` |
 
 ## Current Active Feature
 
-- No active feature. The next adopted requirement is R-021-04: timeout, retry,
-  degradation, health, and recovery contracts.
+- Task number: `TurInv-036`
+- Feature branch: `feature/TurInv-036-timeout-retry-recovery-contracts`
+- Active work branch: `work/TurInv-036-timeout-retry-recovery-contracts`
+- Scope: bounded external dependency timeout, retry, circuit, and recovery
+  contracts.
+- Status: requirements and design ready; implementation pending.
 
 ## Current Work Summary
 
@@ -75,6 +80,8 @@ branches:
 - TurFro-004 is released with a real-time operations-console layout, linked
   inventory/order actions, filters, collapsible audit history, responsive
   navigation, and passing Playwright desktop/mobile plus axe scans.
+- TurInv-036 explicitly excludes database recovery, distributed state, and
+  deployment topology from the first resilience slice.
 
 ## Open Items
 
