@@ -26,7 +26,8 @@ editing.
   `TurInv-030`, production database verification through `TurInv-031`, and
   conservative server API load/stress baselines through `TurInv-032`, and the
   commercial-grade operator console with Playwright/axe browser acceptance
-  through `TurFro-004`.
+  through `TurFro-004`. TurInv-036 adds bounded timeout, retry, circuit,
+  recovery, and safe snapshot contracts.
 
 ## Active Feature Set
 
@@ -56,7 +57,7 @@ branches:
 | `TurInv-031` | `production-db-lock-isolation-verification` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-032` | `server-api-load-stress-testing` | merged into `release/0.1.0`; merged branches deleted |
 | `TurFro-004` | `commercial-grade-operations-console` | merged into `release/0.1.0`; merged branches deleted |
-| `TurInv-036` | `timeout-retry-recovery-contracts` | implementation in progress on `work/TurInv-036-timeout-retry-recovery-contracts` |
+| `TurInv-036` | `timeout-retry-recovery-contracts` | work MR merged to feature; feature acceptance and release MR in progress |
 
 ## Current Active Feature
 
@@ -65,7 +66,8 @@ branches:
 - Active work branch: `work/TurInv-036-timeout-retry-recovery-contracts`
 - Scope: bounded external dependency timeout, retry, circuit, and recovery
   contracts.
-- Status: requirements and design ready; implementation pending.
+- Status: implementation and work MR passed; feature acceptance and release MR
+  are pending.
 
 ## Current Work Summary
 
@@ -82,6 +84,8 @@ branches:
   navigation, and passing Playwright desktop/mobile plus axe scans.
 - TurInv-036 explicitly excludes database recovery, distributed state, and
   deployment topology from the first resilience slice.
+- TurInv-036 is isolated under `app/.../resilience/`; 12 focused tests and the
+  full 35-test suite pass. It is not yet wired to a real provider.
 
 ## Open Items
 
@@ -108,9 +112,12 @@ branches:
 - `harness\testing\run-server-load-test.ps1 -Profile smoke|load|stress`:
   all three local k6 profiles passed with 0% HTTP and workflow errors.
 - `app\mvnw.cmd test`: 23 tests passed after TurInv-032.
+- `app\mvnw.cmd test`: 35 tests passed for TurInv-036.
+- `harness\hooks\java-syntax-style-agent.ps1 -Compile`: Java style and compile
+  checks passed for TurInv-036.
 
 ## Handoff Notes
 
-- Select R-021-04 from `docs/stable/project-capability-catalog.md` before
-  starting the next feature branch.
+- After release, select the next candidate from
+  `docs/stable/project-capability-catalog.md`.
 - Use `docs/harness/git-branching-policy.md` for branch and task-number rules.
