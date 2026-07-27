@@ -58,7 +58,7 @@ branches:
 | `TurInv-032` | `server-api-load-stress-testing` | merged into `release/0.1.0`; merged branches deleted |
 | `TurFro-004` | `commercial-grade-operations-console` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-036` | `timeout-retry-recovery-contracts` | merged into `release/0.1.0`; merged branches pending cleanup |
-| `TurInv-037` | `production-portable-runtime` | implementation in progress on `work/TurInv-037-production-portable-runtime` |
+| `TurInv-037` | `production-portable-runtime` | feature acceptance passed; release MR pending |
 
 ## Current Active Feature
 
@@ -88,8 +88,8 @@ branches:
 - TurInv-036 is isolated under `app/.../resilience/`; 12 focused tests and the
   full 35-test suite pass. It is not yet wired to a real provider.
 - TurInv-037 adds a PostgreSQL/Flyway production profile, Docker Compose
-  runtime, non-root containers, Nginx API proxy, and portable smoke test; MR
-  review is pending.
+  runtime, non-root containers, Nginx API proxy, and portable smoke test;
+  feature acceptance passed and release MR is pending.
 
 ## Open Items
 
