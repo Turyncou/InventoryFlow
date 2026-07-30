@@ -3,6 +3,20 @@
 InventoryFlow is an inventory and order consistency system for realistic
 business scenarios.
 
+## Project Goal
+
+InventoryFlow is intended to be a high-concurrency, high-availability
+inventory and order consistency system. It must preserve business correctness
+under concurrent requests, repeated notifications, dependency timeouts,
+partial failures, and instance restarts while remaining portable to a real
+production-like runtime.
+
+The project is successful when it can demonstrate, with production-equivalent
+tests and observable evidence, that inventory, order state, payment effects,
+and ledger records remain consistent; that failures degrade and recover within
+defined boundaries; and that operators can detect, diagnose, and replay the
+relevant evidence without guessing.
+
 ## Business Scope
 
 InventoryFlow manages the core lifecycle around:
@@ -28,11 +42,23 @@ The project focuses on problems that commonly appear in production systems:
 InventoryFlow must keep inventory changes and order states accurate and
 reliable across the full order lifecycle.
 
-The system direction is high-concurrency and high-availability oriented. Design
-choices should avoid single-process assumptions, hidden global state, and
+Design choices must avoid single-process assumptions, hidden global state, and
 non-idempotent side effects. Business operations that touch inventory, order
 state, payment callbacks, or ledger records must be safe under concurrent
-requests and repeated external notifications.
+requests and repeated external notifications. Availability mechanisms must
+define timeout, retry, degradation, recovery, and observability behavior rather
+than silently hiding failures.
+
+## Goal Outcomes
+
+- **Concurrency correctness:** no overselling, duplicate deduction, or illegal
+  state transition under concurrent execution.
+- **Availability resilience:** bounded failure behavior, restart recovery, and
+  explicit health/readiness signals for runtime dependencies.
+- **Operational evidence:** ledger, logs, metrics, traces, and test artifacts
+  support diagnosis and recovery.
+- **Portable verification:** the same core flow can be exercised locally with
+  a production-equivalent database and a repeatable runtime package.
 
 Every inventory freeze, deduction, and release must be traceable through a
 complete inventory ledger. The ledger is a first-class business capability: it
