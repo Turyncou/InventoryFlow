@@ -60,15 +60,17 @@ branches:
 | `TurFro-004` | `commercial-grade-operations-console` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-036` | `timeout-retry-recovery-contracts` | merged into `release/0.1.0`; merged branches pending cleanup |
 | `TurInv-037` | `production-portable-runtime` | merged into `release/0.1.0`; merged branches pending cleanup |
+| `TurInv-038` | `high-concurrency-high-availability-goal` | goal update in progress on `work/TurInv-038-high-concurrency-high-availability-goal` |
 
 ## Current Active Feature
 
-- Task number: none; TurInv-036 and TurInv-037 are released.
-- Feature branch: `feature/TurInv-037-production-portable-runtime` (merged)
-- Active work branch: none.
-- Scope: portable PostgreSQL/Flyway Docker Compose production runtime baseline.
-- Status: released to `release/0.1.0`; do not merge this release to `main` or
-  `master` automatically.
+- Task number: `TurInv-038`
+- Feature branch: `feature/TurInv-038-high-concurrency-high-availability-goal`
+- Active work branch: `work/TurInv-038-high-concurrency-high-availability-goal`
+- Scope: make high-concurrency and high-availability the explicit durable
+  project goal.
+- Status: goal wording and acceptance criteria are being updated; no product
+  code changes are in scope.
 
 ## Current Work Summary
 
