@@ -60,17 +60,18 @@ branches:
 | `TurFro-004` | `commercial-grade-operations-console` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-036` | `timeout-retry-recovery-contracts` | merged into `release/0.1.0`; merged branches pending cleanup |
 | `TurInv-037` | `production-portable-runtime` | merged into `release/0.1.0`; merged branches pending cleanup |
-| `TurInv-038` | `high-concurrency-high-availability-goal` | goal update in progress on `work/TurInv-038-high-concurrency-high-availability-goal` |
+| `TurInv-038` | `high-concurrency-high-availability-goal` | merged into `release/0.1.0`; merged branches pending cleanup |
 
 ## Current Active Feature
 
-- Task number: `TurInv-038`
+- Task number: none; TurInv-038 goal update is released.
 - Feature branch: `feature/TurInv-038-high-concurrency-high-availability-goal`
-- Active work branch: `work/TurInv-038-high-concurrency-high-availability-goal`
+  (merged)
+- Active work branch: none.
 - Scope: make high-concurrency and high-availability the explicit durable
   project goal.
-- Status: goal wording and acceptance criteria are being updated; no product
-  code changes are in scope.
+- Status: released to `release/0.1.0`; do not merge this release to `main` or
+  `master` automatically.
 
 ## Current Work Summary
 
