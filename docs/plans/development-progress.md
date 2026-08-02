@@ -61,17 +61,17 @@ branches:
 | `TurInv-036` | `timeout-retry-recovery-contracts` | merged into `release/0.1.0`; merged branches pending cleanup |
 | `TurInv-037` | `production-portable-runtime` | merged into `release/0.1.0`; merged branches pending cleanup |
 | `TurInv-038` | `high-concurrency-high-availability-goal` | merged into `release/0.1.0`; merged branches pending cleanup |
+| `TurInv-039` | `million-scale-traffic-governance-goal` | goal update in progress on `work/TurInv-039-million-scale-traffic-governance-goal` |
 
 ## Current Active Feature
 
-- Task number: none; TurInv-038 goal update is released.
-- Feature branch: `feature/TurInv-038-high-concurrency-high-availability-goal`
-  (merged)
-- Active work branch: none.
-- Scope: make high-concurrency and high-availability the explicit durable
-  project goal.
-- Status: released to `release/0.1.0`; do not merge this release to `main` or
-  `master` automatically.
+- Task number: `TurInv-039`
+- Feature branch: `feature/TurInv-039-million-scale-traffic-governance-goal`
+- Active work branch: `work/TurInv-039-million-scale-traffic-governance-goal`
+- Scope: add million-scale traffic governance and capacity-planning outcomes
+  to the durable project goal.
+- Status: goal wording and acceptance criteria are being updated; no product
+  code changes are in scope.
 
 ## Current Work Summary
 

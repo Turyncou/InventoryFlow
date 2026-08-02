@@ -17,6 +17,12 @@ and ledger records remain consistent; that failures degrade and recover within
 defined boundaries; and that operators can detect, diagnose, and replay the
 relevant evidence without guessing.
 
+The target scale includes million-scale traffic scenarios. This means the
+system must define how traffic is admitted, distributed, throttled, isolated,
+and recovered across multiple runtime instances. "Ten million visits" is a
+capacity-planning scenario, not a claim that one laptop or one process can
+serve ten million requests.
+
 ## Business Scope
 
 InventoryFlow manages the core lifecycle around:
@@ -59,6 +65,11 @@ than silently hiding failures.
   support diagnosis and recovery.
 - **Portable verification:** the same core flow can be exercised locally with
   a production-equivalent database and a repeatable runtime package.
+- **Traffic governance at scale:** ingress and service layers must support
+  health-aware routing, weighted distribution, rate limits, backpressure,
+  overload isolation, and measurable capacity planning for ten-million-visit
+  scenarios. Formal targets must state the time window, peak RPS, latency,
+  error-rate, and recovery objectives.
 
 Every inventory freeze, deduction, and release must be traceable through a
 complete inventory ledger. The ledger is a first-class business capability: it
