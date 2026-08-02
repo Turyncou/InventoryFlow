@@ -106,6 +106,14 @@ docker compose --env-file .env.production -f deploy/compose.production.yml up -d
 powershell -File harness/deployment/run-production-smoke.ps1
 ```
 
+默认 smoke 只执行只读健康检查。若在隔离的本地生产模拟数据库上验证完整
+业务链路，必须显式使用 `-RunBusinessFlow`；该流程会写入商品、订单和支付
+数据，不得对真实生产数据库运行：
+
+```powershell
+powershell -File harness/deployment/run-production-smoke.ps1 -RunBusinessFlow
+```
+
 访问 `http://localhost:8080`。停止服务但保留数据库数据：
 
 ```powershell
@@ -115,6 +123,8 @@ docker compose --env-file .env.production -f deploy/compose.production.yml down
 删除数据库数据必须显式执行 `down -v`。生产部署仍需由运维补充 TLS、
 反向代理策略、密钥管理、备份恢复、日志监控和容量配置；本 Compose 文件
 是可移植运行基线，不替代完整云环境上线方案。
+
+上线前逐项执行 [`docs/standards/production-readiness-checklist.md`](docs/standards/production-readiness-checklist.md)，并保存测试与恢复证据。
 
 ## 分支与验证
 

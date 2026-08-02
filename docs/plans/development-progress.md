@@ -58,18 +58,19 @@ branches:
 | `TurInv-031` | `production-db-lock-isolation-verification` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-032` | `server-api-load-stress-testing` | merged into `release/0.1.0`; merged branches deleted |
 | `TurFro-004` | `commercial-grade-operations-console` | merged into `release/0.1.0`; merged branches deleted |
-| `TurInv-036` | `timeout-retry-recovery-contracts` | merged into `release/0.1.0`; merged branches pending cleanup |
-| `TurInv-037` | `production-portable-runtime` | merged into `release/0.1.0`; merged branches pending cleanup |
-| `TurInv-038` | `high-concurrency-high-availability-goal` | merged into `release/0.1.0`; merged branches pending cleanup |
+| `TurInv-036` | `timeout-retry-recovery-contracts` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-037` | `production-portable-runtime` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-038` | `high-concurrency-high-availability-goal` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-039` | `million-scale-traffic-governance-goal` | implemented; released to `release/0.1.0` |
 | `TurInv-040` | `multi-instance-traffic-governance-baseline` | implemented; released to `release/0.1.0` |
 | `TurInv-041` | `traffic-governance-acceptance-script-fix` | implemented; released to `release/0.1.0` |
 | `TurInv-042` | `production-db-test-cleanup` | implemented; released to `release/0.1.0` |
+| `TurInv-043` | `production-risk-hardening` | in progress on `work/TurInv-043-production-risk-hardening` |
 
 ## Current Active Feature
 
-- No active feature. The latest completed change is `TurInv-042`, released to
-  `release/0.1.0`.
+- The active feature is `TurInv-043`, which hardens production smoke safety,
+  dependency reproducibility, and deployment readiness documentation.
 
 ## Current Work Summary
 
