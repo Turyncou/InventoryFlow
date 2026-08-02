@@ -62,11 +62,17 @@ branches:
 | `TurInv-037` | `production-portable-runtime` | merged into `release/0.1.0`; merged branches pending cleanup |
 | `TurInv-038` | `high-concurrency-high-availability-goal` | merged into `release/0.1.0`; merged branches pending cleanup |
 | `TurInv-039` | `million-scale-traffic-governance-goal` | implemented; released to `release/0.1.0` |
+| `TurInv-040` | `multi-instance-traffic-governance-baseline` | requirement analysis and design in progress on `work/TurInv-040-multi-instance-traffic-governance-baseline` |
 
 ## Current Active Feature
 
-- No active feature. The latest completed change is `TurInv-039`, released to
-  `release/0.1.0`.
+- Task number: `TurInv-040`
+- Feature branch: `feature/TurInv-040-multi-instance-traffic-governance-baseline`
+- Active work branch: `work/TurInv-040-multi-instance-traffic-governance-baseline`
+- Scope: portable multi-instance traffic governance and repeatable capacity
+   verification.
+- Status: requirement analysis and design in progress; no implementation
+  claim yet.
 
 ## Current Work Summary
 
