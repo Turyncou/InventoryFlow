@@ -142,6 +142,21 @@ powershell -File harness/testing/run-server-load-test.ps1 -Profile load
 powershell -File harness/testing/run-server-load-test.ps1 -Profile stress
 ```
 
+多实例流量治理验证使用独立的 Compose 文件和 `8081` 端口，不会替换默认
+的三个生产基线容器。先准备 `.env.production`，再启动验证栈：
+
+```powershell
+docker compose -p inventoryflow-traffic --env-file .env.production -f deploy/compose.traffic-governance.yml up -d --build
+powershell -File harness/testing/run-traffic-governance-test.ps1
+```
+
+该验证栈包含两个可区分的 backend 实例，检查健康实例摘除、加权流量分配、
+限流和恢复。结束后由用户决定是否停止验证栈：
+
+```powershell
+docker compose -p inventoryflow-traffic --env-file .env.production -f deploy/compose.traffic-governance.yml down
+```
+
 生产等价数据库锁验证使用项目专用 PostgreSQL 容器：
 
 ```powershell

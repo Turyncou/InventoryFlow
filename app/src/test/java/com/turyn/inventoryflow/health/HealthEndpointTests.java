@@ -20,6 +20,7 @@ class HealthEndpointTests {
         mockMvc.perform(get("/api/health"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"))
-                .andExpect(jsonPath("$.service").value("InventoryFlow"));
+                .andExpect(jsonPath("$.service").value("InventoryFlow"))
+                .andExpect(jsonPath("$.instance").isNotEmpty());
     }
 }

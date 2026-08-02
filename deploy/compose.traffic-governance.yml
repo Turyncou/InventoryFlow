@@ -1,0 +1,58 @@
+services:
+  postgres-traffic:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: inventoryflow
+      POSTGRES_USER: ${DB_USERNAME:?DB_USERNAME is required}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+    volumes:
+      - inventoryflow-postgres-traffic:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend-a:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.app
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://postgres-traffic:5432/inventoryflow
+      DB_USERNAME: ${DB_USERNAME:?DB_USERNAME is required}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      INSTANCE_ID: backend-a
+      SERVER_PORT: 18080
+    depends_on:
+      postgres-traffic:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:18080/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  backend-b:
+    extends:
+      service: backend-a
+    environment:
+      INSTANCE_ID: backend-b
+
+  traffic-frontend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+    ports:
+      - "${INVENTORYFLOW_TRAFFIC_PORT:-8081}:8080"
+    volumes:
+      - ./nginx.traffic-governance.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      backend-a:
+        condition: service_healthy
+      backend-b:
+        condition: service_healthy
+
+volumes:
+  inventoryflow-postgres-traffic:
