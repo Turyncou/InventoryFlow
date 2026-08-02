@@ -65,12 +65,12 @@ branches:
 | `TurInv-040` | `multi-instance-traffic-governance-baseline` | implemented; released to `release/0.1.0` |
 | `TurInv-041` | `traffic-governance-acceptance-script-fix` | implemented; released to `release/0.1.0` |
 | `TurInv-042` | `production-db-test-cleanup` | implemented; released to `release/0.1.0` |
-| `TurInv-043` | `production-risk-hardening` | in progress on `work/TurInv-043-production-risk-hardening` |
+| `TurInv-043` | `production-risk-hardening` | merged into `release/0.1.0`; merged branches deleted |
 
 ## Current Active Feature
 
-- The active feature is `TurInv-043`, which hardens production smoke safety,
-  dependency reproducibility, and deployment readiness documentation.
+- No active feature. The latest completed change is `TurInv-043`, released to
+  `release/0.1.0` after production-risk hardening and readiness review.
 
 ## Current Work Summary
 
