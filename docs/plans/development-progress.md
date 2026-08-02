@@ -63,11 +63,17 @@ branches:
 | `TurInv-038` | `high-concurrency-high-availability-goal` | merged into `release/0.1.0`; merged branches pending cleanup |
 | `TurInv-039` | `million-scale-traffic-governance-goal` | implemented; released to `release/0.1.0` |
 | `TurInv-040` | `multi-instance-traffic-governance-baseline` | implemented; released to `release/0.1.0` |
+| `TurInv-041` | `traffic-governance-acceptance-script-fix` | verification-tool fix in progress on `work/TurInv-041-traffic-governance-acceptance-script-fix` |
 
 ## Current Active Feature
 
-- No active feature. The latest completed change is `TurInv-040`, released to
-  `release/0.1.0`.
+- Task number: `TurInv-041`
+- Feature branch: `feature/TurInv-041-traffic-governance-acceptance-script-fix`
+- Active work branch: `work/TurInv-041-traffic-governance-acceptance-script-fix`
+- Scope: make the traffic governance acceptance test reliable across Windows
+  PowerShell versions.
+- Status: verification-tool fix is implemented locally; final checks and MR
+  flow pending.
 
 ## Current Work Summary
 
