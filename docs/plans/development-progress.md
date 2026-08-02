@@ -64,11 +64,16 @@ branches:
 | `TurInv-039` | `million-scale-traffic-governance-goal` | implemented; released to `release/0.1.0` |
 | `TurInv-040` | `multi-instance-traffic-governance-baseline` | implemented; released to `release/0.1.0` |
 | `TurInv-041` | `traffic-governance-acceptance-script-fix` | implemented; released to `release/0.1.0` |
+| `TurInv-042` | `production-db-test-cleanup` | verification-tool fix in progress on `work/TurInv-042-production-db-test-cleanup` |
 
 ## Current Active Feature
 
-- No active feature. The latest completed change is `TurInv-041`, released to
-  `release/0.1.0`.
+- Task number: `TurInv-042`
+- Feature branch: `feature/TurInv-042-production-db-test-cleanup`
+- Active work branch: `work/TurInv-042-production-db-test-cleanup`
+- Scope: automatically clean the owned PostgreSQL test container after
+  production-equivalent database verification.
+- Status: implementation and verification in progress.
 
 ## Current Work Summary
 

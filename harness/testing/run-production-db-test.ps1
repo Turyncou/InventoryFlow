@@ -15,4 +15,5 @@ try {
     }
 } finally {
     Pop-Location
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -Remove | Out-Null
 }
