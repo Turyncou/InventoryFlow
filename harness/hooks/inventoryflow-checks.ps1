@@ -238,6 +238,18 @@ function Invoke-FunctionalChecks {
     Write-Check "No app Maven project found; functional check skipped."
 }
 
+function Invoke-ReleaseDocumentationCheck {
+    $script = "harness/hooks/release-documentation-check.ps1"
+    if (-not (Test-Path -LiteralPath $script)) {
+        throw "Release documentation check script is missing: $script"
+    }
+    Write-Check "Running release documentation check."
+    powershell -NoProfile -ExecutionPolicy Bypass -File $script
+    if ($LASTEXITCODE -ne 0) {
+        throw "Release documentation check failed with exit code $LASTEXITCODE."
+    }
+}
+
 try {
     $repoRoot = Get-RepoRoot
     Set-Location $repoRoot
@@ -261,6 +273,10 @@ try {
         "pre-push" {
             Assert-BranchPolicy -ForPush
             Test-CodexPolicy
+            $pushBranch = (git branch --show-current).Trim()
+            if ($pushBranch -match "^release/") {
+                Invoke-ReleaseDocumentationCheck
+            }
         }
         "syntax" {
             $files = Get-ChangedFiles

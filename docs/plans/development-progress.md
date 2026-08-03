@@ -28,7 +28,10 @@ editing.
   commercial-grade operator console with Playwright/axe browser acceptance
   through `TurFro-004`. TurInv-036 adds bounded timeout, retry, circuit,
   recovery, and safe snapshot contracts. TurInv-037 adds the portable
-  PostgreSQL/Flyway Docker Compose production runtime baseline.
+  PostgreSQL/Flyway Docker Compose production runtime baseline. TurInv-039
+  through TurInv-043 add traffic governance, production database cleanup, and
+  production risk hardening. TurInv-044 adds the release documentation
+  contract and its pre-push gate.
 
 ## Active Feature Set
 
@@ -91,7 +94,10 @@ branches:
   full 35-test suite pass. It is not yet wired to a real provider.
 - TurInv-037 adds a PostgreSQL/Flyway production profile, Docker Compose
   runtime, non-root containers, Nginx API proxy, and portable smoke test; it is
-  released and its short branches are ready for cleanup.
+  released and its short branches were deleted.
+- Every release now requires synchronized README, visual guide, progress, and
+  capability-catalog documentation; release pushes enforce the user-facing
+  README/HTML baseline markers.
 
 ## Open Items
 

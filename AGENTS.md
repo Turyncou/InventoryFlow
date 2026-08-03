@@ -79,6 +79,7 @@ InventoryFlow/
 | Check learning signals or user model | `docs/harness/learning-signals.md`, `docs/harness/user-model.md` |
 | Check hook-based workflow gates | `docs/harness/hooks.md`, `.codex/hooks.json`, `harness/hooks/inventoryflow-checks.ps1` |
 | Check production deployment blockers | `docs/standards/production-readiness-checklist.md`, `README.md` |
+| Maintain release-facing project documentation | `docs/harness/release-documentation.md`, `README.md`, `docs/guide/index.html`, `docs/plans/development-progress.md`, `docs/stable/project-capability-catalog.md` |
 | Refresh startup environment and tool context | `docs/harness/startup-context.md`, `docs/standards/project-tool-inventory.md`, `.codex/hooks.json`, `harness/hooks/codex-session-start-hook.ps1` |
 | Use project conversation commands | `docs/harness/user-commands.md` |
 | Start a requirement development flow | `.agents/skills/common/start-requirement-development/SKILL.md`, `docs/harness/requirement-development-command.md`, `harness/startup/start-requirement-development.ps1` |
@@ -99,7 +100,7 @@ InventoryFlow/
 | Requirement development command changes | `docs/harness/requirement-development-command.md`, `docs/harness/git-branching-policy.md`, `docs/harness/context-map.md` |
 | RAG/MCP retrieval decisions | `docs/harness/rag-mcp-usage.md`, then the relevant domain or engineering document |
 | Documentation structure changes | `docs/README.md`, `docs/harness/context-map.md`, `docs/harness/harness-evolution.md` |
-| Release documentation synchronization | `README.md`, `docs/guide/index.html`, `docs/harness/git-branching-policy.md` |
+| Release documentation synchronization | `docs/harness/release-documentation.md`, `README.md`, `docs/guide/index.html`, `docs/plans/development-progress.md`, `docs/stable/project-capability-catalog.md` |
 
 ## Authority Order
 

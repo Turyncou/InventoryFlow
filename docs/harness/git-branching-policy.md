@@ -108,7 +108,9 @@ release baseline, project goal entry point, development commands, and branch
 workflow. Update both files in the same release cycle when the product,
 harness, command surface, or release status changes. Documentation-only
 updates follow the same work -> feature -> release flow and must not be
-silently left on a short-lived branch.
+silently left on a short-lived branch. The detailed contract is in
+`docs/harness/release-documentation.md`, and the release pre-push hook checks
+the required files and baseline markers.
 
 ## Master Protection
 

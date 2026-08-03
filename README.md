@@ -16,6 +16,17 @@ InventoryFlow 是一个面向真实业务场景的库存订单一致性系统，
 
 完整的功能导航保存在 [`docs/stable/project-capability-catalog.md`](docs/stable/project-capability-catalog.md)，当前交接状态见 [`docs/plans/development-progress.md`](docs/plans/development-progress.md)。
 
+## 当前 Release 快照
+
+当前发布基线为 `release/0.1.0`。本版本已包含库存、订单、支付、取消与
+流水闭环，React/Vite 操作台，生产等价 PostgreSQL 并发验证，Docker 可移植
+运行，多实例流量治理，以及面向高并发高可用目标的本地验证工具。
+
+本项目仍是可验证的试验性生产基线，不宣称已经具备真实生产环境的容量。
+TLS、认证授权、密钥管理、备份恢复、监控告警和云环境容量证据仍需由部署
+环境补齐。版本能力和测试证据以 [`docs/stable/project-capability-catalog.md`](docs/stable/project-capability-catalog.md)
+与 [`docs/plans/development-progress.md`](docs/plans/development-progress.md) 为准。
+
 ## 仓库结构
 
 ```text
@@ -179,4 +190,8 @@ powershell -File harness/testing/run-production-db-test.ps1
 git config core.hooksPath .githooks
 ```
 
-每次发布前同步检查 README 与 [`docs/guide/index.html`](docs/guide/index.html)，确保能力、目标、命令和 release 基线一致。更多分支、审查、文档层次和 harness 规则从 [`AGENTS.md`](AGENTS.md) 开始。
+每次合入 `release/*` 前必须同步检查 README、[`docs/guide/index.html`](docs/guide/index.html)、
+进度文档和能力清单，确保能力、目标、命令、验证证据和 release 基线一致。
+发布分支的 pre-push hook 会检查 README 与 HTML 引导页的基础标记；语义准确性
+仍由 release MR 审查负责。完整规则见 [`docs/harness/release-documentation.md`](docs/harness/release-documentation.md)。
+更多分支、审查、文档层次和 harness 规则从 [`AGENTS.md`](AGENTS.md) 开始。
