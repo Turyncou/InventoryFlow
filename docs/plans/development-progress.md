@@ -73,8 +73,8 @@ branches:
 
 ## Current Active Feature
 
-- No active feature. The latest completed change is `TurInv-043`, released to
-  `release/0.1.0` after production-risk hardening and readiness review.
+- No active feature. The latest completed change is `TurInv-044`, released to
+  `release/0.1.0` with the release documentation contract and pre-push gate.
 
 ## Current Work Summary
 
