@@ -69,6 +69,7 @@ branches:
 | `TurInv-041` | `traffic-governance-acceptance-script-fix` | implemented; released to `release/0.1.0` |
 | `TurInv-042` | `production-db-test-cleanup` | implemented; released to `release/0.1.0` |
 | `TurInv-043` | `production-risk-hardening` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-044` | `release-documentation-sync` | merged into `release/0.1.0`; merged branches deleted |
 
 ## Current Active Feature
 
@@ -98,6 +99,8 @@ branches:
 - Every release now requires synchronized README, visual guide, progress, and
   capability-catalog documentation; release pushes enforce the user-facing
   README/HTML baseline markers.
+- TurInv-044 documents the release-facing project description contract and
+  verifies the README and visual guide before a release push.
 
 ## Open Items
 
