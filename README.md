@@ -20,11 +20,12 @@ InventoryFlow 是一个面向真实业务场景的库存订单一致性系统，
 
 当前发布基线为 `release/0.1.0`。本版本已包含库存、订单、支付、取消与
 流水闭环，React/Vite 操作台，生产等价 PostgreSQL 并发验证，Docker 可移植
-运行，多实例流量治理，以及面向高并发高可用目标的本地验证工具。
+运行，多实例流量治理，API 认证与角色授权基线，以及面向高并发高可用目标
+的本地验证工具。
 
 本项目仍是可验证的试验性生产基线，不宣称已经具备真实生产环境的容量。
-TLS、认证授权、密钥管理、备份恢复、监控告警和云环境容量证据仍需由部署
-环境补齐。版本能力和测试证据以 [`docs/stable/project-capability-catalog.md`](docs/stable/project-capability-catalog.md)
+TLS、外部身份系统、密钥轮换、备份恢复、监控告警和云环境容量证据仍需由
+部署环境补齐。版本能力和测试证据以 [`docs/stable/project-capability-catalog.md`](docs/stable/project-capability-catalog.md)
 与 [`docs/plans/development-progress.md`](docs/plans/development-progress.md) 为准。
 
 ## 仓库结构
