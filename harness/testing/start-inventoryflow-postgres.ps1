@@ -8,7 +8,10 @@ $image = 'postgres:16-alpine'
 $port = 55432
 
 if ($Remove) {
-    docker rm -f $containerName 2>$null
+    $existing = docker ps -a --filter "name=^/$containerName$" --format '{{.Names}}'
+    if ($existing -eq $containerName) {
+        docker rm -f $containerName | Out-Null
+    }
     exit 0
 }
 

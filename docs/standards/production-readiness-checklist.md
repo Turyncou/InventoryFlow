@@ -21,6 +21,9 @@ Passing local tests does not authorize a production release by itself.
       proof of ten-million-request capacity.
 - [ ] Define authentication, authorization, audit access, CORS, input limits,
       and abuse/rate-limit policy for every externally reachable endpoint.
+- [ ] Do not treat credentials embedded in a browser bundle as production
+      identity security; use a TLS-protected gateway or external identity
+      provider for real users.
 - [ ] Test database migration forward, rollback or restore procedure, and
       application rollback compatibility before the release.
 
@@ -32,6 +35,8 @@ Passing local tests does not authorize a production release by itself.
   require `-RunBusinessFlow` and an isolated non-production database.
 - PostgreSQL concurrency and traffic-governance baselines pass within bounded
   local objectives; retain their output with the release evidence.
+- API security baseline enforces public health, authenticated business access,
+  operator-only mutations, and fail-closed production credential variables.
 
 The deployment owner must attach evidence for every checked item before
 approving a release merge.

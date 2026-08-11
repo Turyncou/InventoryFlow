@@ -36,7 +36,7 @@ understand the project's current capability shape before choosing work.
 | Reliability | Portable multi-instance traffic governance baseline | implemented | `docs/plans/requirements/TurInv-040-multi-instance-traffic-governance-baseline.md`; `deploy/compose.traffic-governance.yml`; release `0.1.0` |
 | Operations | Portable PostgreSQL production runtime baseline | implemented | `docs/plans/requirements/TurInv-037-production-portable-runtime.md`; `deploy/compose.production.yml`; release `0.1.0` |
 | Operations | Inventory and ledger reconciliation/repair | needs-research | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-03) |
-| Security | Authorization, sensitive-data, and audit verification | candidate | `docs/plans/requirements/TurInv-021-goal-oriented-discovery.md` (R-021-06) |
+| Security | Authorization, sensitive-data, and audit verification | in-progress | `docs/plans/requirements/TurInv-045-goal-oriented-discovery.md`; API authentication and role authorization baseline |
 | Frontend | Frontend role and UI acceptance workflow | implemented | `.agents/agents/frontend-development-agent.md`; TurFro-001 |
 | Frontend | React/Vite operator inventory console foundation | implemented | `docs/design/TurFro-002-inventory-operations-console.md`; `frontend/`; release `0.1.0` |
 | Frontend | Commercial-grade dynamic operator console | implemented | `docs/plans/requirements/TurFro-004-commercial-grade-operations-console.md`; release `0.1.0` |

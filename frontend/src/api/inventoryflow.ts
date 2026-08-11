@@ -1,6 +1,8 @@
 export interface ApiClientOptions {
   baseUrl?: string;
   fetcher?: typeof fetch;
+  username?: string;
+  password?: string;
 }
 
 export class InventoryFlowApiError extends Error {
@@ -27,13 +29,22 @@ export interface OrderSnapshot {
 export function createInventoryFlowApi(options: ApiClientOptions = {}) {
   const baseUrl = options.baseUrl ?? "";
   const fetcher = options.fetcher ?? window.fetch.bind(window);
+  const username = options.username ?? import.meta.env.VITE_INVENTORYFLOW_USERNAME;
+  const password = options.password ?? import.meta.env.VITE_INVENTORYFLOW_PASSWORD;
+  const authorization = username && password
+    ? `Basic ${btoa(`${username}:${password}`)}`
+    : undefined;
 
   async function request<T>(path: string, init?: RequestInit): Promise<T> {
     let response: Response;
     try {
       response = await fetcher(`${baseUrl}${path}`, {
         ...init,
-        headers: { "Content-Type": "application/json", ...init?.headers }
+        headers: {
+          "Content-Type": "application/json",
+          ...(authorization ? { Authorization: authorization } : {}),
+          ...init?.headers
+        }
       });
     } catch {
       throw new InventoryFlowApiError("无法连接后端服务，请确认 Spring Boot 已启动。");

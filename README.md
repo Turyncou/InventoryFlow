@@ -89,6 +89,8 @@ $env:SERVER_PORT = "8080"
 ```powershell
 cd frontend
 npm install
+$env:VITE_INVENTORYFLOW_USERNAME = "operator"
+$env:VITE_INVENTORYFLOW_PASSWORD = Read-Host "Local operator password"
 npm run dev
 ```
 
@@ -100,6 +102,11 @@ npm run dev
 $env:INVENTORYFLOW_API_TARGET = "http://localhost:8080"
 npm run dev
 ```
+
+前端通过构建时的 `VITE_INVENTORYFLOW_USERNAME` 和
+`VITE_INVENTORYFLOW_PASSWORD` 调用受保护的业务 API。浏览器构建会包含该
+凭据，因此只适合本地模拟或受控内网；真实生产环境应由 TLS、网关或外部
+身份系统替代这种浏览器内置 Basic Auth。
 
 ### 停止服务
 

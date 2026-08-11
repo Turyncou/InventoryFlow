@@ -70,11 +70,12 @@ branches:
 | `TurInv-042` | `production-db-test-cleanup` | implemented; released to `release/0.1.0` |
 | `TurInv-043` | `production-risk-hardening` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-044` | `release-documentation-sync` | merged into `release/0.1.0`; merged branches deleted |
+| `TurInv-045` | `api-authentication-authorization` | in progress on `work/TurInv-045-api-authentication-authorization` |
 
 ## Current Active Feature
 
-- No active feature. The latest completed change is `TurInv-044`, released to
-  `release/0.1.0` with the release documentation contract and pre-push gate.
+- The active feature is `TurInv-045`, implementing the API authentication and
+  role authorization baseline selected by goal-oriented exploration.
 
 ## Current Work Summary
 

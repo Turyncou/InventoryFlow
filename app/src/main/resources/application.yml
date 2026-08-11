@@ -15,3 +15,12 @@ spring:
 
 server:
   port: ${SERVER_PORT:18080}
+
+inventoryflow:
+  security:
+    operator:
+      username: ${INVENTORYFLOW_OPERATOR_USERNAME:operator}
+      password: ${INVENTORYFLOW_OPERATOR_PASSWORD:operator-local-password}
+    readonly:
+      username: ${INVENTORYFLOW_READONLY_USERNAME:readonly}
+      password: ${INVENTORYFLOW_READONLY_PASSWORD:readonly-local-password}

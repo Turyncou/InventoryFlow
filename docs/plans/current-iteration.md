@@ -9,8 +9,9 @@
 
 ## Active Feature Branch
 
-- No active feature branch; select the next adopted requirement from
-  `docs/stable/project-capability-catalog.md`.
+- `work/TurInv-045-api-authentication-authorization`
+- Add the bounded API authentication and role-authorization baseline before
+  further production hardening.
 
 ## Notes
 
