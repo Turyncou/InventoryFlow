@@ -23,7 +23,14 @@ Use concise entries. Do not treat this file as proof that a rule should change.
 
 ## Active Signals
 
-No open signals yet.
+## 2026-11-25 formal-memory-development-provenance
+
+- Signal: TurInv-048 exercised memory using actual development outcomes and replayed event and role inputs.
+- Evidence: The isolated run showed terminal gating, missing hidden suite enforcement, v1 promotion, and progressive retrieval. The formal store stayed at zero approved memories.
+- Impact: A later live TurInv-047 development Turn proved terminal attribution and automatic same-model generation. Its real candidate was screened out because the allowlisted tool metadata did not establish a useful project fact. Official approval still lacks end-to-end evidence.
+- Next verification: Use a consented development session, independent same-model role contexts and both formal suites. Check native event provenance and the approved record without exposing hidden material.
+- Status: open
+- Owner: TurInv-047 project memory workflow
 
 ## Accepted Signals
 

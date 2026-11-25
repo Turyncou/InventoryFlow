@@ -49,6 +49,7 @@ understand the project's current capability shape before choosing work.
 | Harness | Persisted project goal for parameterless exploration | implemented | `docs/stable/project-direction.md`; `.agents/skills/common/explore-and-start-development/SKILL.md`; TurInv-027 |
 | Harness | Resume unfinished project work entry | implemented | `.agents/skills/common/continue-project-work/SKILL.md`; TurInv-025 |
 | Harness | InventoryFlow self-learning workflow | implemented | `docs/harness/self-learning.md`; `.agents/agents/harness-learning-agent.md` |
+| Harness | Opt-in Codex project memory | implemented | [TurInv-047](../design/codex-project-memory.md) · `release/0.1.0`; automatic capture and candidate dispatch verified, official hidden evaluation pending |
 | Scope | Current project commercial revenue and ROI analysis | rejected | Experimental project boundary; not a product requirement |
 | Documentation | Project README and visual guide | implemented | `README.md`; `docs/guide/index.html`; TurInv-026; release synchronization contract TurInv-044 |
 
