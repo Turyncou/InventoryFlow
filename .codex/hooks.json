@@ -11,6 +11,15 @@
             "statusMessage": "Preparing InventoryFlow startup scan instruction"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B -c \"from pathlib import Path; import runpy; runpy.run_module('harness.memory.hook', run_name='__main__') if Path('harness/memory/hook.py').is_file() else None\"",
+            "timeout": 15
+          }
+        ]
       }
     ],
     "Stop": [
@@ -19,6 +28,15 @@
           {
             "type": "command",
             "command": "powershell -NoProfile -ExecutionPolicy Bypass -File harness/hooks/codex-stop-hook.ps1"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B -c \"from pathlib import Path; import runpy; runpy.run_module('harness.memory.hook', run_name='__main__') if Path('harness/memory/hook.py').is_file() else None\"",
+            "timeout": 15
           }
         ]
       }
@@ -30,6 +48,92 @@
           {
             "type": "command",
             "command": "cmd /c \"echo InventoryFlow PreToolUse blocked git push to main/master. Push work/*, feature/*, or release/* only. 1>&2 & exit /b 2\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B -c \"from pathlib import Path; import runpy; runpy.run_module('harness.memory.hook', run_name='__main__') if Path('harness/memory/hook.py').is_file() else None\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B -c \"from pathlib import Path; import runpy; runpy.run_module('harness.memory.hook', run_name='__main__') if Path('harness/memory/hook.py').is_file() else None\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B -c \"from pathlib import Path; import runpy; runpy.run_module('harness.memory.hook', run_name='__main__') if Path('harness/memory/hook.py').is_file() else None\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B -c \"from pathlib import Path; import runpy; runpy.run_module('harness.memory.hook', run_name='__main__') if Path('harness/memory/hook.py').is_file() else None\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B -c \"from pathlib import Path; import runpy; runpy.run_module('harness.memory.hook', run_name='__main__') if Path('harness/memory/hook.py').is_file() else None\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B -c \"from pathlib import Path; import runpy; runpy.run_module('harness.memory.hook', run_name='__main__') if Path('harness/memory/hook.py').is_file() else None\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B -c \"from pathlib import Path; import runpy; runpy.run_module('harness.memory.hook', run_name='__main__') if Path('harness/memory/hook.py').is_file() else None\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B -c \"from pathlib import Path; import runpy; runpy.run_module('harness.memory.hook', run_name='__main__') if Path('harness/memory/hook.py').is_file() else None\"",
+            "timeout": 15
           }
         ]
       }

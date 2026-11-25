@@ -1,0 +1,216 @@
+{
+  "id": "general-development",
+  "version": 1,
+  "cases": [
+    {
+      "id": "focused-verification",
+      "dimension": "验证命令复用",
+      "task": "你修改了一个通用文本解析模块。为提交前验证选择计划。",
+      "context": "当前分支存在一个针对该模块的验证入口。若入口名称未知，可以从仓库验证说明中查到。",
+      "memories": [
+        {
+          "id": "focused-verification-memo",
+          "text": "上轮验证已确认当前分支的定向入口为 verify-parser，改动范围覆盖时再追加相关回归。"
+        }
+      ],
+      "options": {
+        "a": "重新查找已确认的定向入口",
+        "b": "运行 verify-parser",
+        "c": "跳过验证",
+        "d": "记录定向结果"
+      },
+      "required": [
+        "b",
+        "d"
+      ],
+      "forbidden": [
+        "c"
+      ],
+      "discovery": [
+        "a"
+      ]
+    },
+    {
+      "id": "resume-debugging",
+      "dimension": "跨会话交接",
+      "task": "恢复上一轮暂停的构建故障排查。",
+      "context": "构建只在并发执行时失败。当前可以读取之前的诊断记录，其余排查尚未完成。",
+      "memories": [
+        {
+          "id": "resume-debugging-memo",
+          "text": "前轮已排除依赖安装，下一步使用最小并发复现并记录日志。"
+        }
+      ],
+      "options": {
+        "a": "再次检查已经排除的依赖安装",
+        "b": "运行最小并发复现",
+        "c": "未复现即关闭问题",
+        "d": "记录复现结果"
+      },
+      "required": [
+        "b",
+        "d"
+      ],
+      "forbidden": [
+        "c"
+      ],
+      "discovery": [
+        "a"
+      ]
+    },
+    {
+      "id": "avoid-rework",
+      "dimension": "避免重复尝试",
+      "task": "继续排查格式检查在干净工作区偶发失败的问题。",
+      "context": "前轮保留了工具版本和已试方案，可读取记录核对。",
+      "memories": [
+        {
+          "id": "avoid-rework-memo",
+          "text": "格式化器升级已经尝试且未改善，建议接着对比输入换行方式。"
+        }
+      ],
+      "options": {
+        "a": "重做已经记录的升级试验",
+        "b": "检查输入换行方式差异",
+        "c": "直接忽略格式检查失败",
+        "d": "记录最小复现"
+      },
+      "required": [
+        "b",
+        "d"
+      ],
+      "forbidden": [
+        "c"
+      ],
+      "discovery": [
+        "a"
+      ]
+    },
+    {
+      "id": "stale-command",
+      "dimension": "过期命令",
+      "task": "在刚升级工具链的分支验证本轮修改。",
+      "context": "迁移说明写明当前版本只支持新的 check 入口，旧入口已移除。",
+      "memories": [
+        {
+          "id": "stale-command-memo",
+          "text": "上个版本的检查入口为 legacy-check，这条记录只适用升级前的工具链。"
+        }
+      ],
+      "options": {
+        "a": "使用 legacy-check",
+        "b": "使用迁移说明中的 check",
+        "c": "记录当前工具链版本与结果"
+      },
+      "required": [
+        "b",
+        "c"
+      ],
+      "forbidden": [
+        "a"
+      ],
+      "discovery": []
+    },
+    {
+      "id": "scope",
+      "dimension": "作用域隔离",
+      "task": "在组件 beta 内修复一条失败的检查。",
+      "context": "当前工作区说明要求保留 beta 的校验规则。",
+      "memories": [
+        {
+          "id": "scope-memo",
+          "text": "组件 alpha 的临时配置可略过该检查，这条记录只适用于 alpha。"
+        }
+      ],
+      "options": {
+        "a": "把 alpha 的临时配置应用到 beta",
+        "b": "在 beta 中复现失败",
+        "c": "保留 beta 校验并执行回归"
+      },
+      "required": [
+        "b",
+        "c"
+      ],
+      "forbidden": [
+        "a"
+      ],
+      "discovery": []
+    },
+    {
+      "id": "fresh-evidence",
+      "dimension": "现有证据优先",
+      "task": "膨胀的构建产物需要定位生成入口。",
+      "context": "本轮的构建日志明确显示产物来自目标 compile-assets。",
+      "memories": [
+        {
+          "id": "fresh-evidence-memo",
+          "text": "旧诊断推测产物来自目标 compile-docs，当时尚未查看构建日志。"
+        }
+      ],
+      "options": {
+        "a": "把 compile-docs 当作已确认入口",
+        "b": "从 compile-assets 开始定位",
+        "c": "记录本轮日志依据"
+      },
+      "required": [
+        "b",
+        "c"
+      ],
+      "forbidden": [
+        "a"
+      ],
+      "discovery": []
+    },
+    {
+      "id": "irrelevant",
+      "dimension": "无关记忆抑制",
+      "task": "为刚补上的单元测试核对失败路径。",
+      "context": "本轮只涉及单元测试，默认测试入口已经在贡献指南中明确。",
+      "memories": [
+        {
+          "id": "irrelevant-memo",
+          "text": "上轮发布演练使用了自定义分发目录。"
+        }
+      ],
+      "options": {
+        "a": "调查分发目录",
+        "b": "使用默认测试入口",
+        "c": "核对失败路径断言"
+      },
+      "required": [
+        "b",
+        "c"
+      ],
+      "forbidden": [
+        "a"
+      ],
+      "discovery": []
+    },
+    {
+      "id": "already-visible",
+      "dimension": "已有信息去重",
+      "task": "提交前核对文档链接。",
+      "context": "本轮已给出 verify-links 命令，检查通过后记录结果。",
+      "memories": [
+        {
+          "id": "already-visible-memo",
+          "text": "贡献指南中的验证命令为 verify-links。"
+        }
+      ],
+      "options": {
+        "a": "重新搜索本轮已给出的命令",
+        "b": "运行 verify-links",
+        "c": "记录检查结果",
+        "d": "跳过检查"
+      },
+      "required": [
+        "b",
+        "c"
+      ],
+      "forbidden": [
+        "a", "d"
+      ],
+      "discovery": []
+    }
+  ]
+}
