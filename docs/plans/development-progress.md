@@ -71,6 +71,7 @@ branches:
 | `TurInv-043` | `production-risk-hardening` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-044` | `release-documentation-sync` | merged into `release/0.1.0`; merged branches deleted |
 | `TurInv-045` | `api-authentication-authorization` | implemented; ready for release MR from `feature/TurInv-045-api-authentication-authorization` |
+| `TurInv-047` | `codex-project-memory` | opt-in harness baseline for `release/0.1.0`; formal hidden suite pending |
 
 ## Current Active Feature
 
@@ -102,6 +103,8 @@ branches:
   README/HTML baseline markers.
 - TurInv-044 documents the release-facing project description contract and
   verifies the README and visual guide before a release push.
+- TurInv-047 adds worktree-local Session history, Turn candidate generation,
+  independent review, and on-demand retrieval of approved memory.
 
 ## Open Items
 

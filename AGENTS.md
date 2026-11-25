@@ -72,6 +72,7 @@ InventoryFlow/
 | Know what tests or commands prove correctness | `docs/engineering/verification.md` |
 | Debug failed work | `docs/engineering/failure-attribution.md` |
 | Use RAG/MCP context | `docs/harness/rag-mcp-usage.md` |
+| Look up project memory when a current task needs prior decisions or evidence | `harness/memory/README.md` |
 | Check autonomous Git policy | `.codex/config.toml`, `.codex/rules/default.rules` |
 | Check branch and MR workflow | `docs/harness/git-branching-policy.md` |
 | Check MR review responsibilities | `docs/harness/mr-review-policy.md`, `.agents/agents/mr-agent.md` |

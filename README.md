@@ -28,6 +28,11 @@ TLS、外部身份系统、密钥轮换、备份恢复、监控告警和云环�
 部署环境补齐。版本能力和测试证据以 [`docs/stable/project-capability-catalog.md`](docs/stable/project-capability-catalog.md)
 与 [`docs/plans/development-progress.md`](docs/plans/development-progress.md) 为准。
 
+在受信任的 Codex 工作树中，可以用 `python -B -m harness.memory.cli enable --scope project`
+启用项目记忆。启用后记录 Session 状态，Turn 结束时自动尝试生成候选，已批准记忆按需查询。
+真实候选通过评测和独立审核后才可入库。隐藏评测待提供，自动生成目前主要使用 Hook 元数据。
+操作说明见 [项目记忆](harness/memory/README.md)。
+
 ## 仓库结构
 
 ```text
